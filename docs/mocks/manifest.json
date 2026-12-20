@@ -64,7 +64,10 @@
         "error",
         "options",
         "submitting",
-        "invalid"
+        "invalid",
+        "dictating",
+        "mic-blocked",
+        "no-dictation"
       ],
       "route": "/new",
       "not_applicable": {}
