@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job thread · succeeded — Baton mocks</title>
+<meta name="mock:kind" content="page">
+<meta name="mock:screen" content="job">
+<meta name="mock:state" content="succeeded">
+<meta name="description" content="Succeeded with text output, copy action and the collapsed event log.">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/mock.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+  <header class="appbar">
+    <a class="appbar__home" href="../new-job/default.html" aria-label="Baton, new job"><svg class="mark " viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mark__arc" d="M52 27 A24 24 0 0 1 29 51" stroke-width="4" stroke-linecap="round"/><line class="mark__stick" x1="22" y1="42" x2="47" y2="17" stroke-width="3.5" stroke-linecap="round"/><ellipse class="mark__grip" cx="18" cy="46" rx="7.5" ry="4.6" transform="rotate(-45 18 46)"/></svg></a>
+    <nav class="appbar__nav" aria-label="Primary">
+      <a class="btn btn--icon" href="../jobs/default.html" aria-label="Jobs"><svg class="icon icon--lg" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></a>
+      <a class="btn btn--icon" href="../connection/default.html" aria-label="Connection"><svg class="icon icon--lg" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></a>
+      <a class="btn btn--primary btn--sm" href="../new-job/default.html" style="min-height: var(--control-height-md);"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New</a>
+    </nav>
+  </header>
+  <nav class="sidebar" aria-label="Jobs and connection">
+    <div class="sidebar__brand"><a class="lockup " href="../new-job/default.html" aria-label="Baton, new job"><svg class="mark " viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mark__arc" d="M52 27 A24 24 0 0 1 29 51" stroke-width="4" stroke-linecap="round"/><line class="mark__stick" x1="22" y1="42" x2="47" y2="17" stroke-width="3.5" stroke-linecap="round"/><ellipse class="mark__grip" cx="18" cy="46" rx="7.5" ry="4.6" transform="rotate(-45 18 46)"/></svg><span class="wordmark">baton</span></a></div>
+    <div class="sidebar__new"><a class="btn btn--secondary" href="../new-job/default.html"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New job</a></div>
+    <div class="sidebar__scroll">
+      <div class="sidebar__group"><p class="sidebar__label" id="g-live">In progress</p><ul class="sidebar__list" aria-labelledby="g-live"><li><a class="joblink" href="../job/default.html" title="Add rate limiting to client token sign-in"><span class="dot dot--running live" aria-hidden="true"></span><span class="joblink__title truncate">Add rate limiting to client token sign-in</span><span class="joblink__when">4m</span><span class="visually-hidden">, Running</span></a></li><li><a class="joblink" href="../job/queued.html" title="Review the SSE reconnection logic"><span class="dot dot--queued" aria-hidden="true"></span><span class="joblink__title truncate">Review the SSE reconnection logic</span><span class="joblink__when">6m</span><span class="visually-hidden">, Queued</span></a></li><li><a class="joblink" href="../job/blocked.html" title="Write tests for the job draft validator"><span class="dot dot--blocked" aria-hidden="true"></span><span class="joblink__title truncate">Write tests for the job draft validator</span><span class="joblink__when">9m</span><span class="visually-hidden">, Blocked</span></a></li></ul></div><div class="sidebar__group"><p class="sidebar__label" id="g-earlier">Earlier</p><ul class="sidebar__list" aria-labelledby="g-earlier"><li><a class="joblink" href="../job/succeeded.html" aria-current="page" title="Spec the offline outbox for Baton"><span class="dot dot--succeeded" aria-hidden="true"></span><span class="joblink__title truncate">Spec the offline outbox for Baton</span><span class="joblink__when">38m</span><span class="visually-hidden">, Succeeded</span></a></li><li><a class="joblink" href="../job/failed.html" title="Upgrade the Angular workspace to v20"><span class="dot dot--failed" aria-hidden="true"></span><span class="joblink__title truncate">Upgrade the Angular workspace to v20</span><span class="joblink__when">1h</span><span class="visually-hidden">, Failed</span></a></li><li><a class="joblink" href="../job/cancelled.html" title="Design the empty state for the jobs list"><span class="dot dot--cancelled" aria-hidden="true"></span><span class="joblink__title truncate">Design the empty state for the jobs list</span><span class="joblink__when">Yesterday</span><span class="visually-hidden">, Cancelled</span></a></li><li><a class="joblink" href="../job/succeeded-json.html" title="Summarise last week’s failed jobs"><span class="dot dot--succeeded" aria-hidden="true"></span><span class="joblink__title truncate">Summarise last week’s failed jobs</span><span class="joblink__when">Yesterday</span><span class="visually-hidden">, Succeeded</span></a></li></ul></div>
+      <a class="btn sidebar__all" href="../jobs/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>All jobs</a>
+    </div>
+    <a class="sidebar__account" href="../connection/default.html">
+      <span class="avatar" aria-hidden="true">M</span>
+      <span class="sidebar__who"><span class="sidebar__name truncate">Maya’s iPad</span>
+        <span class="sidebar__addr"><span class="dot dot--ok" aria-hidden="true" style="width: 0.375rem; height: 0.375rem;"></span>tutti.local<span class="visually-hidden">, connected</span></span></span>
+      <svg class="icon text-muted" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+    </a>
+  </nav>
+  <div class="app__main">
+<div class="jobhead">
+    <a class="btn btn--icon-sm jobhead__back" href="../jobs/default.html" aria-label="All jobs"><svg class="icon icon--lg" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg></a>
+    <div class="jobhead__titles"><h1 class="jobhead__title" title="Spec the offline outbox for Baton">Spec the offline outbox for Baton</h1>
+      <p class="jobhead__id"><span>c47a2f9e-8d1b-4e35-a0c7-6b2e9f4d1a87</span><button class="btn btn--icon-sm" type="button" aria-label="Copy job ID"><svg class="icon icon--xs" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></p></div>
+    <span class="status status--succeeded"><span class="status__dot" aria-hidden="true"></span>Succeeded</span>
+    
+  </div>
+  
+  <div class="scroll"><main id="main" class="thread" aria-label="Spec the offline outbox for Baton">
+    <div class="prompt"><p class="prompt__bubble">Write a short spec for queueing prompts while Baton cannot reach Tutti, and sending them when it can.</p><p class="prompt__meta"><span class="visually-hidden">Sent as </span><span>spec</span><span>agent:claude</span><span>15 min</span><span>normal priority</span></p></div>
+    <div class="reply"><div class="reply__avatar"><svg class="mark " viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mark__arc" d="M52 27 A24 24 0 0 1 29 51" stroke-width="4" stroke-linecap="round"/><line class="mark__stick" x1="22" y1="42" x2="47" y2="17" stroke-width="3.5" stroke-linecap="round"/><ellipse class="mark__grip" cx="18" cy="46" rx="7.5" ry="4.6" transform="rotate(-45 18 46)"/></svg></div><div class="reply__body"><div class="output">
+          <p>Done. The spec is below; nothing was pushed because this job had no repository.</p>
+          <p><strong>Offline outbox.</strong> When Baton can’t reach Tutti, it keeps each message as a draft on this device instead of sending it.</p>
+          <ul>
+            <li>Drafts show in the sidebar under “Waiting to send”, with the reason: “Can’t reach tutti.local”.</li>
+            <li>When <code>GET /api/client</code> answers again, Baton sends drafts oldest first, each with a <code>dedupKey</code> so a retry never queues a job twice.</li>
+            <li>A draft that Tutti refuses (400) stays as a draft with Tutti’s message, for you to fix and send.</li>
+            <li>Drafts never leave the device until they’re sent, and signing out deletes them after asking.</li>
+          </ul>
+          <p class="output__note">612 words in all. Open questions: how long to keep a draft, and whether to warn before sending ten at once.</p>
+        </div>
+        <div class="actions"><button class="btn btn--sm" type="button"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy output</button>
+          <span class="actions__aside">Finished on den-pc in 8m 58s · <time datetime="2026-12-20T13:37">13:37</time></span></div>
+        <details class="log"><summary><span>Event log</span><span class="log__count">· 6 events</span><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><time>13:28:04</time><span class="log__text">Queued · normal priority</span></li><li><time>13:28:05</time><span class="log__text">Picked up by den-pc (agent:claude)</span></li><li><time>13:28:06</time><span class="log__text">No repository: working in a scratch folder</span></li><li><time>13:36:51</time><span class="log__text">Wrote outbox-spec.md (612 words)</span></li><li><time>13:37:02</time><span class="log__text">Output ready · text, 3,918 characters</span></li><li><time>13:37:02</time><span class="log__text">Succeeded</span></li></ol></details></div></div>
+  </main></div>
+  <div class="followup"><form class="composer" aria-label="New job" onsubmit="return false">
+  
+  <div class="composer__box">
+    
+    <label class="visually-hidden" for="prompt">Prompt</label>
+    <textarea class="composer__text" id="prompt" rows="3" maxlength="65536" placeholder="Send another job…"></textarea>
+    <div class="composer__bar">
+      <label class="composer__kind"><span class="visually-hidden">Kind</span>
+        <select><option value="implement" selected>Implement</option><option value="spec">Spec</option><option value="design">Design</option><option value="test">Test</option><option value="review">Review</option><option value="custom">Custom</option></select><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label>
+      <button class="chip" type="button" aria-label="Repository: maya/tutti @ main"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg><span>maya/tutti @ main</span></button>
+      <button class="chip chip--wide" type="button" aria-label="Required capability: agent:claude"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg><span>agent:claude</span></button>
+      <button class="chip chip--wide" type="button" aria-label="Time limit: 30 minutes"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>30 min</span></button>
+      <button class="chip chip--opt" type="button" aria-expanded="false"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg><span>Options</span></button>
+      <div class="composer__send"><span class="composer__count" aria-hidden="true">0 / 65,536</span><button class="send" type="submit" aria-label="Send job"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button></div>
+    </div>
+  </div>
+  
+</form></div>
+  </div>
+</div>
+
+<nav class="mock-bar" aria-label="Mock navigation">
+  <a class="mock-bar__home" href="../../index.html" aria-label="All mocks">⌂</a>
+  <span class="mock-bar__screen">Job thread</span>
+  <ul class="mock-bar__states"><li><a href="default.html">default</a></li><li><a href="queued.html">queued</a></li><li><a href="blocked.html">blocked</a></li><li><a href="succeeded.html" aria-current="page">succeeded</a></li><li><a href="succeeded-json.html">succeeded-json</a></li><li><a href="failed.html">failed</a></li><li><a href="cancelled.html">cancelled</a></li><li><a href="reconnecting.html">reconnecting</a></li><li><a href="loading.html">loading</a></li><li><a href="error.html">error</a></li></ul>
+  <button type="button" data-theme-toggle aria-pressed="true">☀ Light</button>
+  <button type="button" data-chrome-toggle aria-label="Hide mock chrome">×</button>
+</nav>
+<script src="../../assets/mock.js"></script>
+</body>
+</html>
