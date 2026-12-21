@@ -105,9 +105,13 @@ test('L2-006.1 L2-006.2 L2-006.3 L2-035.5 signs out every tab offline', async ({
   await expect(other.locator('.newjob')).toContainText('Studio');
   await other.locator('a.skip-link').focus();
   await other.keyboard.press('Enter');
+  await expect(other).toHaveURL(/\/new#main$/);
   await trigger.click();
+  await expect(dialog).toBeVisible();
   const before = calls;
   await context.setOffline(true);
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'Sign out', exact: true }).click();
   for (const tab of [page, other]) {
     await expect(tab).toHaveURL(/\/connect$/);

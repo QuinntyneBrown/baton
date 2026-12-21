@@ -101,6 +101,7 @@ export class App {
   }
 
   protected resume() {
+    if (!navigator.onLine || document.querySelector('app-sign-out dialog[open]')) return;
     if (this.signingOut() || !this.identity() || this.busy() || this.restoring()) return;
     this.identity.set(null);
     this.restoring.set(true);

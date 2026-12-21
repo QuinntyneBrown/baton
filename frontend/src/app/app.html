@@ -1,4 +1,4 @@
-<a batonSkipLink>Skip to content</a>
+<a batonSkipLink [attr.href]="identity() ? '/new#main' : '/connect#main'">Skip to content</a>
 @if (restoring()) {
   <main id="main" class="restore"><p role="status">Checking connection…</p></main>
 } @else if (accessError()) {

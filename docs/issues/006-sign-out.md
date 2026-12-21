@@ -39,3 +39,5 @@ Mark steps that don't apply as N/A, with the reason.
 Depends on [004](004-connect.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
 
 Chrome 0.1.5 on 2026-12-20 initially lacked the sign-out trigger. All six browser cases now pass, including offline removal for real client A, modal dismissal, cross-tab cleanup, Back, reload and delayed verification. npm test and production build passed. Reuse the sign-out dialog and signed-out Connect mocks. Retest cancellation hooks with 015 and 033 when streaming and microphone access exist. Roll back via the previous wwwroot.
+
+The 0.1.7 repeat exposed a focus check that detached the dialog and a skip link that resolved against the document base, reloading the second tab. Keep the fragment on the current path and suppress foreground checks offline and during confirmation. All seven browser cases and six consecutive offline repetitions passed after the fix.
