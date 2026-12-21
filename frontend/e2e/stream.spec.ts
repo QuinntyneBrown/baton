@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-024, L2-036, L2-037, L2-008, L2-025, L2-030, L2-014, L2-023, L2-015, L2-026, L2-028, L2-029, L2-027
+// Traces to: L2-024, L2-036, L2-037, L2-008, L2-025, L2-030, L2-014, L2-023, L2-015, L2-026, L2-028, L2-029, L2-027, L2-043
 // Description: Follow authenticated execution updates.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -382,6 +382,17 @@ test('L2-029.3 L2-029.4 retries an uncertain cancellation and reconciles conflic
   await page.locator('main').getByText('Try again').click();
   await expect(page.locator('main .status')).toHaveText('Succeeded');
   await expect(page.getByText('Cancel job')).toHaveCount(0);
+  expect(
+    await page.evaluate(() =>
+      performance
+        .getEntriesByName('baton.operation')
+        .some(
+          (e) =>
+            (e as PerformanceMark).detail.operation === 'cancel' &&
+            (e as PerformanceMark).detail.status === 409,
+        ),
+    ),
+  ).toBe(true);
   expect(calls).toBe(2);
 });
 
@@ -423,4 +434,22 @@ test('L2-027.1 L2-027.2 reuses all options without modifying the original', asyn
   await page.goBack();
   await expect(page.locator('.prompt__bubble')).toHaveText('Run build');
   await expect(page.locator('.log')).toContainText('JobCancelled');
+});
+test('L2-043.1 measures failed stream reconnects with the native performance clock', async ({
+  page,
+}) => {
+  await page.waitForURL('/new');
+  await page.route(api, (r) => r.fulfill({ json: job }));
+  await page.route(api + '/events', (r) => r.abort());
+  await page.goto('/jobs/' + jobId);
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        performance.getEntriesByName('baton.operation').some((e) => {
+          const entry = (e as PerformanceMark).detail;
+          return entry.operation === 'stream' && entry.retries > 0 && entry.outcome === 'network';
+        }),
+      ),
+    )
+    .toBe(true);
 });

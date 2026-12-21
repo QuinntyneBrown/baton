@@ -1,3 +1,4 @@
+import { measured, record, clearOperations } from './diagnostics';
 import { Device } from './device';
 import { Draft } from './draft';
 import { Injectable, computed, inject, signal } from '@angular/core';
@@ -80,6 +81,11 @@ export class Jobs {
   check?: () => void;
   editDraft?: () => void;
   openJob?: (id: string) => void;
+  private outageStart = 0;
+  outage() {
+    if (!this.offline()) this.outageStart = performance.now();
+    this.offline.set(true);
+  }
   async reconcile() {
     const session = this.session;
     const before = new Map(this.rows().map((row) => [row.jobId, row]));
@@ -97,6 +103,7 @@ export class Jobs {
       );
     });
     clearTimeout(this.dismiss);
+    record('recovery', this.outageStart, 'ok', 0, undefined, changes.length);
     this.restored.set(changes.length);
     this.dismiss = window.setTimeout(() => this.restored.set(null), 5000);
   }
@@ -133,6 +140,7 @@ export class Jobs {
     this.session = { generation, id, cancel: new AbortController(), reject };
   }
   clear() {
+    if (this.session) clearOperations();
     this.draft.stopVoice?.();
     clearInterval(this.timer);
     clearTimeout(this.dismiss);
@@ -155,7 +163,7 @@ export class Jobs {
   owns(job: { client?: { id: string } }) {
     return !!this.session && (!job.client || job.client.id === this.session.id);
   }
-  async request(suffix: string, init: RequestInit = {}) {
+  async request(suffix: string, init: RequestInit = {}, retries = 0) {
     const session = this.session;
     const { generation, pair } = await this.store.read();
     if (
@@ -168,14 +176,28 @@ export class Jobs {
       throw Error('Session changed');
     const headers = new Headers(init.headers);
     headers.set('Authorization', 'Bearer ' + pair.token);
-    const response = await fetch(pair.origin + '/api/jobs' + suffix, {
-      ...init,
-      headers,
-      cache: 'no-store',
-      credentials: 'omit',
-      redirect: 'error',
-      signal: AbortSignal.any([session.cancel.signal, init.signal ?? AbortSignal.timeout(15000)]),
-    });
+    const operation = suffix.endsWith('/cancel')
+      ? 'cancel'
+      : suffix.endsWith('/events')
+        ? 'stream'
+        : init.method === 'POST'
+          ? 'submit'
+          : suffix.startsWith('?')
+            ? 'history'
+            : 'detail';
+    const response = await measured(
+      operation,
+      pair.origin + '/api/jobs' + suffix,
+      {
+        ...init,
+        headers,
+        cache: 'no-store',
+        credentials: 'omit',
+        redirect: 'error',
+        signal: AbortSignal.any([session.cancel.signal, init.signal ?? AbortSignal.timeout(15000)]),
+      },
+      retries,
+    );
     if (session !== this.session) throw Error('Session changed');
     if (response.status === 401) {
       session.reject();

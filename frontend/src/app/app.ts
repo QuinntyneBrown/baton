@@ -1,3 +1,4 @@
+import { measured } from './diagnostics';
 import { Device } from './device';
 import { Toast } from './toast/toast';
 import { Composer } from './composer/composer';
@@ -108,7 +109,7 @@ export class App {
   protected async recheck() {
     if (this.identity() && !navigator.onLine) {
       this.status.set('Unreachable');
-      this.jobs.offline.set(true);
+      this.jobs.outage();
       this.jobs.restored.set(null);
       return;
     }
@@ -124,7 +125,7 @@ export class App {
         this.checked.set(Date.now());
         if (this.status() === 'Checking') {
           this.status.set('Unreachable');
-          this.jobs.offline.set(true);
+          this.jobs.outage();
           this.jobs.restored.set(null);
         } else if (this.jobs.offline() && this.status() === 'Connected') {
           await this.jobs.reconcile();
@@ -256,7 +257,7 @@ export class App {
     this.busy.set(true);
     this.message.set('');
     try {
-      const response = await fetch(url.origin + '/api/client', {
+      const response = await measured('identity', url.origin + '/api/client', {
         headers: { Authorization: 'Bearer ' + token },
         credentials: 'omit',
         redirect: 'error',
@@ -401,7 +402,7 @@ export class App {
     const origin = address ? originOf(value)?.origin : client.origin;
     if (!origin) return false;
     const token = address ? saved.pair.token : value;
-    const response = await fetch(origin + '/api/client', {
+    const response = await measured('identity', origin + '/api/client', {
       headers: { Authorization: 'Bearer ' + token },
       redirect: 'error',
       credentials: 'omit',

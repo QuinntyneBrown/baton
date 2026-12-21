@@ -230,10 +230,17 @@ export class Thread {
     let failures = 0;
     while (!signal.aborted) {
       try {
-        const response = await this.jobs.request('/' + id + '/events', {
-          signal,
-          headers: { Accept: 'text/event-stream', ...(cursor ? { 'Last-Event-ID': cursor } : {}) },
-        });
+        const response = await this.jobs.request(
+          '/' + id + '/events',
+          {
+            signal,
+            headers: {
+              Accept: 'text/event-stream',
+              ...(cursor ? { 'Last-Event-ID': cursor } : {}),
+            },
+          },
+          failures,
+        );
         if (
           !response.ok ||
           !response.body ||

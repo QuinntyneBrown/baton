@@ -14,7 +14,7 @@ A diagnostic entry summarizes a client operation without storing its content. A 
 
 A build constant supplies the version on Connect, on Connection and in each entry. The pre-commit hook advances the patch in frontend/package.json and synchronizes VERSION and the lockfile. Angular imports the package version at compile time. The local host serves only the selected production artifact. Preserve the last working artifact until a trusted HTTPS smoke test passes. The request adapter records start time and elapsed duration separately. A local in-memory buffer receives timestamp, version, operation category, duration, outcome, available HTTP status and retry count. Recovery adds elapsed outage time and reconciled update count.
 
-The recorder constructs entries from a fixed field list. It excludes raw exceptions, URLs, headers, bodies and user content. Inspection stays local to the client. The buffer capacity and inspection entry point remain `<TO SUPPLY>`. Session cleanup discards records.
+The recorder constructs entries from a fixed field list. It excludes raw exceptions, URLs, headers, bodies and user content. Inspection stays local to the client. Inspect the last 100 entries locally in the browser console using `performance.getEntriesByName("baton.operation").map(entry => entry.detail)`. No content or destinations are recorded. Session cleanup discards records.
 
 ## Requirements
 

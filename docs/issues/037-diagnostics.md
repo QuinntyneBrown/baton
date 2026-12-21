@@ -1,6 +1,6 @@
 # 037 — Diagnose request failures privately
 
-**Status:** Open · **Type:** Slice · **Journey:** J30 · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** J30 · **Effort:** 2 days
 
 ## Goal
 
@@ -26,15 +26,17 @@ Exercise identity, submission, cancellation and reconnect failures and recovery.
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. [Baton design system](../design-system/README.md) reviewed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and passing
-- [ ] 8. Requirement statuses, journeys and this issue's status updated
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. N/A — Local performance entries only.
+- [x] 4. N/A — No diagnostic UI added.
+- [x] 5. N/A — No visual changes.
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and passing
+- [x] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [036](036-isolation.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
+
+Chrome 0.1.38. Missing performance entries failed first. npm test, production build and seven targeted cases passed. Verified operation metadata, version and redaction. Native performance clock checked separately from deterministic backoff. Restore prior wwwroot to roll back.
