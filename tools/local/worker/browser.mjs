@@ -43,9 +43,17 @@ try {
     upstreamHost,
     publicHostname: "tutti.local",
   });
+  let stream;
+  let resumed = false;
   server = createServer(
     { key: readFileSync(tls + "-key.pem"), cert: readFileSync(tls + ".pem") },
-    gateway.handleRequest,
+    (request, response) => {
+      if (request.method === "GET" && request.url.endsWith("/events")) {
+        stream = response;
+        if (request.headers["last-event-id"]) resumed = true;
+      }
+      gateway.handleRequest(request, response);
+    },
   );
   server.listen(0, "127.0.0.1");
   await once(server, "listening");
@@ -73,8 +81,19 @@ try {
   const { jobId } = await response.json();
   await expect(first).toHaveURL("https://baton.local/jobs/" + jobId);
   await expect(first.locator(".composer__text")).toHaveValue("");
-  await expect(first.locator("main .status")).toHaveText("Succeeded",{timeout:20000});
+  await expect(first.locator(".log")).toContainText("Working", {
+    timeout: 15000,
+  });
+  stream.destroy();
+  await expect(first.getByText(/Reconnecting/)).toBeVisible();
+  await expect(first.locator("main .status")).toHaveText("Succeeded", {
+    timeout: 20000,
+  });
   await expect(first.locator(".log")).toContainText("done");
+  expect(resumed).toBe(true);
+  await expect(
+    first.locator(".log").getByText("Working", { exact: true }),
+  ).toHaveCount(1);
   await first.getByRole("link", { name: "All jobs" }).click();
   await first.locator(".joblist__row").first().click();
   await expect(first.locator("main")).toContainText(jobId);

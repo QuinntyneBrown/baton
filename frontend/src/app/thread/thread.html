@@ -63,7 +63,7 @@
     }
     @if (disconnected()) {
       <p role="status">
-        Updates interrupted.
+        Reconnecting…
         <button class="btn" (click)="retry.set(retry() + 1)">Reload job</button>
       </p>
     }

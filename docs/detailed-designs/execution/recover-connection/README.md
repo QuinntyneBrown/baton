@@ -14,7 +14,7 @@ A lost event stream interrupts live updates. A failed identity check also preven
 
 A disconnect keeps the log visible. The loop owns one abort handle and one timer per active thread. Retry delays advance through 1, 2, 5 and 10 seconds and remain at 10 seconds. A route or session change invalidates pending work. Successful replay resets the delay.
 
-The replay window advances only after applying a validated event. The session and job scope qualify each event identity. Repeated identities contribute no alerts or counts. The cursor format, replay request, snapshot boundary and retention guarantee remain `<TO SUPPLY>`. A gap requires reconciliation against authorized history before declaring recovery.
+The replay window advances only after applying a validated event. The session and job scope qualify each event identity. Repeated identities contribute no alerts or counts. Tutti accepts Last-Event-ID with ledger time, line count and waiting code separated by hyphens. An expired cursor produces reset followed by a fresh stream. Keep the existing log until a valid replacement arrives. Check the final status against the authorized job snapshot.
 
 A failed network check pauses Send and Enter while preserving local editing. An active-token rejection instead locks the workspace. After a successful check the loop reconciles job changes, publishes the count for five seconds and restores explicit submission. Recovery never posts a draft.
 

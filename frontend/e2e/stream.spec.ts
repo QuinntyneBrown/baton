@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-024, L2-036, L2-037, L2-008, L2-025
+// Traces to: L2-024, L2-036, L2-037, L2-008, L2-025, L2-030
 // Description: Follow authenticated execution updates.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -118,4 +118,47 @@ test('L2-025.1 L2-025.3 L2-037.1 copies separate text results and handles denial
   });
   await output.getByText('Copy output').click();
   await expect(page.getByText(/copy it manually/)).toBeVisible();
+});
+
+test('L2-030.1 L2-030.2 L2-030.3 resumes with a cursor, replaces expired replay and releases retries', async ({
+  page,
+}) => {
+  await page.waitForURL('/new');
+  await page.clock.install();
+  let calls = 0;
+  const line = (i: number) =>
+    'id: 1-' +
+    i +
+    '-0\nevent: output\ndata: ' +
+    JSON.stringify({ at: job.startedAt, line: 'line ' + i }) +
+    '\n\n';
+  await page.route(api, (r) => r.fulfill({ json: job }));
+  await page.route(api + '/events', async (r) => {
+    calls++;
+    if (calls > 1)
+      expect(r.request().headers()['last-event-id']).toBe(calls < 7 ? '1-1-0' : '1-3-0');
+    if (calls > 1 && calls < 6) return r.abort();
+    const body =
+      calls === 1
+        ? line(1)
+        : calls === 6
+          ? line(1) + line(2) + line(3)
+          : 'event: reset\ndata: {}\n\n' + line(4);
+    await r.fulfill({ contentType: 'text/event-stream', body });
+  });
+  await page.goto('/jobs/' + jobId);
+  await expect(page.getByText(/Reconnecting/)).toBeVisible();
+  const lines = page.locator('.log__text');
+  await expect(lines).toHaveText(['line 1']);
+  for (const [i, delay] of [1000, 2000, 5000, 10000, 10000].entries()) {
+    await page.clock.fastForward(delay);
+    await expect.poll(() => calls).toBe(i + 2);
+    await page.waitForTimeout(60);
+  }
+  await expect(lines).toHaveText(['line 1', 'line 2', 'line 3']);
+  await page.clock.fastForward(1000);
+  await expect(lines).toHaveText(['line 4']);
+  await page.getByRole('link', { name: 'New job' }).click();
+  await page.clock.fastForward(20000);
+  expect(calls).toBe(7);
 });
