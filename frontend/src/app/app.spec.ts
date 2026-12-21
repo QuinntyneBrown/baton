@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-001, L2-036
+// Traces to: L2-001, L2-002, L2-036
 // Description: Verify the local connection form and restrict token transport.
 import { TestBed } from '@angular/core/testing';
 import { afterEach, expect, it, vi } from 'vitest';
@@ -7,7 +7,23 @@ import { App } from './app';
 
 afterEach(() => vi.unstubAllGlobals());
 
-it('checks once via HTTPS and displays the verified client', async () => {
+it('L2-002.2 keeps a rejected token out of the status message and allows correction', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 401 })));
+  const fixture = TestBed.createComponent(App);
+  fixture.detectChanges();
+  const page = fixture.nativeElement;
+  const token = 'tutti_' + 'x'.repeat(43);
+  page.querySelector('#tok').value = token;
+  page.querySelector('form').dispatchEvent(new Event('submit'));
+  await vi.waitFor(() => {
+    fixture.detectChanges();
+    expect(page.textContent).toContain('Token rejected');
+  });
+  expect(page.textContent).not.toContain(token);
+  expect(page.querySelector('[type=submit]').disabled).toBe(false);
+});
+
+it('L2-001.3 L2-036.3 checks once via HTTPS and displays the verified client', async () => {
   const request = vi.fn().mockResolvedValue(Response.json({ name: 'Studio', id: '123' }));
   vi.stubGlobal('fetch', request);
   const fixture = TestBed.createComponent(App);

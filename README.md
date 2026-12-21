@@ -22,9 +22,11 @@ then open the completed thread to read the review. The planned Angular client
 connects directly to Tutti, which handles authentication, scheduling, execution,
 and job history.
 
-**Project status** — This repository contains the specifications, static HTML
-previews, design system, and local issue viewer. The Angular client is still in
-design. The previews use sample data and need no Tutti server or credentials.
+**Project status** — The first Angular build checks a Tutti client identity.
+The [local deployment instructions](docs/implementation-plan.md#local-deployment)
+cover [Baton](https://baton.local). The [implementation backlog](docs/issues/README.md#implementation-backlog)
+tracks the remaining workspace, job flows and release verification.
+The separate HTML previews use sample data and need no Tutti server or credentials.
 
 ## Quickstart
 

@@ -1,8 +1,10 @@
 # Baton user journeys
 
+Issue codes J01 through J31 refer to the ranks below, zero-padded. See the [delivery plan](implementation-plan.md) for estimates including deployment and verification.
+
 Ranked by expected user value. Completing a job and getting its result come first, followed by protecting work, managing jobs and improving convenience. Rank reflects user impact. Build shared security and accessibility into each journey from the start.
 
-Completion measures working, tested Angular functionality. This repository currently contains designs and static mocks only. Effort estimates are remaining working days for one intermediate developer, including integration and tests. They assume Tutti provides the required APIs. Shared setup is counted once under connection.
+Completion measures working, tested Angular functionality. The identity-check preview covers part of J01. Journey completion still requires live verification. Effort estimates are remaining working days for one intermediate developer, including integration and tests. They assume Tutti provides the required APIs. Shared setup is counted once under connection.
 
 | Rank | Journey | Description | Complete | Effort (days) | L2 requirements |
 |---:|---|---|---:|---:|---|
@@ -41,6 +43,6 @@ Completion measures working, tested Angular functionality. This repository curre
 | Rank | Journey | Description | Complete | Effort (days) | L2 requirements |
 |---:|---|---|---:|---:|---|
 | 30 | Diagnose failures | Identify versions and investigate failed requests without exposing private data. | 0% | 2 | 043, 037 |
-| 31 | Verify coverage | Trace acceptance criteria to tests and identify missing evidence. | 0% | 2 | 044 |
+| 31 | Verify coverage | Trace criteria to cases, run the local matrix and verify release evidence. | 33% | 4 | 044 |
 
 [Acceptance criteria](specs/L2.md) · [Detailed designs and open API questions](detailed-designs/README.md)

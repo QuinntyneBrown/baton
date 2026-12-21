@@ -14,7 +14,7 @@ An acceptance scenario checks one observable outcome. A trace connects that scen
 
 The check parses level-two headings and numbered acceptance criteria from [the specification](../../../specs/L2.md). Each test file begins with comment lines for `Acceptance Test`, `Traces to` and `Description`. The trace lists one or more exact identifiers. A case name includes its identifier and criterion ordinal. For example, `L2-018.2` identifies the accepted submission case.
 
-The checker rejects unknown references and reports uncovered criteria by identifier and ordinal. A maintainer checks ordinal changes against the scenario text after specification edits. A failing run records the expected missing behaviour before implementation. The same case then runs against the change. Fixture or setup failures do not establish behavioural coverage. The runner selection remains `<TO SUPPLY>`.
+The checker rejects unknown references and reports uncovered criteria by identifier and ordinal. A maintainer checks ordinal changes against the scenario text after specification edits. A failing run records the expected missing behaviour before implementation. The same case then runs against the change. Fixture or setup failures do not establish behavioural coverage. Node runs tooling cases and Angular Vitest runs browser-component cases. The root test script checks case names and the manifest against the explicit coverage gaps in tools/uncovered.json. Remove a gap when its named case passes. Release mode rejects all gaps.
 
 ## Requirements
 
