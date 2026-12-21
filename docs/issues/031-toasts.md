@@ -1,6 +1,6 @@
 # 031 — Act on other jobs from notifications
 
-**Status:** Open · **Type:** Slice · **Journey:** J23 · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** J23 · **Effort:** 2 days
 
 ## Goal
 
@@ -28,15 +28,17 @@ Drive all four alert categories and View, View output and Send again. Stack thre
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. [Baton design system](../design-system/README.md) reviewed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and passing
-- [ ] 8. Requirement statuses, journeys and this issue's status updated
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. [Baton design system](../design-system/README.md) reviewed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. N/A — Reuse the existing design system styles and tokens.
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and passing
+- [x] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [030](030-send-again.md), [018](018-refresh-jobs.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
+
+Chrome 0.1.32. Missing toast stack failed first. npm test, production build and targeted tests for all four categories, current suppression, exact navigation, independent timers, failure draft and recovery passed. Restore prior wwwroot to roll back.

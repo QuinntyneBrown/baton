@@ -32,6 +32,30 @@ export function relative(job: Summary, now = Date.now()) {
 
 @Injectable({ providedIn: 'root' })
 export class Jobs {
+  readonly alerts = signal<Summary[]>([]);
+  private handled = new Set<string>();
+  private transitions(index: Map<string, Summary>) {
+    const previous = new Map(this.rows().map((row) => [row.jobId.toLowerCase(), row]));
+    for (const [id, row] of index) {
+      const old = previous.get(id);
+      if (
+        !old ||
+        (old.status === row.status &&
+          old.waiting?.message === row.waiting?.message &&
+          old.attemptCount === row.attemptCount)
+      )
+        continue;
+      const key = JSON.stringify([id, row.status, row.attemptCount, row.waiting?.message]);
+      if (this.handled.has(key)) continue;
+      this.handled.add(key);
+      if (document.hidden || location.pathname.toLowerCase() === '/jobs/' + id) continue;
+      if (
+        ['Running', 'Succeeded', 'Failed'].includes(row.status) ||
+        (row.status === 'Queued' && row.waiting?.message)
+      )
+        this.alerts.update((rows) => [...rows, row]);
+    }
+  }
   readonly offline = signal(false);
   readonly restored = signal<number | null>(null);
   private dismiss?: number;
@@ -97,6 +121,8 @@ export class Jobs {
     this.restored.set(null);
     this.busy = false;
     this.terminal.clear();
+    this.alerts.set([]);
+    this.handled.clear();
     this.session?.cancel.abort();
     this.session = undefined;
     this.draft = new Draft();
@@ -183,6 +209,7 @@ export class Jobs {
         if (status && active(row)) index.set(key, { ...row, status });
         else if (!active(row)) this.terminal.set(key, row.status);
       }
+      this.transitions(index);
       this.rows.set(
         [...index.values()].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)),
       );

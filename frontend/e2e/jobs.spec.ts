@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-019, L2-021, L2-037, L2-007, L2-022, L2-035, L2-008, L2-020, L2-031, L2-015, L2-017
+// Traces to: L2-019, L2-021, L2-037, L2-007, L2-022, L2-035, L2-008, L2-020, L2-031, L2-015, L2-017, L2-032, L2-033, L2-027
 // Description: Inspect paged job history without rendering untrusted markup.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -341,4 +341,72 @@ test('L2-015.1 L2-015.2 L2-015.3 L2-017.3 L2-035.3 merges owned prerequisites an
   await expect(page.getByText('Check draft.')).toBeVisible();
   expect(new Set(body.dependsOn)).toEqual(new Set(items.slice(0, 32).map((item) => item.jobId)));
   expect(body.dependsOn).toHaveLength(32);
+});
+
+test('L2-032.1 L2-032.2 L2-032.3 L2-033.1 L2-033.2 L2-033.3 L2-027.1 stacks, pauses and routes alerts', async ({
+  page,
+}) => {
+  await page.waitForURL('/new');
+  await page.clock.install();
+  let items = rows.slice(0, 4).map((row, i) => ({
+    ...row,
+    title: 'Task ' + i,
+    status: 'Queued',
+    waiting: undefined as { message: string } | undefined,
+  }));
+  await page.route('https://tutti.local/api/jobs?*', (r) => r.fulfill({ json: { items } }));
+  await page.route('https://tutti.local/api/jobs/' + items[2].jobId, (r) =>
+    r.fulfill({ json: { ...items[2], draft: { title: 'Bad', prompt: 'Fix this', kind: 'test' } } }),
+  );
+  await page.reload();
+  await expect(page.locator('.joblink')).toHaveCount(4);
+  const editor = page.locator('.composer__text');
+  await editor.focus();
+  items = items.map((row, i) => ({
+    ...row,
+    status: ['Running', 'Succeeded', 'Failed', 'Queued'][i],
+    waiting: i === 3 ? { message: 'All busy' } : undefined,
+  }));
+  await page.clock.fastForward(15000);
+  const alerts = page.locator('.toast');
+  await expect(alerts).toHaveCount(4, { timeout: 2500 });
+  await expect(editor).toBeFocused();
+  await expect(page.locator('.toast--warning')).toContainText('All busy');
+  await page.locator('.toast--warning').getByRole('button', { name: 'Dismiss' }).click();
+  await expect(alerts).toHaveCount(3);
+  await page.locator('.toast--info').hover();
+  await page.locator('.toast--success button').first().focus();
+  await page.clock.fastForward(16000);
+  await expect(alerts).toHaveCount(3);
+  await page.mouse.move(10, 10);
+  await editor.focus();
+  await page.clock.fastForward(8100);
+  await expect(alerts).toHaveCount(1);
+  await page.locator('.toast--danger').getByText('Send again').click();
+  await expect(editor).toHaveValue('Fix this');
+  await expect(alerts).toHaveCount(0);
+});
+test('L2-032.2 L2-032.3 suppresses the current job and opens exact alert targets', async ({
+  page,
+}) => {
+  await page.waitForURL('/new');
+  let items = rows.slice(0, 3).map((row) => ({ ...row, status: 'Queued' }));
+  await page.route('https://tutti.local/api/jobs?*', (r) => r.fulfill({ json: { items } }));
+  await page.route('https://tutti.local/api/jobs/*-*', (r) => {
+    const row = items.find((x) => r.request().url().endsWith(x.jobId))!;
+    return r.fulfill({
+      json: { ...row, draft: { ...row, prompt: 'Job' }, result: { output: 'Done' } },
+    });
+  });
+  await page.goto('/jobs/' + items[0].jobId);
+  await expect(page.locator('.joblink')).toHaveCount(3);
+  items = items.map((row, i) => ({ ...row, status: i === 2 ? 'Succeeded' : 'Running' }));
+  await page.getByText('Refresh jobs').click();
+  await expect(page.locator('.toast')).toHaveCount(2);
+  await page.locator('.toast--info').getByText('View', { exact: true }).click();
+  await expect(page).toHaveURL('/jobs/' + items[1].jobId);
+  await page.locator('.toast--success').getByText('View output').click();
+  await expect(page).toHaveURL('/jobs/' + items[2].jobId);
+  await expect(page.locator('.output')).toContainText('Done');
+  await expect(page.locator('.toast')).toHaveCount(0);
 });

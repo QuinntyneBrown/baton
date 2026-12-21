@@ -1,3 +1,4 @@
+import { Toast } from './toast/toast';
 import { Composer } from './composer/composer';
 import { version } from '../../package.json';
 import { Component, signal, computed, inject, PendingTasks, DestroyRef } from '@angular/core';
@@ -22,6 +23,7 @@ import { SessionStore, Pair } from './session-store';
 @Component({
   selector: 'app-root',
   imports: [
+    Toast,
     Recent,
     Thread,
     Composer,

@@ -1,0 +1,25 @@
+<div
+  class="toast"
+  [class]="'toast--' + tone"
+  (mouseenter)="pause('hover')"
+  (mouseleave)="resume('hover')"
+  (focusin)="pause('focus')"
+  (focusout)="resume('focus')"
+>
+  <div class="toast__body">
+    <p class="toast__title">{{ row().status }} · {{ row().title }}</p>
+    <p class="toast__text">{{ details }}</p>
+    @if (error()) {
+      <p>Couldn’t load the draft. Open the job to retry.</p>
+    }
+    <div class="toast__actions">
+      <button class="btn btn--sm" (click)="view()">
+        {{ tone === 'success' ? 'View output' : 'View' }}
+      </button>
+      @if (tone === 'danger') {
+        <button class="btn btn--sm" (click)="again()">Send again</button>
+      }
+    </div>
+  </div>
+  <button class="btn toast__close" aria-label="Dismiss" (click)="dismiss()">×</button>
+</div>

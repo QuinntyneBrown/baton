@@ -70,3 +70,7 @@ Each timer pauses independently while a person examines the message.
 A denied permission keeps in-app updates available.
 
 ![Behaviour — Enable device alerts — Receive job updates](diagrams/sequence-enable-device-alerts.png)
+
+## Foreground routing
+
+Compare each full-ID summary to its prior snapshot and suppress unchanged or already handled transitions. A notice owns a remaining millisecond budget and a pair of hover and focus flags. Revalidate ownership and failure state before loading a draft from an alert.
