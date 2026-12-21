@@ -3,6 +3,9 @@
 // Description: Guard private content through initial verification and a delayed restart.
 import { test, expect } from '@playwright/test';
 
+test.beforeEach(async({context})=>{
+  await context.route('https://tutti.local/api/jobs**', r=>r.fulfill({json:{items:[]}}));
+});
 test.use({ channel: 'chrome', baseURL: 'https://baton.local' });
 
 test('L2-035.1 L2-002.1 L2-035.2 guards entry and rejected restore', async ({ page }) => {

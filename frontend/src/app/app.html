@@ -55,6 +55,7 @@
         >
       </div>
       <div class="sidebar__scroll">
+        <app-recent [path]="path()" (open)="navigate($event.event,$event.path)" />
         <a
           class="btn sidebar__all"
           href="/jobs"

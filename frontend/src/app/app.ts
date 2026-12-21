@@ -11,6 +11,7 @@ import {
 } from '../../projects/components/directives';
 import { ThemeToggle } from '../../projects/components/theme-toggle/theme-toggle';
 import { Connection, Client } from './connection/connection';
+import { Recent } from './recent/recent';
 import { Thread } from './thread/thread';
 import { Jobs } from './jobs';
 import { HistoryPage } from './history/history';
@@ -20,7 +21,7 @@ import { SessionStore, Pair } from './session-store';
 @Component({
   selector: 'app-root',
   imports: [
-    Thread,
+    Recent, Thread,
     HistoryPage,
     Connection,
     SignOut,

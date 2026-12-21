@@ -4,6 +4,9 @@
 import { test, expect } from '@playwright/test';
 import { version } from '../package.json';
 
+test.beforeEach(async({context})=>{
+  await context.route('https://tutti.local/api/jobs**', r=>r.fulfill({json:{items:[]}}));
+});
 test.use({ channel: 'chrome', baseURL: 'https://baton.local' });
 
 test('L2-003.1 L2-003.2 L2-003.3 L2-043.3 retains settings and recovers', async ({ page }) => {

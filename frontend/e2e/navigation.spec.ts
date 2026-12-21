@@ -2,6 +2,9 @@
 // Traces to: L2-007, L2-038, L2-040
 // Description: Check public recovery, guarded navigation and responsive layout.
 import { test, expect } from '@playwright/test';
+test.beforeEach(async({context})=>{
+  await context.route('https://tutti.local/api/jobs**', r=>r.fulfill({json:{items:[]}}));
+});
 test.use({ channel: 'chrome', baseURL: 'https://baton.local' });
 
 test('L2-007.4 L2-007.1 L2-038.1 L2-038.2 L2-038.3 L2-040.1 guards navigation', async ({

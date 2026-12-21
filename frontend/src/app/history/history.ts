@@ -11,6 +11,6 @@ export class HistoryPage {
   protected readonly relative = relative;
   protected readonly labels = ['All', 'In progress', 'Succeeded', 'Failed', 'Cancelled'];
   constructor() {
-    void this.jobs.refresh();
+    if(this.jobs.state()!=='error')void this.jobs.refresh();
   }
 }

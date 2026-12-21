@@ -4,6 +4,9 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
+test.beforeEach(async({context})=>{
+  await context.route('https://tutti.local/api/jobs**', r=>r.fulfill({json:{items:[]}}));
+});
 test.use({ channel: 'chrome', baseURL: 'https://baton.local' });
 
 test('L2-039.1 L2-039.2 L2-040.1 toggles accessible palettes from Connect and New job', async ({

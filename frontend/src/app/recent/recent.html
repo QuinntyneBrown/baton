@@ -1,0 +1,29 @@
+@if(jobs.state()==='error'){
+ <p class="sidebar__label">Couldn’t load recent jobs.</p>
+ <button class="btn btn--ghost btn--sm" (click)="jobs.refresh()">Try again</button>
+} @else if(!jobs.rows().length && jobs.state()!=='ready'){
+ <span class="visually-hidden">Loading recent jobs</span>
+ @for(n of [1,2,3];track n){<span class="skeleton skeleton--joblink"></span>}
+} @else if(!jobs.rows().length){
+ <p class="sidebar__label">Your first job will appear here.</p>
+} @else {
+ @for(group of groups();track group.name){
+  @if(group.rows.length){
+    <div class="sidebar__group">
+      <p class="sidebar__label">{{group.name}}</p>
+      <ul class="sidebar__list" [attr.aria-label]="group.name">
+       @for(job of group.rows;track job.jobId){
+        @let url='/jobs/'+job.jobId;
+        <li><a class="joblink" [href]="url" [title]="job.title" [attr.aria-current]="path()===url?'page':null" (click)="open.emit({event:$event,path:url})">
+          <span class="dot" [class]="'dot--'+job.status.toLowerCase()" aria-hidden="true"></span>
+          <span class="joblink__title truncate">{{job.title}}</span>
+          <span class="joblink__when">{{relative(job,now())}}</span>
+          <span class="visually-hidden">, {{job.status}}</span>
+        </a></li>
+       }
+      </ul>
+    </div>
+  }
+ }
+ <button class="btn btn--ghost btn--sm" [disabled]="jobs.state()==='loading'" (click)="jobs.refresh()">Refresh jobs</button>
+}
