@@ -1,3 +1,4 @@
+import { Draft } from './draft';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { SessionStore } from './session-store';
 
@@ -29,6 +30,8 @@ export function relative(job: Summary, now = Date.now()) {
 
 @Injectable({ providedIn: 'root' })
 export class Jobs {
+  draft = new Draft();
+  accepted?: { jobId: string; status: string };
   private readonly store = inject(SessionStore);
   private session?: { generation: number; id: string; cancel: AbortController; reject: () => void };
   readonly rows = signal<Summary[]>([]);
@@ -54,6 +57,8 @@ export class Jobs {
   clear() {
     this.session?.cancel.abort();
     this.session = undefined;
+    this.draft = new Draft();
+    this.accepted = undefined;
     this.rows.set([]);
     this.state.set('idle');
   }

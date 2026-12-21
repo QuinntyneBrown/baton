@@ -81,7 +81,7 @@
     <div class="app__main">
       @if (path().startsWith('/jobs/')) {
         <app-thread [id]="path().slice(6)"
-          ><app-composer [client]="client" [starters]="false"
+          ><app-composer (open)="go($event)" [client]="client" [starters]="false"
         /></app-thread>
       } @else if (path() === '/jobs') {
         <app-history />
@@ -116,7 +116,7 @@
                 (confirmed)="signOut()"
               />
             </div>
-            <app-composer [client]="client" />
+            <app-composer (open)="go($event)" [client]="client" />
           </div>
         </main>
       }

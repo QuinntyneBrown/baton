@@ -4,13 +4,13 @@ Issue codes J01 through J31 refer to the ranks below, zero-padded. See the [deli
 
 Ranked by expected user value. Completing a job and getting its result come first, followed by protecting work, managing jobs and improving convenience. Rank reflects user impact. Build shared security and accessibility into each journey from the start.
 
-Completion measures working, tested Angular functionality. The deployed client verifies and restores identities. Job execution remains open. Effort estimates are remaining working days for one intermediate developer, including integration and tests. They assume Tutti provides the required APIs. Shared setup is counted once under connection.
+Completion measures working, tested Angular functionality. The deployed client verifies and restores identities. Job submission opens the accepted thread. Effort estimates are remaining working days for one intermediate developer, including integration and tests. They assume Tutti provides the required APIs. Shared setup is counted once under connection.
 
 | Rank | Journey | Description | Complete | Effort (days) | L2 requirements |
 |---:|---|---|---:|---:|---|
 | 1 | Connect to Tutti | Verify an address and token, then confirm the connected client and identify the release. | 100% | 0 | 001, 036 |
-| 2 | Write a prompt | Start from a suggestion or edit multiline instructions and check the destination. | 85% | 0.3 | 009, 041 |
-| 3 | Submit a job | Correct draft errors, send once and open the accepted job. | 0% | 3 | 017–018, 041 |
+| 2 | Write a prompt | Start from a suggestion or edit multiline instructions and check the destination. | 100% | 0 | 009, 041 |
+| 3 | Submit a job | Correct draft errors, send once, preserve later edits and open the accepted job. | 100% | 0 | 017–018, 041 |
 | 4 | Follow live progress | See the request, settings, computer, attempts, elapsed time and events. | 20% | 4.8 | 022, 024, 037, 042 |
 | 5 | Use a result | Read and copy text, JSON or individual result fields. | 0% | 2 | 025, 037 |
 | 6 | Resume a private session | Restore access while keeping other clients’ jobs and credentials private. | 50% | 1.5 | 035–037 |

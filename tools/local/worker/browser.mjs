@@ -62,20 +62,17 @@ try {
   }
   const first = await connect(config.a);
   const other = await connect(config.b);
-  const response = await first.request.post(origin + "/api/jobs", {
-    headers: {
-      Origin: "https://baton.local",
-      Authorization: "Bearer " + config.a,
-    },
-    maxRedirects: 0,
-    data: {
-      kind: "review",
-      title: "Private fixture",
-      prompt: "Return the word done.",
-    },
-  });
+  const post = first.waitForResponse(
+    (r) => r.url() === origin + "/api/jobs" && r.request().method() === "POST",
+  );
+  await first.getByLabel("Job kind", { exact: true }).selectOption("review");
+  await first.locator(".composer__text").fill("Return the word done.");
+  await first.getByRole("button", { name: "Send", exact: true }).click();
+  const response = await post;
   expect(response.status()).toBe(202);
   const { jobId } = await response.json();
+  await expect(first).toHaveURL("https://baton.local/jobs/" + jobId);
+  await expect(first.locator(".composer__text")).toHaveValue("");
   await first.getByRole("link", { name: "All jobs" }).click();
   await first.locator(".joblist__row").first().click();
   await expect(first.locator("main")).toContainText(jobId);

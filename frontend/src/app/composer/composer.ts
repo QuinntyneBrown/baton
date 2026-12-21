@@ -1,4 +1,5 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { guid, Jobs } from '../jobs';
+import { Component, inject, output, computed, input, signal } from '@angular/core';
 import { BatonComposer, BatonStarter } from '../../../projects/components/directives';
 import { Client } from '../connection/connection';
 
@@ -17,10 +18,13 @@ export class Composer {
     { kind: 'Spec', text: 'Write a one-page spec from a rough idea' },
   ];
   readonly kinds = ['Implement', 'Spec', 'Design', 'Test', 'Review', 'Custom'];
-  readonly prompt = signal('');
-  readonly kind = signal('implement');
-  readonly override = signal<string | undefined>(undefined);
-  readonly title = computed(() => this.override() ?? this.prompt().split('\n', 1)[0].trim());
+  readonly open = output<string>();
+  private readonly jobs = inject(Jobs);
+  readonly draft = this.jobs.draft;
+  readonly prompt = this.draft.prompt;
+  readonly kind = this.draft.kind;
+  readonly override = this.draft.override;
+  readonly title = this.draft.title;
   readonly count = computed(() => this.prompt().length.toLocaleString('en-US'));
   readonly expanded = signal(false);
   readonly attempted = signal(false);
@@ -36,9 +40,52 @@ export class Composer {
     event.preventDefault();
     if (!event.repeat) this.send();
   }
-  send() {
+  async send() {
+    const draft = this.draft;
+    if (draft.pending()) return;
     this.attempted.set(true);
     if (this.badTitle()) this.expanded.set(true);
     if (this.badTitle() || this.badPrompt()) return;
+
+    const revision = draft.revision;
+    const body = JSON.stringify({ prompt: this.prompt(), title: this.title(), kind: this.kind() });
+    draft.pending.set(true);
+    draft.uncertain.set(false);
+    draft.problem.set('');
+    try {
+      const response = await this.jobs.request('', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+      });
+      if (response.status === 400 || response.status === 422) {
+        const problem = await response.json().catch(() => null);
+        const message = Object.values(problem?.errors ?? {}).flat()[0];
+        draft.problem.set(
+          typeof message === 'string' &&
+            message.length <= 240 &&
+            !/tutti_|bearer|[<>]/i.test(message)
+            ? message
+            : 'Check the job settings and try again.',
+        );
+        return;
+      }
+      if (response.status !== 202) throw Error();
+      const { jobId, status } = await response.json();
+      if (!guid.test(jobId)) throw Error();
+      if (draft !== this.jobs.draft) return;
+      if (revision === draft.revision) {
+        draft.reset();
+        this.attempted.set(false);
+        this.expanded.set(false);
+      }
+      this.jobs.accepted = { jobId, status: status || 'Queued' };
+      void this.jobs.refresh();
+      this.open.emit('/jobs/' + jobId);
+    } catch {
+      draft.uncertain.set(true);
+    } finally {
+      draft.pending.set(false);
+    }
   }
 }

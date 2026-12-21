@@ -23,7 +23,7 @@ export interface Job {
 })
 export class Thread {
   readonly id = input.required<string>();
-  private readonly jobs = inject(Jobs);
+  protected readonly jobs = inject(Jobs);
   protected readonly job = signal<Job | null>(null);
   protected readonly state = signal<'loading' | 'unavailable' | 'error' | 'ready'>('loading');
   protected readonly copyStatus = signal('');
@@ -67,6 +67,7 @@ export class Thread {
         typeof job.status !== 'string'
       )
         throw Error();
+      if (this.jobs.accepted?.jobId === id) this.jobs.accepted = undefined;
       this.job.set(job);
       this.state.set('ready');
     } catch {

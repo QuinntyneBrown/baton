@@ -61,3 +61,7 @@ Collecting errors together preserves the entire draft for correction.
 A lost response leaves the draft available without an automatic retry.
 
 ![Behaviour — Handle acceptance — Submit a job](diagrams/sequence-handle-acceptance.png)
+
+## Submission ownership
+
+The authenticated workspace owns one draft. Take an immutable snapshot at activation and lock only submission until completion. Compare revisions before clearing. Validate the accepted identifier before routing. A failed transport leaves a link to history and never triggers a replay. Invalidate outstanding actions on session teardown.

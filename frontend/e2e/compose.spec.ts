@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-009, L2-012, L2-017, L2-041
+// Traces to: L2-009, L2-012, L2-017, L2-041, L2-018
 // Description: Compose a job using keyboard or starters.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -69,4 +69,58 @@ test('L2-041.3 paints near-limit edits within 100 ms', async ({ page }) => {
     return times;
   });
   expect(times.sort((a, b) => a - b)[94]).toBeLessThan(100);
+});
+
+const jobId = '78901234-4321-4321-4321-123456789012';
+test('L2-018.1 L2-018.2 L2-017.2 sends once and preserves later changes', async ({ page }) => {
+  let calls = 0;
+  const hold = Promise.withResolvers<void>();
+  const prompt = page.locator('.composer__text');
+  await prompt.fill('a');
+  await page.route('https://tutti.local/api/jobs', async (r) => {
+    calls++;
+    expect(r.request().headers()['authorization']).toBe('Bearer tutti_' + 'x'.repeat(43));
+    expect(r.request().postDataJSON()).toMatchObject({
+      title: 'a',
+      prompt: 'a',
+      kind: 'implement',
+    });
+    await hold.promise;
+    await r.fulfill({ status: 202, json: { jobId, status: 'Queued' } });
+  });
+  await page.route('https://tutti.local/api/jobs/' + jobId, async (r) => {
+    await r.fulfill({
+      json: { jobId, status: 'Queued', draft: { title: 'a', prompt: 'a', kind: 'implement' } },
+    });
+  });
+  await prompt.press('Enter');
+  await prompt.press('Enter');
+  await expect(page.getByRole('button', { name: 'Sending' })).toBeDisabled();
+  await prompt.fill('Later');
+  hold.resolve();
+  await expect(page).toHaveURL('/jobs/' + jobId);
+  await expect(page.locator('main .status')).toHaveText('Queued');
+  await expect(prompt).toHaveValue('Later');
+  expect(calls).toBe(1);
+});
+test('L2-018.3 L2-018.4 L2-017.2 retains corrections and uncertain requests', async ({ page }) => {
+  const prompt = page.locator('.composer__text');
+  const text = 'a'.repeat(200) + '\n' + 'x'.repeat(65536 - 201);
+  await prompt.fill(text);
+  let calls = 0;
+  await page.route('https://tutti.local/api/jobs', async (r) => {
+    expect(r.request().postDataJSON().title.length).toBe(200);
+    if (++calls === 1)
+      await r.fulfill({ status: 400, json: { errors: { title: ['Choose a different title.'] } } });
+    else await r.abort();
+  });
+  await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await expect(page.getByText('Choose a different title.')).toBeVisible();
+  await prompt.press('Enter');
+  await expect(page.getByText(/already exist/)).toBeVisible();
+  await expect(prompt).toHaveValue(text);
+  await page.getByRole('link', { name: 'Review history' }).click();
+  await page.getByRole('link', { name: 'New job' }).click();
+  await expect(prompt).toHaveValue(text);
+  expect(calls).toBe(2);
 });

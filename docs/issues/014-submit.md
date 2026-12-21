@@ -1,6 +1,6 @@
 # 014 — Submit once and open the accepted job
 
-**Status:** Open · **Type:** Slice · **Journey:** J03 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J03 · **Effort:** 3 days
 
 ## Goal
 
@@ -30,15 +30,17 @@ Run a harmless text job on the test worker. Assert one POST /api/jobs on repeate
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. [Baton design system](../design-system/README.md) reviewed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and passing
-- [ ] 8. Requirement statuses, journeys and this issue's status updated
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. [Baton design system](../design-system/README.md) reviewed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. N/A — Reuse the existing design system styles and tokens.
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and passing
+- [x] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [011](011-thread.md), [013](013-compose.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
+
+Chrome 0.1.15. Pending-state test failed before implementation. npm test, production build, all 18 browser cases and isolated Tutti submission passed. Verified one POST, 202, draft reset, review after response loss, later edits and client isolation. Roll back with prior wwwroot.

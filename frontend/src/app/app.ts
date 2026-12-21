@@ -87,6 +87,10 @@ export class App {
   protected navigate(event: MouseEvent, path: string) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    this.go(path);
+  }
+
+  protected go(path: string) {
     this.menuOpen.set(false);
     if (!this.identity()) return this.connect();
     if (this.path() !== path) history.pushState(null, '', path);
