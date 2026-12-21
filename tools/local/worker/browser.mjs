@@ -1,0 +1,98 @@
+// Acceptance Test
+// Traces to: L2-019, L2-022, L2-035
+// Description: Use the deployed SPA against Tutti on a disposable mesh with an in-memory agent.
+import { createRequire } from "node:module";
+import { createServer } from "node:https";
+import { readFileSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { createInterface } from "node:readline";
+import { homedir } from "node:os";
+import { createGateway } from "../../../../tutti/scripts/lib/gateway.mjs";
+
+const { chromium, expect } = createRequire(
+  new URL("../../../frontend/package.json", import.meta.url),
+)("@playwright/test");
+const tls = homedir() + "/Library/Application Support/Tutti/tls/tutti.local";
+const node = spawn(
+  "dotnet",
+  ["run", "--no-launch-profile", "--project", "tools/local/worker"],
+  { stdio: ["pipe", "pipe", "inherit"] },
+);
+const exit = once(node, "exit");
+let browser, server;
+try {
+  const config = await new Promise((resolve, reject) => {
+    const timer = setTimeout(
+      () => reject(Error("Worker startup timed out")),
+      30000,
+    );
+    createInterface({ input: node.stdout }).on("line", (line) => {
+      if (!line.startsWith('{"port":')) return;
+      clearTimeout(timer);
+      resolve(JSON.parse(line));
+    });
+    exit.then(() => {
+      clearTimeout(timer);
+      reject(Error("Worker exited"));
+    });
+  });
+  const upstreamHost = "127.0.0.1:" + config.port;
+  const gateway = createGateway({
+    apiUrl: "http://" + upstreamHost,
+    upstreamHost,
+    publicHostname: "tutti.local",
+  });
+  server = createServer(
+    { key: readFileSync(tls + "-key.pem"), cert: readFileSync(tls + ".pem") },
+    gateway.handleRequest,
+  );
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const origin = "https://tutti.local:" + server.address().port;
+  browser = await chromium.launch({ channel: "chrome" });
+  async function connect(token) {
+    const page = await browser.newPage();
+    await page.goto("https://baton.local/connect");
+    await page.locator("#addr").fill(origin);
+    await page.locator("#tok").fill(token);
+    await page.locator("[type=submit]").click();
+    await expect(page.locator(".newjob")).toBeVisible();
+    return page;
+  }
+  const first = await connect(config.a);
+  const other = await connect(config.b);
+  const response = await first.request.post(origin + "/api/jobs", {
+    headers: {
+      Origin: "https://baton.local",
+      Authorization: "Bearer " + config.a,
+    },
+    maxRedirects: 0,
+    data: {
+      kind: "review",
+      title: "Private fixture",
+      prompt: "Return the word done.",
+    },
+  });
+  expect(response.status()).toBe(202);
+  const { jobId } = await response.json();
+  await first.getByRole("link", { name: "All jobs" }).click();
+  await first.locator(".joblist__row").first().click();
+  await expect(first.locator("main")).toContainText(jobId);
+  await first.reload();
+  await expect(first.locator("main")).toContainText("Return the word done.");
+  await other.goto(first.url());
+  await expect(other.locator("main")).toContainText("Job unavailable");
+  await other.getByRole("navigation").getByText("All jobs").click();
+  await expect(other.locator("main")).toContainText("No jobs yet");
+  console.log(
+    "Isolated worker passed history, thread refresh and second-client denial.",
+  );
+} finally {
+  await browser?.close();
+  server?.closeAllConnections();
+  server?.close();
+  node.stdin.end();
+  const [code] = await exit;
+  if (code !== 0) throw Error("Worker cleanup failed");
+}

@@ -78,7 +78,9 @@
       </a>
     </nav>
     <div class="app__main">
-      @if (path() === '/jobs') {
+      @if (path().startsWith('/jobs/')) {
+        <app-thread [id]="path().slice(6)" />
+      } @else if (path() === '/jobs') {
         <app-history />
       } @else if (path() === '/connection') {
         <app-connection

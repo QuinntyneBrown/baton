@@ -11,7 +11,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 1 | Connect to Tutti | Verify an address and token, then confirm the connected client and identify the release. | 100% | 0 | 001, 036 |
 | 2 | Write a prompt | Start from a suggestion or type and edit multiline instructions. | 0% | 2 | 009, 041 |
 | 3 | Submit a job | Correct draft errors, send once and open the accepted job. | 0% | 3 | 017–018, 041 |
-| 4 | Follow live progress | See the request, settings, computer, attempts, elapsed time and events. | 0% | 5 | 022, 024, 037, 042 |
+| 4 | Follow live progress | See the request, settings, computer, attempts, elapsed time and events. | 20% | 4.8 | 022, 024, 037, 042 |
 | 5 | Use a result | Read and copy text, JSON or individual result fields. | 0% | 2 | 025, 037 |
 | 6 | Resume a private session | Restore access while keeping other clients’ jobs and credentials private. | 50% | 1.5 | 035–037 |
 | 7 | Recover access | Resolve rejected credentials, rate limits or an unreachable host. | 100% | 0 | 002 |
@@ -21,7 +21,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 11 | Send again | Edit and resubmit a previous request while preserving its history. | 0% | 1.5 | 027 |
 | 12 | Cancel unfinished work | Review consequences, confirm or dismiss cancellation, and handle rejection. | 0% | 2 | 028–029 |
 | 13 | Choose where work runs | Set title, kind, repository, ref, required capabilities and branch pushing. | 0% | 2.5 | 012–013 |
-| 14 | Navigate the workspace | Open recent jobs, history, settings or direct links and recover invalid links. | 40% | 2 | 007–008, 041 |
+| 14 | Navigate the workspace | Open recent jobs, history, settings or direct links and recover invalid links. | 60% | 1.5 | 007–008, 041 |
 | 15 | Find past work | Browse counts, search and filter jobs, or retry loading history. | 60% | 2 | 019–021, 041 |
 | 16 | Explain a delay | Identify queue conditions and dependencies blocking execution. | 0% | 1 | 023 |
 | 17 | Chain jobs | Choose prerequisite jobs or submit a follow-up from a thread. | 0% | 2 | 015 |

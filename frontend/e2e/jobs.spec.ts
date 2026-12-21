@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-019, L2-021, L2-037
+// Traces to: L2-019, L2-021, L2-037, L2-007, L2-022, L2-035
 // Description: Inspect paged job history without rendering untrusted markup.
 import { test, expect } from '@playwright/test';
 test.use({ channel: 'chrome', baseURL: 'https://baton.local' });
@@ -68,4 +68,77 @@ test('L2-021.2 L2-021.3 retry distinguishes failure and empty history', async ({
   await expect(page.locator('main')).toContainText('No jobs yet');
   await page.locator('main').getByText('New job').click();
   await expect(page).toHaveURL(/\/new$/);
+});
+
+test('L2-022.1 L2-022.2 L2-022.3 L2-007.2 L2-007.3 loads the whole GUID on retry and refresh', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const id = rows[1].jobId;
+  await page.route('https://tutti.local/api/jobs?*', (r) => r.fulfill({ json: { items: rows } }));
+  const gate = Promise.withResolvers<void>();
+  let attempts = 0;
+  await page.route('https://tutti.local/api/jobs/' + id, async (r) => {
+    await gate.promise;
+    if (!attempts++) return r.abort();
+    return r.fulfill({
+      json: {
+        jobId: id,
+        status: 'Succeeded',
+        client: { id: 'a' },
+        draft: {
+          title: 'Review 1',
+          prompt: 'Line 1\nLine 2',
+          kind: 'review',
+          priority: 'high',
+          timeLimitSeconds: 120,
+          requiredCapabilities: ['agent:test'],
+          repository: { url: 'https://example.org/repo', ref: 'main' },
+        },
+      },
+    });
+  });
+  await page.getByRole('link', { name: 'All jobs' }).click();
+  await page.locator('.joblist__row').nth(1).click();
+  const main = page.locator('main');
+  await expect(main).toContainText('Loading job');
+  gate.resolve();
+  await expect(main).toContainText(id);
+  await main.getByText('Try again').click();
+  await expect(main).toContainText('Line 2');
+  await page.reload();
+  for (const value of [
+    id,
+    'Review 1',
+    'Line 1',
+    'Line 2',
+    'Succeeded',
+    'review',
+    'agent:test',
+    '120',
+    'high',
+    'main',
+    'example.org',
+  ])
+    await expect(main).toContainText(value);
+  await main.getByRole('button', { name: 'Copy ID' }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(id);
+});
+test('L2-037.2 L2-035.3 rejects malformed and inaccessible threads', async ({ page }) => {
+  let calls = 0;
+  await page.route('https://tutti.local/api/jobs/**', (r) => {
+    calls++;
+    return r.fulfill({ status: calls === 1 ? 403 : 404, body: 'private content' });
+  });
+  await expect(page).toHaveURL(/\/new$/);
+  await page.goto('/jobs/not-a-guid');
+  await expect(page.locator('main')).toContainText('unavailable');
+  expect(calls).toBe(0);
+  for (const row of rows.slice(0, 2)) {
+    await page.goto('/jobs/' + row.jobId);
+    await expect(page.locator('main')).toContainText('Job unavailable');
+    await expect(page.locator('body')).not.toContainText('private content');
+  }
+  expect(calls).toBe(2);
 });

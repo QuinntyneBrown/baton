@@ -11,6 +11,7 @@ import {
 } from '../../projects/components/directives';
 import { ThemeToggle } from '../../projects/components/theme-toggle/theme-toggle';
 import { Connection, Client } from './connection/connection';
+import { Thread } from './thread/thread';
 import { Jobs } from './jobs';
 import { HistoryPage } from './history/history';
 import { SignOut } from './sign-out/sign-out';
@@ -19,6 +20,7 @@ import { SessionStore, Pair } from './session-store';
 @Component({
   selector: 'app-root',
   imports: [
+    Thread,
     HistoryPage,
     Connection,
     SignOut,
@@ -57,7 +59,9 @@ export class App {
   protected readonly path = signal(location.pathname);
   protected readonly menuOpen = signal(false);
   protected readonly notFound = computed(
-    () => !['/', '/connect', '/new', '/jobs', '/connection'].includes(this.path()),
+    () =>
+      !this.path().startsWith('/jobs/') &&
+      !['/', '/connect', '/new', '/jobs', '/connection'].includes(this.path()),
   );
 
   protected closeMenu() {

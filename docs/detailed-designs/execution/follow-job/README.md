@@ -12,7 +12,7 @@ A thread combines the original request with an ordered execution log. An attempt
 - **`ThreadSession`** — coordinates the snapshot and live stream. Its entry point is `apply(event: JobEvent): void`.
 - **`EventLog`** — keeps ordered events and a visible range. Its entry point is `append(event: JobEvent): void`.
 
-The router validates the full GUID before loading the authorized snapshot. Its detail and historical log contract remains `<TO SUPPLY>`. A route change clears the old view and aborts its requests. The header exposes the copyable ID, title and status. The immutable request shows prompt, kind, ref, repository, capabilities, limit and priority. Loading failure offers retry and history.
+The router validates the full GUID before loading the authorized snapshot. GET /api/jobs/{id} returns jobId, client, draft, status and execution metadata. Match the ID and client before binding draft fields. Treat 403, 404 and mismatches identically. A route change clears the old view and aborts its requests. The header exposes the copyable ID, title and status. The immutable request shows prompt, kind, ref, repository, capabilities, limit and priority. Loading failure offers retry and history.
 
 Queued work shows the reported shortage. Blocked work links accessible prerequisites and shows each computer and status. A failed or cancelled prerequisite prevents execution. Running work uses a one-second clock derived from the attempt start. The percentage rounds to the nearest integer and caps at 100. At 252 seconds of 2,700 the indicator reads 9 percent and exposes both durations.
 

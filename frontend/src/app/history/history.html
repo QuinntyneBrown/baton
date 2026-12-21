@@ -33,7 +33,7 @@
     <ul class="joblist">
       @for (row of jobs.rows(); track row.jobId) {
         <li>
-          <div class="joblist__row">
+          <a class="joblist__row" [href]="'/jobs/' + row.jobId">
             <span class="joblist__status"
               ><span class="status" [class]="'status--' + row.status.toLowerCase()">{{
                 row.status
@@ -49,7 +49,7 @@
             <span class="joblist__kind">{{ row.kind }}</span>
             <span class="joblist__computer truncate">{{ row.node || '—' }}</span>
             <span class="joblist__when">{{ relative(row) }}</span>
-          </div>
+          </a>
         </li>
       }
     </ul>

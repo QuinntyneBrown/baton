@@ -1,0 +1,59 @@
+<main id="main" tabindex="-1" class="thread">
+  @if (job(); as item) {
+    <header>
+      <span class="status" [class]="'status--' + item.status.toLowerCase()">{{ item.status }}</span>
+      <h1 class="page-title">{{ item.draft.title }}</h1>
+      <div class="jobhead__id">
+        {{ item.jobId }} <button class="btn btn--sm" (click)="copy(item.jobId)">Copy ID</button>
+      </div>
+      <p role="status">{{ copyStatus() }}</p>
+    </header>
+    <section aria-label="Original request">
+      <p class="prompt__bubble">{{ item.draft.prompt }}</p>
+      <dl class="settings">
+        <div>
+          <dt>Kind</dt>
+          <dd>{{ item.draft.kind }}</dd>
+        </div>
+        @if (item.draft.repository; as repo) {
+          <div>
+            <dt>Repository</dt>
+            <dd>{{ repo.url }} @ {{ repo.ref || 'default' }}</dd>
+          </div>
+        }
+        <div>
+          <dt>Capabilities</dt>
+          <dd>{{ item.draft.requiredCapabilities?.join(', ') || 'None' }}</dd>
+        </div>
+        <div>
+          <dt>Time limit</dt>
+          <dd>
+            {{
+              item.draft.timeLimitSeconds
+                ? item.draft.timeLimitSeconds + ' seconds'
+                : 'Agent default'
+            }}
+          </dd>
+        </div>
+        <div>
+          <dt>Priority</dt>
+          <dd>{{ item.draft.priority }}</dd>
+        </div>
+      </dl>
+    </section>
+  } @else if (state() === 'loading') {
+    <p role="status">Loading job…</p>
+    <div class="skeleton skeleton--block"></div>
+  } @else {
+    <section class="empty">
+      <h1>{{ state() === 'unavailable' ? 'Job unavailable' : 'Couldn’t load job' }}</h1>
+      <p class="mono">{{ id() }}</p>
+      <div class="empty__actions">
+        @if (state() === 'error') {
+          <button class="btn" (click)="retry.set(retry() + 1)">Try again</button>
+        }
+        <a class="btn" href="/jobs">All jobs</a>
+      </div>
+    </section>
+  }
+</main>

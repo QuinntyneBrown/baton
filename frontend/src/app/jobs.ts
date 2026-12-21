@@ -58,6 +58,9 @@ export class Jobs {
     this.state.set('idle');
   }
 
+  owns(job: { client?: { id: string } }) {
+    return !!this.session && (!job.client || job.client.id === this.session.id);
+  }
   async request(suffix: string, init: RequestInit = {}) {
     const session = this.session;
     const { generation, pair } = await this.store.read();
@@ -111,7 +114,7 @@ export class Jobs {
             !Number.isFinite(Date.parse(row.createdAt))
           )
             throw Error('Invalid row');
-          if (row.client && row.client.id !== session.id) continue;
+          if (!this.owns(row)) continue;
           index.set(row.jobId.toLowerCase(), row);
         }
         cursor = page.nextCursor ?? '';

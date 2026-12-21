@@ -1,6 +1,6 @@
 # 011 — Open a job by full ID
 
-**Status:** Open · **Type:** Slice · **Journey:** J04 · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** J04 · **Effort:** 2 days
 
 ## Goal
 
@@ -30,15 +30,17 @@ Open an owned fixture via history and a fresh deep link. Verify copyable ID, pen
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. [Baton design system](../design-system/README.md) reviewed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and passing
-- [ ] 8. Requirement statuses, journeys and this issue's status updated
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. [Baton design system](../design-system/README.md) reviewed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. N/A — Reuse the existing design system styles and tokens.
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and passing
+- [x] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [010](010-history.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
+
+2026-12-20 Chrome 0.1.12. Previously selecting a row remained on history. Full GUID navigation, copy, failure recovery and malformed routes passed in 13 Chrome tests, alongside npm test and build. Run NODE_USE_SYSTEM_CA=1 node tools/local/worker/browser.mjs from the root with sibling Tutti, .NET 10 and the local Mac TLS installation. The real disposable node uses Tutti.Testing fake external adapters, loopback gateway and temporary storage. Client A opened and reloaded a submitted job. Client B saw no history or detail. No production job was submitted. Roll back via prior wwwroot.
