@@ -34,12 +34,30 @@ test('L2-001.3 L2-036.3 checks two distinct identities from Baton', async ({ bro
             if (req.headers()['authorization'] !== 'Bearer ' + token) unsafe = true;
           }
         });
-        await page.goto(baton);
+        const endpoint = tutti + '/api/client';
+        const preflight = await context.request.fetch(endpoint, {
+          method: 'OPTIONS',
+          headers: {
+            Origin: baton,
+            'Access-Control-Request-Method': 'GET',
+            'Access-Control-Request-Headers': 'authorization',
+          },
+          maxRedirects: 0,
+        });
+        expect(preflight.status()).toBe(204);
+        expect(preflight.headers()['access-control-allow-origin']).toBe(baton);
+        expect(preflight.headers()['access-control-allow-headers']).toMatch(/\bauthorization\b/i);
+        await page.goto(baton + '/connect');
+        const check = page.waitForResponse(endpoint);
         const field = page.getByLabel('Client token', {exact:true});
         await expect(field).toHaveAttribute('type','password');
         await field.fill(token);
         await page.getByRole('button',{name:'Check connection'}).click();
         await expect(page.getByRole('status')).toHaveText('Connected as ' + name);
+        const identity = await check;
+        expect(identity.status()).toBe(200);
+        expect((await identity.json()).id).toBe(id);
+        expect(await identity.request().headerValue('cookie')).toBeNull();
         expect(calls).toBe(1);
         expect(unsafe).toBe(false);
         expect((await context.cookies(tutti)).length).toBe(0);
