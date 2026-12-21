@@ -16,7 +16,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 6 | Resume a private session | Restore access while keeping other clients’ jobs and credentials private. | 50% | 1.5 | 035–037 |
 | 7 | Recover access | Resolve rejected credentials, rate limits or an unreachable host. | 100% | 0 | 002 |
 | 8 | Resume interrupted updates | Reconnect the event stream and replay missed events by cursor without duplicates. | 100% | 0 | 030, 042 |
-| 9 | Keep working offline | Edit drafts offline and choose when to send after reconnection. | 0% | 2 | 031 |
+| 9 | Keep working offline | Edit drafts offline and choose when to send after checking missed updates. | 100% | 0 | 031 |
 | 10 | Investigate an unsuccessful job | Understand why a job failed or who cancelled it. | 0% | 1 | 026 |
 | 11 | Send again | Edit and resubmit a previous request while preserving its history. | 0% | 1.5 | 027 |
 | 12 | Cancel unfinished work | Review consequences, confirm or dismiss cancellation, and handle rejection. | 0% | 2 | 028–029 |

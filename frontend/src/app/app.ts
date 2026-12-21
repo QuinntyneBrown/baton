@@ -38,6 +38,8 @@ import { SessionStore, Pair } from './session-store';
   ],
   host: {
     '(window:keydown.escape)': 'closeMenu()',
+    '(window:offline)': 'recheck()',
+    '(window:online)': 'recheck()',
     '(window:focus)': 'resume()',
     '(window:pagehide)': 'suspend()',
     '(window:pageshow)': 'onShow($event)',
@@ -54,7 +56,7 @@ export class App {
   protected readonly addressError = signal(false);
   protected readonly tokenError = signal(false);
 
-  private readonly jobs = inject(Jobs);
+  protected readonly jobs = inject(Jobs);
   private readonly store = inject(SessionStore);
   private readonly destroyRef = inject(DestroyRef);
   private generation = 0;
@@ -99,6 +101,12 @@ export class App {
   }
 
   protected async recheck() {
+    if (this.identity() && !navigator.onLine) {
+      this.status.set('Unreachable');
+      this.jobs.offline.set(true);
+      this.jobs.restored.set(null);
+      return;
+    }
     if (!this.identity() || this.busy() || this.status() === 'Checking') return;
     const generation = this.generation;
     this.status.set('Checking');
@@ -109,7 +117,13 @@ export class App {
     } finally {
       if (generation === this.generation) {
         this.checked.set(Date.now());
-        if (this.status() === 'Checking') this.status.set('Unreachable');
+        if (this.status() === 'Checking') {
+          this.status.set('Unreachable');
+          this.jobs.offline.set(true);
+          this.jobs.restored.set(null);
+        } else if (this.jobs.offline() && this.status() === 'Connected') {
+          await this.jobs.reconcile();
+        }
       }
     }
   }
@@ -193,6 +207,7 @@ export class App {
   }
 
   constructor() {
+    this.jobs.check = () => void this.recheck();
     this.channel.onmessage = ({ data }) => {
       if (Number.isSafeInteger(data) && data > this.generation) this.lock(data);
     };

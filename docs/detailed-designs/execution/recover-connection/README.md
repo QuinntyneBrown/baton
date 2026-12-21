@@ -63,3 +63,7 @@ The resume point excludes updates already applied to the thread.
 Only a successful identity check and reconciliation restore sending.
 
 ![Behaviour — Recover service — Recover a connection](diagrams/sequence-recover-service.png)
+
+## Confirmed outages
+
+Verify identity after browser connectivity changes or a failed list transport. A failed stream alone leaves submission enabled. While unreachable, retain the current draft and prior summaries. Compare the refreshed job IDs, statuses and attempts after a successful check. Display the number changed for five seconds.

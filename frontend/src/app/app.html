@@ -79,6 +79,25 @@
       </a>
     </nav>
     <div class="app__main">
+      @if (jobs.offline()) {
+        <div class="banner banner--danger" role="alert">
+          <span
+            >Can’t reach {{ client.host }}. Sending is paused. Jobs already sent keep running on
+            Tutti.</span
+          >
+          <button class="btn" [disabled]="status() === 'Checking'" (click)="recheck()">
+            Check connection
+          </button>
+        </div>
+      } @else if (jobs.restored() !== null) {
+        <div class="banner banner--success" role="status">
+          <span
+            >Back in touch with {{ client.host }}. Caught up on {{ jobs.restored() }} job
+            {{ jobs.restored() === 1 ? 'update' : 'updates' }}.</span
+          >
+          <button class="btn" (click)="jobs.restored.set(null)">Dismiss</button>
+        </div>
+      }
       @if (path().startsWith('/jobs/')) {
         <app-thread [id]="path().slice(6)"
           ><app-composer (open)="go($event)" [client]="client" [starters]="false"

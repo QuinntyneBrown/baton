@@ -12,6 +12,7 @@ export interface Summary {
   startedAt?: string;
   completedAt?: string;
   node?: string;
+  attemptCount?: number;
   reason?: string;
   waiting?: { message: string };
   client?: { id: string };
@@ -30,6 +31,30 @@ export function relative(job: Summary, now = Date.now()) {
 
 @Injectable({ providedIn: 'root' })
 export class Jobs {
+  readonly offline = signal(false);
+  readonly restored = signal<number | null>(null);
+  private dismiss?: number;
+  check?: () => void;
+  async reconcile() {
+    const session = this.session;
+    const before = new Map(this.rows().map((row) => [row.jobId, row]));
+    const ok = await this.refresh(true);
+    if (!session || this.session !== session) return;
+    this.offline.set(false);
+    if (!ok) return;
+    const changes = this.rows().filter((row) => {
+      const old = before.get(row.jobId);
+      return (
+        !old ||
+        old.status !== row.status ||
+        old.attemptCount !== row.attemptCount ||
+        old.waiting?.message !== row.waiting?.message
+      );
+    });
+    clearTimeout(this.dismiss);
+    this.restored.set(changes.length);
+    this.dismiss = window.setTimeout(() => this.restored.set(null), 5000);
+  }
   private timer?: number;
   private busy = false;
   private readonly terminal = new Map<string, string>();
@@ -55,11 +80,17 @@ export class Jobs {
   bind(generation: number, id: string, reject: () => void) {
     if (this.session?.generation === generation && this.session.id === id) return;
     this.clear();
-    this.timer = window.setInterval(() => void this.refresh(true), 15000);
+    this.timer = window.setInterval(
+      () => (this.offline() ? this.check?.() : void this.refresh(true)),
+      15000,
+    );
     this.session = { generation, id, cancel: new AbortController(), reject };
   }
   clear() {
     clearInterval(this.timer);
+    clearTimeout(this.dismiss);
+    this.offline.set(false);
+    this.restored.set(null);
     this.busy = false;
     this.terminal.clear();
     this.session?.cancel.abort();
@@ -112,7 +143,7 @@ export class Jobs {
   }
   async refresh(background = false) {
     const session = this.session;
-    if (!session || this.busy) return;
+    if (!session || this.busy) return false;
     this.busy = true;
     if (!background) this.state.set('loading');
     try {
@@ -125,7 +156,7 @@ export class Jobs {
         const response = await this.request('?' + query);
         if (!response.ok) throw Error('History unavailable');
         const page = await response.json();
-        if (session !== this.session) return;
+        if (session !== this.session) return false;
         if (!Array.isArray(page?.items)) throw Error('Invalid history');
         for (const row of page.items) {
           if (
@@ -151,8 +182,13 @@ export class Jobs {
         [...index.values()].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)),
       );
       this.state.set('ready');
+      return true;
     } catch {
-      if (session === this.session && !background) this.state.set('error');
+      if (session === this.session) {
+        if (!background) this.state.set('error');
+        if (!this.offline()) this.check?.();
+      }
+      return false;
     } finally {
       if (session === this.session) this.busy = false;
     }

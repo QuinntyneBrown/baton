@@ -19,7 +19,7 @@ export class Composer {
   ];
   readonly kinds = ['Implement', 'Spec', 'Design', 'Test', 'Review', 'Custom'];
   readonly open = output<string>();
-  private readonly jobs = inject(Jobs);
+  protected readonly jobs = inject(Jobs);
   readonly draft = this.jobs.draft;
   readonly prompt = this.draft.prompt;
   readonly kind = this.draft.kind;
@@ -42,7 +42,7 @@ export class Composer {
   }
   async send() {
     const draft = this.draft;
-    if (draft.pending()) return;
+    if (draft.pending() || this.jobs.offline()) return;
     this.attempted.set(true);
     if (this.badTitle()) this.expanded.set(true);
     if (this.badTitle() || this.badPrompt()) return;
@@ -84,6 +84,7 @@ export class Composer {
       this.open.emit('/jobs/' + jobId);
     } catch {
       draft.uncertain.set(true);
+      if (draft === this.jobs.draft) this.jobs.check?.();
     } finally {
       draft.pending.set(false);
     }

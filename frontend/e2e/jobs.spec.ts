@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-019, L2-021, L2-037, L2-007, L2-022, L2-035, L2-008, L2-020
+// Traces to: L2-019, L2-021, L2-037, L2-007, L2-022, L2-035, L2-008, L2-020, L2-031
 // Description: Inspect paged job history without rendering untrusted markup.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -251,4 +251,44 @@ test('L2-020.1 L2-020.2 L2-020.3 intersects status and search across pages', asy
   await page.getByRole('button', { name: 'Refresh jobs' }).click();
   await expect(list).toHaveCount(2);
   await expect(tab('In progress')).toHaveAttribute('aria-selected', 'true');
+});
+
+test('L2-031.1 L2-031.2 L2-031.3 protects edits and reports three missed updates for five seconds', async ({
+  page,
+}) => {
+  let online = true,
+    posts = 0;
+  await page.route('https://tutti.local/api/client', (r) =>
+    online ? r.fulfill({ json: { id: 'a', name: 'Studio' } }) : r.abort(),
+  );
+  await page.route('https://tutti.local/api/jobs', (r) => {
+    posts++;
+    return r.abort();
+  });
+  let items = rows.slice(0, 3);
+  await page.route('https://tutti.local/api/jobs?*', (r) => r.fulfill({ json: { items } }));
+  await page.waitForURL('/new');
+  await page.clock.install();
+  await page.reload();
+  await expect(page.locator('.joblink')).toHaveCount(3);
+  const prompt = page.locator('.composer__text');
+  await prompt.fill('before');
+  online = false;
+  await page.evaluate(() => window.dispatchEvent(new Event('offline')));
+  await expect(page.locator('.banner')).toContainText('tutti.local');
+  await prompt.fill('after');
+  const send = page.getByRole('button', { name: 'Send', exact: true });
+  await expect(send).toBeDisabled();
+  await prompt.press('Enter');
+  items = items.map((row) => ({ ...row, status: 'Succeeded' }));
+  online = true;
+  await page.getByRole('button', { name: 'Check connection' }).click();
+  await expect(page.locator('.banner')).toContainText('3 job updates');
+  await expect(send).toBeEnabled();
+  await page.clock.fastForward(4500);
+  await expect(page.locator('.banner')).toBeVisible();
+  await page.clock.fastForward(600);
+  await expect(page.locator('.banner')).toHaveCount(0);
+  await expect(prompt).toHaveValue('after');
+  expect(posts).toBe(0);
 });

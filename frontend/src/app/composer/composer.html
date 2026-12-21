@@ -64,7 +64,7 @@
         <span class="composer__count">{{ count() }} / 65,536</span>
         <button
           class="send"
-          [disabled]="draft.pending()"
+          [disabled]="draft.pending() || jobs.offline()"
           [attr.aria-label]="draft.pending() ? 'Sending' : 'Send'"
           (click)="send()"
         >
