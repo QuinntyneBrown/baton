@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Restore protected access — Protect a session
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "SessionGuard" as p
+ participant "SessionStore" as s
+ participant "SessionRecord" as m
+end box
+box "Backend — Tutti API" #D1FADF
+ participant "Tutti" as t
+end box
+u -> p : Open protected link
+p -> s : Restore session [L2-035]
+s -> m : Read local record
+m --> s : Saved pair or absent
+alt Absent
+s --> p : Show Connect
+else Saved
+s -> t : GET /api/client with header [L2-036]
+t --> s : Verified client or 401
+s --> p : Unlock on success or show sign-in banner
+end
+@enduml

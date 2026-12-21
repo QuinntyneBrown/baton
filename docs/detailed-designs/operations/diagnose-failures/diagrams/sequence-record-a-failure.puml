@@ -1,0 +1,35 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Record a failure — Diagnose failures
+actor "Maintainer" as u
+box "Frontend — Baton" #E0F2FE
+ participant "DiagnosticView" as p
+ participant "OperationRecorder" as s
+ participant "DiagnosticEntry" as m
+end box
+box "Backend — Tutti API" #D1FADF
+ participant "Tutti" as t
+end box
+s -> s : Start timed operation
+s -> t : Check identity or job operation
+t --> s : Failure
+s -> m : Construct metadata [L2-043]
+m --> s : Redacted entry [L2-037]
+u -> p : Inspect local diagnostics
+p -> s : Read buffer
+s --> p : Show version and outcome
+@enduml

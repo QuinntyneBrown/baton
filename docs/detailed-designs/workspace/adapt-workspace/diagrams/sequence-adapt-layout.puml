@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Adapt layout — Adapt the workspace
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "WorkspaceFrame" as p
+ participant "LayoutState" as m
+end box
+box "Frontend — Browser services" #E0F2FE
+ participant "Browser" as t
+end box
+u -> p : Open workspace
+p -> t : Read viewport and motion settings
+t --> p : Width and preference
+p -> m : Select layout [L2-038]
+m --> p : Collapsed or side by side
+p -> p : Apply theme roles [L2-039]
+p --> u : Show reachable controls
+@enduml

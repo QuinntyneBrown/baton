@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Replay events — Recover a connection
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "RecoveryBanner" as p
+ participant "RecoveryLoop" as s
+ participant "ReplayWindow" as m
+end box
+box "Backend — Tutti API" #D1FADF
+ participant "Tutti" as t
+end box
+t --> s : Stream disconnected
+s --> p : Show reconnecting [L2-030]
+loop Until restored or view exits
+s -> s : Wait 1, 2, 5, then 10 seconds
+s -> m : Read last applied cursor
+m --> s : Resume point
+s -> t : Resume authorized stream
+t --> s : Replay batch
+s -> m : Ignore duplicate and accept two new entries
+m --> s : Two changes
+end
+s -> s : Reset delay or cancel on exit [L2-042]
+s --> p : Clear warning after reconciliation
+@enduml

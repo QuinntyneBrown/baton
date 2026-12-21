@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Recover a connection
+Person(u, "Baton user")
+System(a, "Baton", "Recover a connection")
+System_Ext(t, "Tutti", "Replays missed work and verifies reachability")
+Rel(u, a, "Recover a connection")
+Rel(a, t, "Requests replay and checks reachability", "HTTPS")
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Class structure — Update the connection
+class ConnectionPage {
+ -checking: boolean
+ +check(): void
+}
+class ConnectionEditor {
+ -operation: EditKind
+ +apply(change: Candidate): CheckResult
+}
+class Candidate {
+ -address: URL
+ +matches(id: Guid): boolean
+}
+ConnectionPage ..> ConnectionEditor : invokes
+ConnectionEditor --> Candidate : uses
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Verify behaviour
+Container_Boundary(a, "Baton acceptance checks — Test tooling") {
+ Component(p, "CoverageReport", "TypeScript", "Lists missing and unresolved cases")
+ Component(s, "TraceCheck", "TypeScript", "Compares test metadata with the specification")
+ Component(m, "Criterion", "TypeScript", "Identifies one numbered scenario")
+}
+System_Ext(t, "Test runner", "Runs acceptance scenarios")
+Rel(p, s, "check")
+Rel(s, m, "key")
+Rel(s, t, "Uses", "Local invocation")
+@enduml

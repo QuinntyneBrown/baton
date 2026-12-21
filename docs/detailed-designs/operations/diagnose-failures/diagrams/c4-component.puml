@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Diagnose failures
+Container_Boundary(a, "Baton — Angular web application") {
+ Component(p, "DiagnosticView", "TypeScript", "Displays local diagnostic entries")
+ Component(s, "OperationRecorder", "TypeScript", "Measures requests and recovery periods")
+ Component(m, "DiagnosticEntry", "TypeScript", "Stores approved metadata only")
+}
+System_Ext(t, "Tutti", "Returns operation outcomes")
+Rel(p, s, "finish")
+Rel(s, m, "fields")
+Rel(s, t, "Uses", "HTTPS")
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Submit a job
+Person(u, "Baton user")
+System_Boundary(b, "Baton") {
+ Container(a, "Angular web application", "TypeScript", "Submit a job")
+}
+System_Ext(t, "Tutti", "Accepts a job or returns an existing one")
+Rel(u, a, "Submit a job")
+Rel(a, t, "Uses", "HTTPS")
+@enduml

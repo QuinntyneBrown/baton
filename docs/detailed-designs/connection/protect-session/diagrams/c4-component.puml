@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Protect a session
+Container_Boundary(a, "Baton — Angular web application") {
+ Component(p, "SessionGuard", "TypeScript", "Gates private routes and protected actions")
+ Component(s, "SessionStore", "TypeScript", "Invalidates credentials and active requests")
+ Component(m, "SessionRecord", "TypeScript", "Stores the verified pair on this device")
+}
+System_Ext(t, "Tutti", "Authorizes private access")
+Rel(p, s, "invalidate")
+Rel(s, m, "matches")
+Rel(s, t, "Uses", "HTTPS")
+@enduml

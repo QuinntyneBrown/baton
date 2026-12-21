@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Cancel a job
+Container_Boundary(a, "Baton — Angular web application") {
+ Component(p, "CancelDialog", "TypeScript", "Names the target and consequences")
+ Component(s, "CancelAction", "TypeScript", "Serializes cancellation and refresh")
+ Component(m, "JobState", "TypeScript", "Reconciles the authoritative result")
+}
+System_Ext(t, "Tutti", "Decides the final job state")
+Rel(p, s, "execute")
+Rel(s, m, "terminal")
+Rel(s, t, "Uses", "HTTPS")
+@enduml

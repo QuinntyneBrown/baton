@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Recover a connection
+Container_Boundary(a, "Baton — Angular web application") {
+ Component(p, "RecoveryBanner", "TypeScript", "Presents retries and service state")
+ Component(s, "RecoveryLoop", "TypeScript", "Schedules one retry for the active view")
+ Component(m, "ReplayWindow", "TypeScript", "Tracks accepted events for a job")
+}
+System_Ext(t, "Tutti", "Replays missed work and verifies reachability")
+Rel(p, s, "resume")
+Rel(s, m, "accept")
+Rel(s, t, "Uses", "HTTPS")
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Receive job updates
+Container_Boundary(a, "Baton — Angular web application") {
+ Component(p, "NoticeStack", "TypeScript", "Shows actionable messages")
+ Component(s, "NoticeRouter", "TypeScript", "Selects the delivery channel")
+ Component(m, "Notice", "TypeScript", "Tracks one transition and its lifetime")
+}
+System_Ext(t, "Tutti", "Supplies changes for authorized jobs")
+Rel(p, s, "route")
+Rel(s, m, "pause")
+Rel(t, s, "Supplies updates")
+@enduml

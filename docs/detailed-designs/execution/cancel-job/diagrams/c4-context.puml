@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Cancel a job
+Person(u, "Baton user")
+System(a, "Baton", "Cancel a job")
+System_Ext(t, "Tutti", "Decides the final job state")
+Rel(u, a, "Cancel a job")
+Rel(a, t, "Requests the final job state", "HTTPS")
+@enduml

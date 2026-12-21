@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Class structure — Verify a client
+class ConnectPage {
+ -pending: boolean
+ +connect(): void
+}
+class IdentityCheck {
+ -retryAt: Instant
+ +verify(input: Credentials): CheckResult
+}
+class CredentialPair {
+ -origin: URL
+ +validate(): FieldError[]
+}
+ConnectPage ..> IdentityCheck : invokes
+IdentityCheck --> CredentialPair : uses
+@enduml

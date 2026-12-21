@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Submit a job
+Container_Boundary(a, "Baton — Angular web application") {
+ Component(p, "SendControl", "TypeScript", "Unifies Enter and button activation")
+ Component(s, "Submission", "TypeScript", "Validates and posts one snapshot")
+ Component(m, "DraftSnapshot", "TypeScript", "Retains submitted values for recovery")
+}
+System_Ext(t, "Tutti", "Accepts a job or returns an existing one")
+Rel(p, s, "submit")
+Rel(s, m, "errors")
+Rel(s, t, "Uses", "HTTPS")
+@enduml

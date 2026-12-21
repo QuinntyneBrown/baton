@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Class structure — Follow a job
+class ThreadPage {
+ -jobId: Guid
+ +open(id: Guid): void
+}
+class ThreadSession {
+ -attempt: number
+ +apply(event: JobEvent): void
+}
+class EventLog {
+ -count: number
+ +append(event: JobEvent): void
+}
+ThreadPage ..> ThreadSession : invokes
+ThreadSession --> EventLog : uses
+@enduml

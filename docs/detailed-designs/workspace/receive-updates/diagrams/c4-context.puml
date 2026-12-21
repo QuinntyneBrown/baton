@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Receive job updates
+Person(u, "Baton user")
+System(a, "Baton", "Receive job updates")
+System_Ext(t, "Tutti", "Supplies changes for authorized jobs")
+Rel(u, a, "Receive job updates")
+Rel(a, t, "Reads changes for authorized jobs", "HTTPS")
+@enduml

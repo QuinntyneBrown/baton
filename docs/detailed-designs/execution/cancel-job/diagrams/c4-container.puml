@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Cancel a job
+Person(u, "Baton user")
+System_Boundary(b, "Baton") {
+ Container(a, "Angular web application", "TypeScript", "Cancel a job")
+}
+System_Ext(t, "Tutti", "Decides the final job state")
+Rel(u, a, "Cancel a job")
+Rel(a, t, "Uses", "HTTPS")
+@enduml

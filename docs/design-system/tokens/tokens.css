@@ -1,0 +1,454 @@
+/* Baton • shared primitives and roles */
+:root {
+  /* ---------- Primitives: brand colour ---------------------------------- */
+  --palette-night: #0e0d12;
+  --palette-ink: #16151a;
+  --palette-paper: #f6f3ee;
+  --palette-stone: #6f6a62;
+  --palette-ink-raised: #1d1c22;
+  --palette-brass: #e6b450;
+  --palette-brass-hover: #f0c46a;
+  --palette-brass-ink: #1a1408;
+  --palette-brass-deep: #7a560c;
+
+  /* ---------- Primitives: typography ------------------------------------ */
+  --font-family-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --font-size-2xs: 0.75rem; /* 12px  prompt meta, counters (mono only) */
+  --font-size-xs: 0.75rem;    /* 12px  captions, pills, logs */
+  --font-size-sm: 0.875rem;   /* 14px  secondary text, lists */
+  --font-size-md: 0.9375rem;  /* 15px  prompts and replies */
+  --font-size-base: 1rem;     /* 16px  body */
+  --font-size-lg: 1.125rem;   /* 18px  lead */
+  --font-size-xl: 1.5rem;     /* 24px  page titles */
+  --font-size-2xl: 1.875rem;  /* 30px  connect headline */
+  --font-size-3xl: 2.25rem;   /* 36px  new job headline */
+  --font-size-4xl: 3rem;      /* 48px  brand type sample */
+  --font-size-display: 7rem;  /* 112px brand hero lockup */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.15;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.65;
+  --line-height-log: 1.5rem;
+
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-wordmark: -0.045em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.04em;
+
+  /* ---------- Semantic: typography roles -------------------------------- */
+  --text-caption: var(--font-weight-regular) var(--font-size-xs) / var(--line-height-normal) var(--font-family-sans);
+  --text-body-sm: var(--font-weight-regular) var(--font-size-sm) / var(--line-height-normal) var(--font-family-sans);
+  --text-body: var(--font-weight-regular) var(--font-size-base) / var(--line-height-relaxed) var(--font-family-sans);
+  --text-prompt: var(--font-weight-regular) var(--font-size-md) / var(--line-height-relaxed) var(--font-family-sans);
+  --text-label: var(--font-weight-medium) var(--font-size-sm) / var(--line-height-normal) var(--font-family-sans);
+  --text-title: var(--font-weight-semibold) var(--font-size-xl) / var(--line-height-snug) var(--font-family-sans);
+  --text-code: var(--font-weight-regular) var(--font-size-xs) / var(--line-height-log) var(--font-family-mono);
+
+  /* ---------- Semantic: spacing (4px base) ------------------------------ */
+  --space-0: 0;
+  --space-0-5: var(--space-1);
+  --space-1: 0.25rem;
+  --space-1-5: var(--space-2);
+  --space-2: 0.5rem;
+  --space-2-5: var(--space-3);
+  --space-3: 0.75rem;
+  --space-3-5: var(--space-4);
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* ---------- Semantic: layout ------------------------------------------ */
+  --layout-sidebar-width: 18rem;   /* 288px */
+  --layout-appbar-height: 3.5rem;  /* 56px mobile top bar */
+  --layout-header-height: 4rem;    /* 64px sidebar brand row, job header */
+  --layout-thread-max: 48rem;      /* conversation column */
+  --layout-list-max: 64rem;        /* jobs list */
+  --layout-form-max: 42rem;        /* connection settings */
+  --layout-auth-max: 28rem;        /* connect form */
+  --layout-brand-max: 72rem;
+  --layout-measure: 65ch;
+
+  /* ---------- Semantic: shape ------------------------------------------- */
+  --radius-xs: 0.25rem;  /* 4px  inline code */
+  --radius-sm: 0.375rem; /* 6px  segmented items, tags */
+  --radius-md: 0.5rem;   /* 8px  buttons, inputs */
+  --radius-lg: 0.75rem;  /* 12px notices, event log, send button */
+  --radius-xl: 1rem;     /* 16px composer, cards, dialogs */
+  --radius-full: 9999px;
+
+  /* ---------- Semantic: controls and targets ---------------------------- */
+  --control-height-xs: 1.75rem; /* 28px tags */
+  --control-height-sm: 2rem;    /* 32px chips, small buttons */
+  --control-height-md: 2.25rem; /* 36px icon buttons, send */
+  --control-height-lg: 2.5rem;  /* 40px inputs, nav buttons */
+  --control-height-xl: 2.75rem; /* 44px connect form */
+  --target-min: 1.5rem;
+  --target-comfortable: 2.75rem;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* ---------- Semantic: motion ------------------------------------------ */
+  --duration-fast: 150ms;      /* hover, colour */
+  --duration-base: 200ms;      /* reveal, options panel, chevrons */
+  --duration-slow: 220ms;      /* dialogs, sheets */
+  --duration-pulse: 1600ms;    /* live dot */
+  --duration-spin: 900ms;      /* busy spinner */
+  --ease-standard: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: ease-in-out;
+
+  /* ---------- Semantic: z-order ----------------------------------------- */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-overlay: 1200;
+  --z-modal: 1300;
+  --z-toast: 1500;
+  --z-tooltip: 1600;
+
+  --text-h1: var(--font-weight-bold) var(--font-size-4xl) / var(--line-height-tight) var(--font-family-sans);
+  --text-h2: var(--font-weight-semibold) var(--font-size-3xl) / var(--line-height-tight) var(--font-family-sans);
+  --text-h3: var(--font-weight-semibold) var(--font-size-2xl) / var(--line-height-snug) var(--font-family-sans);
+  --text-h4: var(--font-weight-semibold) var(--font-size-xl) / var(--line-height-snug) var(--font-family-sans);
+  --text-body-lg: var(--font-weight-regular) var(--font-size-lg) / var(--line-height-normal) var(--font-family-sans);
+  --text-overline: var(--font-weight-semibold) var(--font-size-xs) / var(--line-height-normal) var(--font-family-sans);
+  --space-24: 6rem;
+  --layout-breakpoint-sm: 40rem;
+  --layout-breakpoint-md: 48rem;
+  --layout-breakpoint-lg: 64rem;
+  --layout-breakpoint-xl: 80rem;
+  --layout-breakpoint-2xl: 96rem;
+  --layout-columns: 4;
+  --layout-gutter: var(--space-4);
+  --layout-margin: var(--space-4);
+  --layout-container-max: 80rem;
+  --ease-enter: cubic-bezier(0, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --z-dropdown: 1000;
+  --z-popover: 1400;
+  --z-floating: 900;
+  --border-thin: 1px;
+  --border-thick: 2px;
+  --duration-instant: 0ms;
+  --duration-tooltip: 300ms;
+  --size-100vh: 100vh;
+  --size-100dvh: 100dvh;
+  --size-0-2em: 0.2em;
+  --size-negative-1px: -1px;
+  --size-0-875rem: 0.875rem;
+  --size-1-125rem: 1.125rem;
+  --size-1-15em: 1.15em;
+  --size-0-375rem: 0.375rem;
+  --size-1-625rem: 1.625rem;
+  --size-1-375rem: 1.375rem;
+  --size-4-5rem: 4.5rem;
+  --size-0-125rem: 0.125rem;
+  --size-5-5rem: 5.5rem;
+  --size-11rem: 11rem;
+  --size-52vh: 52vh;
+  --size-36rem: 36rem;
+  --size-16rem: 16rem;
+  --size-8-5rem: 8.5rem;
+  --size-7rem: 7rem;
+  --size-24rem: 24rem;
+  --size-0-4375rem: 0.4375rem;
+  --size-negative-0-125rem: -0.125rem;
+  --size-negative-4rem: -4rem;
+  --size-negative-2-5rem: -2.5rem;
+  --size-22-5rem: 22.5rem;
+  --size-90vh: 90vh;
+  --size-28rem: 28rem;
+  --size-9rem: 9rem;
+  --size-15rem: 15rem;
+  --size-13rem: 13rem;
+  --size-3-5rem: 3.5rem;
+  --size-10rem: 10rem;
+  --size-26rem: 26rem;
+  --size-1-0625rem: 1.0625rem;
+  --duration-delay-110ms: 110ms;
+  --duration-delay-330ms: 330ms;
+  --duration-delay-440ms: 440ms;
+}
+:root, [data-theme="light"] {
+  --color-bg-canvas: var(--palette-paper);
+  --color-bg-surface: #fbf9f5;
+  --color-bg-raised: #eeeae3;
+  --color-bg-hover: #e7e2da;
+  --color-bg-inverse: var(--palette-ink);
+  --color-bg-backdrop: rgb(22 21 26 / 0.45);
+  --color-fg-default: var(--palette-ink);
+  --color-fg-muted: #57524a;
+  --color-fg-subtle: #615b54;
+  --color-fg-inverse: var(--palette-paper);
+  --color-fg-link: var(--palette-brass-deep);
+  --color-border-default: #ddd7cd;
+  --color-border-strong: #c3bcb0;
+  --color-border-control: #79736b;
+  --color-accent: var(--palette-brass);
+  --color-accent-hover: var(--palette-brass-hover);
+  --color-accent-subtle: #f6eacd;
+  --color-fg-on-accent: var(--palette-brass-ink);
+  --color-fg-accent: var(--palette-brass-deep);
+  --color-focus-ring: var(--palette-brass-deep);
+  --color-mark-stick: var(--palette-night);
+  --color-mark-arc: var(--palette-brass);
+  --color-mark-tile: var(--palette-ink);
+  --color-running-fg: var(--palette-brass-deep);
+  --color-running-bg: #f6eacd;
+  --color-queued-fg: #46536a;
+  --color-queued-bg: #e6eaf0;
+  --color-queued-border: #b8c2d1;
+  --color-blocked-fg: #5b3fc4;
+  --color-blocked-bg: #ece6fb;
+  --color-success-fg: #1c6e42;
+  --color-success-bg: #e1f1e7;
+  --color-success-border: #9fcfb2;
+  --color-fg-on-success: #ffffff;
+  --color-danger-fg: #b3321c;
+  --color-danger-bg: #fbe7e2;
+  --color-danger-border: #eba796;
+  --color-cancelled-fg: #57524a;
+  --color-cancelled-dot: #615b54;
+  --color-cancelled-bg: #eeeae3;
+  --color-warning-bg: #f6eacd;
+  --color-warning-fg: #5c4108;
+  --color-warning-border: #c9952e;
+  --shadow-color: 40 32 20;
+  --shadow-1: 0 1px 2px rgb(var(--shadow-color) / 0.08);
+  --shadow-2: 0 2px 6px rgb(var(--shadow-color) / 0.10), 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  --shadow-3: 0 8px 24px rgb(var(--shadow-color) / 0.14), 0 2px 6px rgb(var(--shadow-color) / 0.08);
+  --shadow-4: 0 20px 48px rgb(var(--shadow-color) / 0.22), 0 4px 12px rgb(var(--shadow-color) / 0.10);
+  --color-bg-surface-raised: var(--color-bg-raised);
+  --color-bg-surface-sunken: var(--color-bg-canvas);
+  --color-bg-subtle: var(--color-bg-hover);
+  --color-bg-subtle-hover: var(--color-bg-raised);
+  --color-fg-link-hover: var(--color-fg-accent);
+  --color-fg-disabled: var(--color-fg-subtle);
+  --color-fg-on-danger: var(--color-bg-canvas);
+  --color-accent-subtle-hover: var(--color-accent-subtle);
+  --color-accent-active: var(--color-accent-hover);
+  --color-border-inverse: var(--color-bg-canvas);
+  --color-info-icon: var(--color-info-fg);
+  --color-info-solid: var(--color-info-fg);
+  --color-warning-icon: var(--color-warning-fg);
+  --color-warning-solid: var(--color-warning-fg);
+  --color-success-icon: var(--color-success-fg);
+  --color-success-solid: var(--color-success-fg);
+  --color-danger-icon: var(--color-danger-fg);
+  --color-danger-solid: var(--color-danger-fg);
+  --color-info-bg: var(--color-queued-bg);
+  --color-info-fg: var(--color-queued-fg);
+  --color-info-border: var(--color-queued-border);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --color-bg-canvas: var(--palette-night);
+  --color-bg-surface: var(--palette-ink);
+  --color-bg-raised: var(--palette-ink-raised);
+  --color-bg-hover: #24232a;
+  --color-bg-inverse: var(--palette-paper);
+  --color-bg-backdrop: rgb(5 4 8 / 0.72);
+
+  --color-fg-default: var(--palette-paper);
+  --color-fg-muted: #a8a298;
+  --color-fg-subtle: #a09a91;
+  --color-fg-inverse: var(--palette-ink);
+  --color-fg-link: var(--palette-brass);
+
+  --color-border-default: #2a2930;
+  --color-border-strong: #3a3841;
+  --color-border-control: #817b85;
+
+  --color-accent: var(--palette-brass);
+  --color-accent-hover: var(--palette-brass-hover);
+  --color-accent-subtle: #2a2315;
+  --color-fg-on-accent: var(--palette-brass-ink);
+  --color-fg-accent: var(--palette-brass);
+  --color-focus-ring: var(--palette-brass);
+
+  --color-mark-stick: var(--palette-paper);
+  --color-mark-arc: var(--palette-brass);
+  --color-mark-tile: var(--palette-ink);
+
+  /* Job statuses */
+  --color-running-fg: var(--palette-brass);
+  --color-running-bg: #2a2315;
+  --color-queued-fg: #a9b4c4;
+  --color-queued-bg: #1c1f25;
+  --color-queued-border: #3a4250;
+  --color-blocked-fg: #b49cff;
+  --color-blocked-bg: #211b33;
+  --color-success-fg: #5cc98d;
+  --color-success-bg: #14271c;
+  --color-success-border: #2c5a3f;
+  --color-fg-on-success: #0b1a12;
+  --color-danger-fg: #fa8069;
+  --color-danger-bg: #2c1512;
+  --color-danger-border: #6e2e23;
+  --color-cancelled-fg: #a8a298;
+  --color-cancelled-dot: #a09a91;
+  --color-cancelled-bg: #1d1c22;
+
+  /* Aliases the mock chrome (mock.css) expects */
+  --color-warning-bg: #2a2315;
+  --color-warning-fg: var(--palette-brass-hover);
+  --color-warning-border: var(--palette-brass-deep);
+
+  /* ---------- Semantic: elevation --------------------------------------- */
+  --shadow-color: 0 0 0;
+  --shadow-1: 0 1px 2px rgb(var(--shadow-color) / 0.4);
+  --shadow-2: 0 2px 6px rgb(var(--shadow-color) / 0.45), 0 1px 2px rgb(var(--shadow-color) / 0.3);
+  --shadow-3: 0 8px 24px rgb(var(--shadow-color) / 0.5), 0 2px 6px rgb(var(--shadow-color) / 0.35);
+  --shadow-4: 0 20px 48px rgb(var(--shadow-color) / 0.6), 0 4px 12px rgb(var(--shadow-color) / 0.4);
+
+  --color-bg-surface-raised: var(--color-bg-raised);
+  --color-bg-surface-sunken: var(--color-bg-canvas);
+  --color-bg-subtle: var(--color-bg-hover);
+  --color-bg-subtle-hover: var(--color-bg-raised);
+  --color-fg-link-hover: var(--color-fg-accent);
+  --color-fg-disabled: var(--color-fg-subtle);
+  --color-fg-on-danger: var(--color-bg-canvas);
+  --color-accent-subtle-hover: var(--color-accent-subtle);
+  --color-accent-active: var(--color-accent-hover);
+  --color-border-inverse: var(--color-bg-canvas);
+  --color-info-icon: var(--color-info-fg);
+  --color-info-solid: var(--color-info-fg);
+  --color-warning-icon: var(--color-warning-fg);
+  --color-warning-solid: var(--color-warning-fg);
+  --color-success-icon: var(--color-success-fg);
+  --color-success-solid: var(--color-success-fg);
+  --color-danger-icon: var(--color-danger-fg);
+  --color-danger-solid: var(--color-danger-fg);
+  --color-info-bg: var(--color-queued-bg);
+  --color-info-fg: var(--color-queued-fg);
+  --color-info-border: var(--color-queued-border);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+  --color-bg-canvas: var(--palette-night);
+  --color-bg-surface: var(--palette-ink);
+  --color-bg-raised: var(--palette-ink-raised);
+  --color-bg-hover: #24232a;
+  --color-bg-inverse: var(--palette-paper);
+  --color-bg-backdrop: rgb(5 4 8 / 0.72);
+
+  --color-fg-default: var(--palette-paper);
+  --color-fg-muted: #a8a298;
+  --color-fg-subtle: #a09a91;
+  --color-fg-inverse: var(--palette-ink);
+  --color-fg-link: var(--palette-brass);
+
+  --color-border-default: #2a2930;
+  --color-border-strong: #3a3841;
+  --color-border-control: #817b85;
+
+  --color-accent: var(--palette-brass);
+  --color-accent-hover: var(--palette-brass-hover);
+  --color-accent-subtle: #2a2315;
+  --color-fg-on-accent: var(--palette-brass-ink);
+  --color-fg-accent: var(--palette-brass);
+  --color-focus-ring: var(--palette-brass);
+
+  --color-mark-stick: var(--palette-paper);
+  --color-mark-arc: var(--palette-brass);
+  --color-mark-tile: var(--palette-ink);
+
+  /* Job statuses */
+  --color-running-fg: var(--palette-brass);
+  --color-running-bg: #2a2315;
+  --color-queued-fg: #a9b4c4;
+  --color-queued-bg: #1c1f25;
+  --color-queued-border: #3a4250;
+  --color-blocked-fg: #b49cff;
+  --color-blocked-bg: #211b33;
+  --color-success-fg: #5cc98d;
+  --color-success-bg: #14271c;
+  --color-success-border: #2c5a3f;
+  --color-fg-on-success: #0b1a12;
+  --color-danger-fg: #fa8069;
+  --color-danger-bg: #2c1512;
+  --color-danger-border: #6e2e23;
+  --color-cancelled-fg: #a8a298;
+  --color-cancelled-dot: #a09a91;
+  --color-cancelled-bg: #1d1c22;
+
+  /* Aliases the mock chrome (mock.css) expects */
+  --color-warning-bg: #2a2315;
+  --color-warning-fg: var(--palette-brass-hover);
+  --color-warning-border: var(--palette-brass-deep);
+
+  /* ---------- Semantic: elevation --------------------------------------- */
+  --shadow-color: 0 0 0;
+  --shadow-1: 0 1px 2px rgb(var(--shadow-color) / 0.4);
+  --shadow-2: 0 2px 6px rgb(var(--shadow-color) / 0.45), 0 1px 2px rgb(var(--shadow-color) / 0.3);
+  --shadow-3: 0 8px 24px rgb(var(--shadow-color) / 0.5), 0 2px 6px rgb(var(--shadow-color) / 0.35);
+  --shadow-4: 0 20px 48px rgb(var(--shadow-color) / 0.6), 0 4px 12px rgb(var(--shadow-color) / 0.4);
+
+  --color-bg-surface-raised: var(--color-bg-raised);
+  --color-bg-surface-sunken: var(--color-bg-canvas);
+  --color-bg-subtle: var(--color-bg-hover);
+  --color-bg-subtle-hover: var(--color-bg-raised);
+  --color-fg-link-hover: var(--color-fg-accent);
+  --color-fg-disabled: var(--color-fg-subtle);
+  --color-fg-on-danger: var(--color-bg-canvas);
+  --color-accent-subtle-hover: var(--color-accent-subtle);
+  --color-accent-active: var(--color-accent-hover);
+  --color-border-inverse: var(--color-bg-canvas);
+  --color-info-icon: var(--color-info-fg);
+  --color-info-solid: var(--color-info-fg);
+  --color-warning-icon: var(--color-warning-fg);
+  --color-warning-solid: var(--color-warning-fg);
+  --color-success-icon: var(--color-success-fg);
+  --color-success-solid: var(--color-success-fg);
+  --color-danger-icon: var(--color-danger-fg);
+  --color-danger-solid: var(--color-danger-fg);
+  --color-info-bg: var(--color-queued-bg);
+  --color-info-fg: var(--color-queued-fg);
+  --color-info-border: var(--color-queued-border);
+  color-scheme: dark;
+  }
+}
+
+
+/* ---------- Preference overrides ---------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root, [data-theme] {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root, [data-theme] {
+    --color-border-default: var(--color-border-control);
+    --color-fg-subtle: var(--color-fg-muted);
+  }
+}
+
+@media (forced-colors: active) {
+  :root, [data-theme] {
+    --color-focus-ring: Highlight;
+    --color-border-default: CanvasText;
+    --color-border-control: CanvasText;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root { --layout-columns: 8; --layout-margin: var(--space-8); --layout-gutter: var(--space-6); }
+}
+@media (min-width: 64rem) {
+  :root { --layout-columns: 12; --layout-margin: var(--space-12); --layout-gutter: var(--space-8); }
+}

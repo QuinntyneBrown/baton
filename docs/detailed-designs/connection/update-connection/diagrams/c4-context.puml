@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Update the connection
+Person(u, "Baton user")
+System(a, "Baton", "Update the connection")
+System_Ext(t, "Tutti", "Checks a candidate connection")
+Rel(u, a, "Update the connection")
+Rel(a, t, "Checks a candidate connection", "HTTPS")
+@enduml

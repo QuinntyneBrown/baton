@@ -1,0 +1,36 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Filter and update — Find jobs
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "HistoryPage" as p
+ participant "HistoryQuery" as s
+ participant "JobIndex" as m
+end box
+box "Backend — Tutti API" #D1FADF
+ participant "Tutti" as t
+end box
+u -> p : Select In progress and search A81C
+p -> s : Combine predicates [L2-020]
+s -> m : Read indexed titles and IDs
+m --> s : Current rows
+s --> p : Paint queued match [L2-041]
+t --> s : Terminal update
+s -> m : Replace one summary [L2-019]
+m --> s : Recomputed counts
+s --> p : Show zero matches and Clear search
+@enduml

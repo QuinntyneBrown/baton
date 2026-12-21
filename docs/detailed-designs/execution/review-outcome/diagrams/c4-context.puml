@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Review an outcome
+Person(u, "Baton user")
+System(a, "Baton", "Review an outcome")
+System_Ext(t, "Tutti", "Provides the result and original request")
+Rel(u, a, "Review an outcome")
+Rel(a, t, "Uses the result and original request", "HTTPS")
+@enduml

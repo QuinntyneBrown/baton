@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Compose a prompt
+Person(u, "Baton user")
+System_Boundary(b, "Baton") {
+ Container(a, "Angular web application", "TypeScript", "Compose a prompt")
+}
+System_Ext(t, "Browser", "Provides optional speech recognition")
+Rel(u, a, "Compose a prompt")
+Rel(a, t, "Uses", "Browser API")
+@enduml

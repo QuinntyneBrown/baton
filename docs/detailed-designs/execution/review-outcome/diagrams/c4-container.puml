@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Review an outcome
+Person(u, "Baton user")
+System_Boundary(b, "Baton") {
+ Container(a, "Angular web application", "TypeScript", "Review an outcome")
+}
+System_Ext(t, "Tutti", "Provides the result and original request")
+Rel(u, a, "Review an outcome")
+Rel(a, t, "Uses", "HTTPS")
+@enduml

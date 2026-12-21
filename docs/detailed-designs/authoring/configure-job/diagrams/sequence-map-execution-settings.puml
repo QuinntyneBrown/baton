@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Map execution settings — Configure a job
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "JobOptions" as p
+ participant "DraftMapper" as s
+ participant "JobDraft" as m
+end box
+u -> p : Edit options
+p -> m : Update title and kind [L2-012]
+p -> m : Set repository and capabilities [L2-013]
+p -> s : Prepare submission
+s -> m : Read draft
+m --> s : Frozen values
+s -> s : Map priority, attempts and seconds [L2-014]
+s --> p : Return payload or field errors
+@enduml

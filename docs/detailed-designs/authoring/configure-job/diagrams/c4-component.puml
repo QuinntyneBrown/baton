@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Configure a job
+Container_Boundary(a, "Baton — Angular web application") {
+ Component(p, "JobOptions", "TypeScript", "Binds quick controls and expanded fields")
+ Component(s, "DraftMapper", "TypeScript", "Builds the Tutti submission payload")
+ Component(m, "JobDraft", "TypeScript", "Holds the current execution choices")
+}
+System_Ext(t, "Tutti", "Schedules work and resolves matching keys")
+Rel(p, s, "map")
+Rel(s, m, "title")
+Rel(p, m, "Updates view state")
+Rel(p, t, "Uses", "HTTPS")
+@enduml

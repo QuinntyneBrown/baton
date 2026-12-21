@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Handle acceptance — Submit a job
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "SendControl" as p
+ participant "Submission" as s
+ participant "DraftSnapshot" as m
+end box
+box "Backend — Tutti API" #D1FADF
+ participant "Tutti" as t
+end box
+u -> p : Send valid draft
+p -> s : Acquire pending flag [L2-018]
+s -> t : POST /api/jobs once
+alt Accepted or matched
+t --> s : Returned GUID
+s -> m : Compare revision
+s --> p : Open thread and clear matching draft
+else Validation rejected
+t --> s : Field details
+s --> p : Keep edits and show safe message
+else Response lost
+t --> s : Unknown outcome
+s --> p : Keep draft and offer history
+end
+s -> s : Release pending flag
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Class structure — Adapt the workspace
+class WorkspaceFrame {
+ -theme: Theme
+ +resize(width: number): void
+}
+class FocusManager {
+ -origin: Element
+ +restore(): void
+}
+class LayoutState {
+ -width: number
+ +mode(): LayoutMode
+}
+WorkspaceFrame ..> FocusManager : invokes
+FocusManager --> LayoutState : uses
+WorkspaceFrame ..> LayoutState : updates
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Class structure — Navigate the workspace
+class WorkspaceShell {
+ -route: URL
+ +open(id: Guid): void
+}
+class WorkspaceRouter {
+ -selected: Guid
+ +resolve(path: string): Route
+}
+class JobIndex {
+ -rows: JobSummary[]
+ +merge(row: JobSummary): void
+}
+WorkspaceShell ..> WorkspaceRouter : invokes
+WorkspaceRouter --> JobIndex : uses
+@enduml

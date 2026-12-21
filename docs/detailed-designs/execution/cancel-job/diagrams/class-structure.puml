@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Class structure — Cancel a job
+class CancelDialog {
+ -busy: boolean
+ +confirm(): void
+}
+class CancelAction {
+ -jobId: Guid
+ +execute(): Outcome
+}
+class JobState {
+ -status: Status
+ +terminal(): boolean
+}
+CancelDialog ..> CancelAction : invokes
+CancelAction --> JobState : uses
+@enduml

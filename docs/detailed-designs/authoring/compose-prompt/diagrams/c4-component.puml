@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Compose a prompt
+Container_Boundary(a, "Baton — Angular web application") {
+ Component(p, "PromptEditor", "TypeScript", "Captures keyboard and starter actions")
+ Component(s, "DictationSession", "TypeScript", "Owns the listening interval")
+ Component(m, "PromptDraft", "TypeScript", "Retains editable text and selection")
+}
+System_Ext(t, "Browser", "Provides optional speech recognition")
+Rel(p, s, "stop")
+Rel(s, m, "insert")
+Rel(p, m, "Updates view state")
+Rel(s, t, "Uses", "Browser API")
+@enduml

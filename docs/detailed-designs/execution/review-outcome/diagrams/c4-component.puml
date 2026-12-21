@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Review an outcome
+Container_Boundary(a, "Baton — Angular web application") {
+ Component(p, "OutcomePanel", "TypeScript", "Displays final details and copy actions")
+ Component(s, "OutcomeReader", "TypeScript", "Decodes the authorized result")
+ Component(m, "Outcome", "TypeScript", "Keeps the result separate from its request")
+}
+System_Ext(t, "Tutti", "Provides the result and original request")
+Rel(p, s, "read")
+Rel(s, m, "toDraft")
+Rel(s, t, "Uses", "HTTPS")
+@enduml

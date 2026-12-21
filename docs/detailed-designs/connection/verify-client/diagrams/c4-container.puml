@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Verify a client
+Person(u, "Baton user")
+System_Boundary(b, "Baton") {
+ Container(a, "Angular web application", "TypeScript", "Verify a client")
+}
+System_Ext(t, "Tutti", "Verifies a client token")
+Rel(u, a, "Verify a client")
+Rel(a, t, "Uses", "HTTPS")
+@enduml

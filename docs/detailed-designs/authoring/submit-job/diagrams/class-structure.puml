@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Class structure — Submit a job
+class SendControl {
+ -busy: boolean
+ +activate(): void
+}
+class Submission {
+ -pending: boolean
+ +submit(draft: JobDraft): Outcome
+}
+class DraftSnapshot {
+ -revision: number
+ +errors(): FieldError[]
+}
+SendControl ..> Submission : invokes
+Submission --> DraftSnapshot : uses
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Load history — Find jobs
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "HistoryPage" as p
+ participant "HistoryQuery" as s
+ participant "JobIndex" as m
+end box
+box "Backend — Tutti API" #D1FADF
+ participant "Tutti" as t
+end box
+u -> p : Open history
+p -> s : Show placeholders [L2-021]
+s -> t : Read authorized jobs
+alt Unavailable
+t --> s : Failure
+s --> p : Offer retry and settings
+else Available
+t --> s : Summaries
+s -> m : Merge by GUID [L2-019]
+m --> s : Counts and rows
+s --> p : Render history or New job
+end
+@enduml

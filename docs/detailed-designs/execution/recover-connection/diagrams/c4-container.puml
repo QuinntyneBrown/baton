@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Recover a connection
+Person(u, "Baton user")
+System_Boundary(b, "Baton") {
+ Container(a, "Angular web application", "TypeScript", "Recover a connection")
+}
+System_Ext(t, "Tutti", "Replays missed work and verifies reachability")
+Rel(u, a, "Recover a connection")
+Rel(a, t, "Uses", "HTTPS")
+@enduml

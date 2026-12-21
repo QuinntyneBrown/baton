@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Navigate the workspace
+Person(u, "Baton user")
+System(a, "Baton", "Navigate the workspace")
+System_Ext(t, "Tutti", "Supplies the client job list")
+Rel(u, a, "Navigate the workspace")
+Rel(a, t, "Reads the client job list", "HTTPS")
+@enduml

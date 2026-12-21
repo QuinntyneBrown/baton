@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Update the connection
+Container_Boundary(a, "Baton — Angular web application") {
+ Component(p, "ConnectionPage", "TypeScript", "Shows identity and connection health")
+ Component(s, "ConnectionEditor", "TypeScript", "Compares verified and active identities")
+ Component(m, "Candidate", "TypeScript", "Separates proposed values from saved settings")
+}
+System_Ext(t, "Tutti", "Checks a candidate connection")
+Rel(p, s, "apply")
+Rel(s, m, "matches")
+Rel(s, t, "Uses", "HTTPS")
+@enduml

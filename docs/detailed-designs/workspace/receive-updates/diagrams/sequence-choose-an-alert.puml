@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Choose an alert — Receive job updates
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "NoticeStack" as p
+ participant "NoticeRouter" as s
+ participant "Notice" as m
+end box
+box "Backend — Tutti API" #D1FADF
+ participant "Tutti" as t
+end box
+t --> s : Authorized change [L2-032]
+s -> s : Check prior delivery and visibility
+alt Duplicate or foreground current thread
+s -> s : Suppress toast
+else Other foreground job
+s -> m : Create message with job link
+m --> s : Actionable notice
+s --> p : Stack without moving focus
+else Hidden terminal job with permission
+s -> s : Show system notice [L2-034] without private body [L2-037]
+end
+@enduml

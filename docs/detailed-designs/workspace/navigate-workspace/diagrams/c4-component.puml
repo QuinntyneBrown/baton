@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Navigate the workspace
+Container_Boundary(a, "Baton — Angular web application") {
+ Component(p, "WorkspaceShell", "TypeScript", "Hosts navigation and the active route")
+ Component(s, "WorkspaceRouter", "TypeScript", "Resolves guarded routes and selection")
+ Component(m, "JobIndex", "TypeScript", "Indexes client jobs by full identifier")
+}
+System_Ext(t, "Tutti", "Supplies the client job list")
+Rel(p, s, "resolve")
+Rel(s, m, "merge")
+Rel(s, t, "Uses", "HTTPS")
+@enduml

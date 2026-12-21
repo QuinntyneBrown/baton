@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Receive job updates
+Person(u, "Baton user")
+System_Boundary(b, "Baton") {
+ Container(a, "Angular web application", "TypeScript", "Receive job updates")
+}
+System_Ext(t, "Tutti", "Supplies changes for authorized jobs")
+Rel(u, a, "Receive job updates")
+Rel(a, t, "Uses", "HTTPS")
+@enduml

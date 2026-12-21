@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Verify a client
+Person(u, "Baton user")
+System(a, "Baton", "Verify a client")
+System_Ext(t, "Tutti", "Verifies a client token")
+Rel(u, a, "Verify a client")
+Rel(a, t, "Verifies a client token", "HTTPS")
+@enduml

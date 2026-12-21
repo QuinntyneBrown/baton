@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Class structure — Find jobs
+class HistoryPage {
+ -query: string
+ +filter(text: string): void
+}
+class HistoryQuery {
+ -status: Filter
+ +select(index: JobIndex): Row[]
+}
+class JobIndex {
+ -rows: JobSummary[]
+ +merge(row: JobSummary): void
+}
+HistoryPage ..> HistoryQuery : invokes
+HistoryQuery --> JobIndex : uses
+@enduml

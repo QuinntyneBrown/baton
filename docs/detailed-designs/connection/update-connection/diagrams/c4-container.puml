@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Update the connection
+Person(u, "Baton user")
+System_Boundary(b, "Baton") {
+ Container(a, "Angular web application", "TypeScript", "Update the connection")
+}
+System_Ext(t, "Tutti", "Checks a candidate connection")
+Rel(u, a, "Update the connection")
+Rel(a, t, "Uses", "HTTPS")
+@enduml

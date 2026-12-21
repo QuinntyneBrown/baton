@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Diagnose failures
+Person(u, "Maintainer")
+System_Boundary(b, "Baton") {
+ Container(a, "Angular web application", "TypeScript", "Diagnose failures")
+}
+System_Ext(t, "Tutti", "Returns operation outcomes")
+Rel(u, a, "Diagnose failures")
+Rel(a, t, "Uses", "HTTPS")
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Verify a client
+Container_Boundary(a, "Baton — Angular web application") {
+ Component(p, "ConnectPage", "TypeScript", "Collects the address and masked token")
+ Component(s, "IdentityCheck", "TypeScript", "Validates the origin and gates retries")
+ Component(m, "CredentialPair", "TypeScript", "Holds the candidate address and secret")
+}
+System_Ext(t, "Tutti", "Verifies a client token")
+Rel(p, s, "verify")
+Rel(s, m, "validate")
+Rel(s, t, "Uses", "HTTPS")
+@enduml

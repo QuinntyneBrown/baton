@@ -1,0 +1,31 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Copy a field — Review an outcome
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "OutcomePanel" as p
+ participant "OutcomeReader" as s
+ participant "Outcome" as m
+end box
+u -> p : Copy selected value [L2-025]
+p -> s : Resolve field
+s -> m : Read exact value
+m --> s : Selected content only
+s --> p : Return text
+p -> p : Write to browser clipboard
+p --> u : Confirm or offer manual selection
+@enduml

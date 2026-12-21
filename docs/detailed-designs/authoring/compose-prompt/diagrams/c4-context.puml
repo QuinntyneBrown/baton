@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Compose a prompt
+Person(u, "Baton user")
+System(a, "Baton", "Compose a prompt")
+System_Ext(t, "Browser", "Provides optional speech recognition")
+Rel(u, a, "Compose a prompt")
+Rel(a, t, "Uses optional speech recognition", "Browser API")
+@enduml

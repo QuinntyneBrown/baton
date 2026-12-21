@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Adapt the workspace
+Person(u, "Baton user")
+System_Boundary(b, "Baton") {
+ Container(a, "Angular web application", "TypeScript", "Adapt the workspace")
+}
+System_Ext(t, "Browser", "Reports viewport and focus changes")
+Rel(u, a, "Adapt the workspace")
+Rel(a, t, "Uses", "Browser API")
+@enduml

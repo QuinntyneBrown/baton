@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Class structure — Review an outcome
+class OutcomePanel {
+ -kind: OutputKind
+ +copy(field: Field): void
+}
+class OutcomeReader {
+ -status: Status
+ +read(job: Job): Outcome
+}
+class Outcome {
+ -summary: string
+ +toDraft(): JobDraft
+}
+OutcomePanel ..> OutcomeReader : invokes
+OutcomeReader --> Outcome : uses
+@enduml

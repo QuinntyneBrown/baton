@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Verify behaviour
+Person(u, "Maintainer")
+System(a, "Baton acceptance checks", "Verify behaviour")
+System_Ext(t, "Test runner", "Runs acceptance scenarios")
+Rel(u, a, "Verify behaviour")
+Rel(a, t, "Invokes scenarios", "Local invocation")
+@enduml

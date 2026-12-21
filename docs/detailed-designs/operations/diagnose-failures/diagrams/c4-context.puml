@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Diagnose failures
+Person(u, "Maintainer")
+System(a, "Baton", "Diagnose failures")
+System_Ext(t, "Tutti", "Returns operation outcomes")
+Rel(u, a, "Diagnose failures")
+Rel(a, t, "Reads operation outcomes", "HTTPS")
+@enduml

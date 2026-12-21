@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Protect a session
+Person(u, "Baton user")
+System_Boundary(b, "Baton") {
+ Container(a, "Angular web application", "TypeScript", "Protect a session")
+}
+System_Ext(t, "Tutti", "Authorizes private access")
+Rel(u, a, "Protect a session")
+Rel(a, t, "Uses", "HTTPS")
+@enduml

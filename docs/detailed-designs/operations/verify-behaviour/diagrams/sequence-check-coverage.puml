@@ -1,0 +1,30 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Check coverage — Verify behaviour
+actor "Maintainer" as u
+box "Frontend — Baton acceptance checks" #E0F2FE
+ participant "CoverageReport" as p
+ participant "TraceCheck" as s
+ participant "Criterion" as m
+end box
+u -> p : Review changed specification
+p -> s : Parse headers [L2-044]
+s -> m : Enumerate numbered criteria
+m --> s : Expected case keys
+s -> s : Compare declared and exercised IDs
+s --> p : List unknown IDs and missing cases
+@enduml

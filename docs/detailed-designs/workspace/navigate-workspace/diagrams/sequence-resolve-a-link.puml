@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Resolve a link — Navigate the workspace
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "WorkspaceShell" as p
+ participant "WorkspaceRouter" as s
+end box
+u -> p : Select destination or refresh
+p -> s : Resolve route [L2-007]
+alt Unknown
+s --> p : Return 404 and guarded links
+else Known
+s -> s : Check private session
+s --> p : Paint pending view [L2-041]
+p --> u : Show selected destination
+end
+@enduml

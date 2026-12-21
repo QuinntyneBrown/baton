@@ -1,0 +1,46 @@
+# Baton user journeys
+
+Ranked by expected user value. Completing a job and getting its result come first, followed by protecting work, managing jobs and improving convenience. Rank reflects user impact. Build shared security and accessibility into each journey from the start.
+
+Completion measures working, tested Angular functionality. This repository currently contains designs and static mocks only. Effort estimates are remaining working days for one intermediate developer, including integration and tests. They assume Tutti provides the required APIs. Shared setup is counted once under connection.
+
+| Rank | Journey | Description | Complete | Effort (days) | L2 requirements |
+|---:|---|---|---:|---:|---|
+| 1 | Connect to Tutti | Verify an address and token, then confirm the connected client. | 0% | 4 | 001, 036 |
+| 2 | Write a prompt | Start from a suggestion or type and edit multiline instructions. | 0% | 2 | 009, 041 |
+| 3 | Submit a job | Correct draft errors, send once and open the accepted job. | 0% | 3 | 017–018, 041 |
+| 4 | Follow live progress | See the request, settings, computer, attempts, elapsed time and events. | 0% | 5 | 022, 024, 037, 042 |
+| 5 | Use a result | Read and copy text, JSON or individual result fields. | 0% | 2 | 025, 037 |
+| 6 | Resume a private session | Restore access while keeping other clients’ jobs and credentials private. | 0% | 3 | 035–037 |
+| 7 | Recover access | Resolve rejected credentials, rate limits or an unreachable host. | 0% | 1.5 | 002 |
+| 8 | Resume interrupted updates | Reconnect the event stream and recover missed events without duplicates. | 0% | 3 | 030, 042 |
+| 9 | Keep working offline | Edit drafts offline and choose when to send after reconnection. | 0% | 2 | 031 |
+| 10 | Investigate an unsuccessful job | Understand why a job failed or who cancelled it. | 0% | 1 | 026 |
+| 11 | Send again | Edit and resubmit a previous request while preserving its history. | 0% | 1.5 | 027 |
+| 12 | Cancel unfinished work | Review consequences, confirm or dismiss cancellation, and handle rejection. | 0% | 2 | 028–029 |
+| 13 | Choose where work runs | Set title, kind, repository, ref, required capabilities and branch pushing. | 0% | 2.5 | 012–013 |
+| 14 | Navigate the workspace | Open recent jobs, history, settings or direct links and recover invalid links. | 0% | 3 | 007–008, 041 |
+| 15 | Find past work | Browse counts, search and filter jobs, or retry loading history. | 0% | 3 | 019–021, 041 |
+| 16 | Explain a delay | Identify queue conditions and dependencies blocking execution. | 0% | 1 | 023 |
+| 17 | Chain jobs | Choose prerequisite jobs or submit a follow-up from a thread. | 0% | 2 | 015 |
+| 18 | Control scheduling | Set priority, time limits and retries after computer loss. | 0% | 1 | 014 |
+| 19 | Specify output and deduplication | Choose a result format and reuse matching jobs by key. | 0% | 1 | 016, 018 |
+| 20 | Sign out locally | Clear device access while keeping jobs available in Tutti. | 0% | 1 | 006, 035 |
+| 21 | Use accessible controls | Navigate by keyboard and hear status changes through assistive technology. | 0% | 2 | 040 |
+| 22 | Work across screen sizes | Use the workspace on phones, tablets and desktops. | 0% | 2 | 038 |
+| 23 | Monitor other jobs | Receive and dismiss updates without repeating alerts for the open job. | 0% | 2 | 032–033, 037 |
+| 24 | Check connectivity | Confirm the active client and whether Tutti is reachable. | 0% | 1 | 003 |
+| 25 | Replace a token | Verify a replacement before discarding the working token. | 0% | 1 | 005 |
+| 26 | Change servers | Test a new address while retaining previous settings on failure. | 0% | 1 | 004 |
+| 27 | Enable background alerts | Opt into device notifications when jobs finish with Baton backgrounded. | 0% | 1.5 | 034 |
+| 28 | Dictate a prompt | Dictate editable text, stop recording or continue typing if unavailable. | 0% | 2.5 | 010–011 |
+| 29 | Choose a theme | Switch between light and dark views. | 0% | 0.5 | 039 |
+
+## Maintainer journeys
+
+| Rank | Journey | Description | Complete | Effort (days) | L2 requirements |
+|---:|---|---|---:|---:|---|
+| 30 | Diagnose failures | Identify versions and investigate failed requests without exposing private data. | 0% | 2 | 043, 037 |
+| 31 | Verify coverage | Trace acceptance criteria to tests and identify missing evidence. | 0% | 2 | 044 |
+
+[Acceptance criteria](specs/L2.md) · [Detailed designs and open API questions](detailed-designs/README.md)

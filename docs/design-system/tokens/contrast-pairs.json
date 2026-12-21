@@ -1,0 +1,953 @@
+{
+  "$comment": "Foreground/background token pairs checked by scripts/check_contrast.py. 4.5:1 is WCAG 2.2 AA for normal text (1.4.3); 3:1 is AA for large text, UI component edges and focus indicators (1.4.11).",
+  "pairs": [
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "fg default on bg canvas"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "fg muted on bg canvas"
+    },
+    {
+      "fg": "--color-fg-subtle",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "fg subtle on bg canvas"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "fg link on bg canvas"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "fg accent on bg canvas"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "danger fg on bg canvas"
+    },
+    {
+      "fg": "--color-success-fg",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "success fg on bg canvas"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-bg-canvas",
+      "min": 3,
+      "note": "focus ring on bg canvas"
+    },
+    {
+      "fg": "--color-border-control",
+      "bg": "--color-bg-canvas",
+      "min": 3,
+      "note": "border control on bg canvas"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "fg default on bg surface"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "fg muted on bg surface"
+    },
+    {
+      "fg": "--color-fg-subtle",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "fg subtle on bg surface"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "fg link on bg surface"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "fg accent on bg surface"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "danger fg on bg surface"
+    },
+    {
+      "fg": "--color-success-fg",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "success fg on bg surface"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-bg-surface",
+      "min": 3,
+      "note": "focus ring on bg surface"
+    },
+    {
+      "fg": "--color-border-control",
+      "bg": "--color-bg-surface",
+      "min": 3,
+      "note": "border control on bg surface"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-bg-raised",
+      "min": 4.5,
+      "note": "fg default on bg raised"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-bg-raised",
+      "min": 4.5,
+      "note": "fg muted on bg raised"
+    },
+    {
+      "fg": "--color-fg-subtle",
+      "bg": "--color-bg-raised",
+      "min": 4.5,
+      "note": "fg subtle on bg raised"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-bg-raised",
+      "min": 4.5,
+      "note": "fg link on bg raised"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-bg-raised",
+      "min": 4.5,
+      "note": "fg accent on bg raised"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-bg-raised",
+      "min": 4.5,
+      "note": "danger fg on bg raised"
+    },
+    {
+      "fg": "--color-success-fg",
+      "bg": "--color-bg-raised",
+      "min": 4.5,
+      "note": "success fg on bg raised"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-bg-raised",
+      "min": 3,
+      "note": "focus ring on bg raised"
+    },
+    {
+      "fg": "--color-border-control",
+      "bg": "--color-bg-raised",
+      "min": 3,
+      "note": "border control on bg raised"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-bg-hover",
+      "min": 4.5,
+      "note": "fg default on bg hover"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-bg-hover",
+      "min": 4.5,
+      "note": "fg muted on bg hover"
+    },
+    {
+      "fg": "--color-fg-subtle",
+      "bg": "--color-bg-hover",
+      "min": 4.5,
+      "note": "fg subtle on bg hover"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-bg-hover",
+      "min": 4.5,
+      "note": "fg link on bg hover"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-bg-hover",
+      "min": 4.5,
+      "note": "fg accent on bg hover"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-bg-hover",
+      "min": 4.5,
+      "note": "danger fg on bg hover"
+    },
+    {
+      "fg": "--color-success-fg",
+      "bg": "--color-bg-hover",
+      "min": 4.5,
+      "note": "success fg on bg hover"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-bg-hover",
+      "min": 3,
+      "note": "focus ring on bg hover"
+    },
+    {
+      "fg": "--color-border-control",
+      "bg": "--color-bg-hover",
+      "min": 3,
+      "note": "border control on bg hover"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-accent-subtle",
+      "min": 4.5,
+      "note": "fg default on accent subtle"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-accent-subtle",
+      "min": 4.5,
+      "note": "fg muted on accent subtle"
+    },
+    {
+      "fg": "--color-fg-subtle",
+      "bg": "--color-accent-subtle",
+      "min": 4.5,
+      "note": "fg subtle on accent subtle"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-accent-subtle",
+      "min": 4.5,
+      "note": "fg link on accent subtle"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-accent-subtle",
+      "min": 4.5,
+      "note": "fg accent on accent subtle"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-accent-subtle",
+      "min": 4.5,
+      "note": "danger fg on accent subtle"
+    },
+    {
+      "fg": "--color-success-fg",
+      "bg": "--color-accent-subtle",
+      "min": 4.5,
+      "note": "success fg on accent subtle"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-accent-subtle",
+      "min": 3,
+      "note": "focus ring on accent subtle"
+    },
+    {
+      "fg": "--color-border-control",
+      "bg": "--color-accent-subtle",
+      "min": 3,
+      "note": "border control on accent subtle"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-info-bg",
+      "min": 4.5,
+      "note": "fg default on info bg"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-info-bg",
+      "min": 4.5,
+      "note": "fg muted on info bg"
+    },
+    {
+      "fg": "--color-fg-subtle",
+      "bg": "--color-info-bg",
+      "min": 4.5,
+      "note": "fg subtle on info bg"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-info-bg",
+      "min": 4.5,
+      "note": "fg link on info bg"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-info-bg",
+      "min": 4.5,
+      "note": "fg accent on info bg"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-info-bg",
+      "min": 4.5,
+      "note": "danger fg on info bg"
+    },
+    {
+      "fg": "--color-success-fg",
+      "bg": "--color-info-bg",
+      "min": 4.5,
+      "note": "success fg on info bg"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-info-bg",
+      "min": 3,
+      "note": "focus ring on info bg"
+    },
+    {
+      "fg": "--color-border-control",
+      "bg": "--color-info-bg",
+      "min": 3,
+      "note": "border control on info bg"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-warning-bg",
+      "min": 4.5,
+      "note": "fg default on warning bg"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-warning-bg",
+      "min": 4.5,
+      "note": "fg muted on warning bg"
+    },
+    {
+      "fg": "--color-fg-subtle",
+      "bg": "--color-warning-bg",
+      "min": 4.5,
+      "note": "fg subtle on warning bg"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-warning-bg",
+      "min": 4.5,
+      "note": "fg link on warning bg"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-warning-bg",
+      "min": 4.5,
+      "note": "fg accent on warning bg"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-warning-bg",
+      "min": 4.5,
+      "note": "danger fg on warning bg"
+    },
+    {
+      "fg": "--color-success-fg",
+      "bg": "--color-warning-bg",
+      "min": 4.5,
+      "note": "success fg on warning bg"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-warning-bg",
+      "min": 3,
+      "note": "focus ring on warning bg"
+    },
+    {
+      "fg": "--color-border-control",
+      "bg": "--color-warning-bg",
+      "min": 3,
+      "note": "border control on warning bg"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-success-bg",
+      "min": 4.5,
+      "note": "fg default on success bg"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-success-bg",
+      "min": 4.5,
+      "note": "fg muted on success bg"
+    },
+    {
+      "fg": "--color-fg-subtle",
+      "bg": "--color-success-bg",
+      "min": 4.5,
+      "note": "fg subtle on success bg"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-success-bg",
+      "min": 4.5,
+      "note": "fg link on success bg"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-success-bg",
+      "min": 4.5,
+      "note": "fg accent on success bg"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-success-bg",
+      "min": 4.5,
+      "note": "danger fg on success bg"
+    },
+    {
+      "fg": "--color-success-fg",
+      "bg": "--color-success-bg",
+      "min": 4.5,
+      "note": "success fg on success bg"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-success-bg",
+      "min": 3,
+      "note": "focus ring on success bg"
+    },
+    {
+      "fg": "--color-border-control",
+      "bg": "--color-success-bg",
+      "min": 3,
+      "note": "border control on success bg"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-danger-bg",
+      "min": 4.5,
+      "note": "fg default on danger bg"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-danger-bg",
+      "min": 4.5,
+      "note": "fg muted on danger bg"
+    },
+    {
+      "fg": "--color-fg-subtle",
+      "bg": "--color-danger-bg",
+      "min": 4.5,
+      "note": "fg subtle on danger bg"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-danger-bg",
+      "min": 4.5,
+      "note": "fg link on danger bg"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-danger-bg",
+      "min": 4.5,
+      "note": "fg accent on danger bg"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-danger-bg",
+      "min": 4.5,
+      "note": "danger fg on danger bg"
+    },
+    {
+      "fg": "--color-success-fg",
+      "bg": "--color-danger-bg",
+      "min": 4.5,
+      "note": "success fg on danger bg"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-danger-bg",
+      "min": 3,
+      "note": "focus ring on danger bg"
+    },
+    {
+      "fg": "--color-border-control",
+      "bg": "--color-danger-bg",
+      "min": 3,
+      "note": "border control on danger bg"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-queued-bg",
+      "min": 4.5,
+      "note": "fg default on queued bg"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-queued-bg",
+      "min": 4.5,
+      "note": "fg muted on queued bg"
+    },
+    {
+      "fg": "--color-fg-subtle",
+      "bg": "--color-queued-bg",
+      "min": 4.5,
+      "note": "fg subtle on queued bg"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-queued-bg",
+      "min": 4.5,
+      "note": "fg link on queued bg"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-queued-bg",
+      "min": 4.5,
+      "note": "fg accent on queued bg"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-queued-bg",
+      "min": 4.5,
+      "note": "danger fg on queued bg"
+    },
+    {
+      "fg": "--color-success-fg",
+      "bg": "--color-queued-bg",
+      "min": 4.5,
+      "note": "success fg on queued bg"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-queued-bg",
+      "min": 3,
+      "note": "focus ring on queued bg"
+    },
+    {
+      "fg": "--color-border-control",
+      "bg": "--color-queued-bg",
+      "min": 3,
+      "note": "border control on queued bg"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-blocked-bg",
+      "min": 4.5,
+      "note": "fg default on blocked bg"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-blocked-bg",
+      "min": 4.5,
+      "note": "fg muted on blocked bg"
+    },
+    {
+      "fg": "--color-fg-subtle",
+      "bg": "--color-blocked-bg",
+      "min": 4.5,
+      "note": "fg subtle on blocked bg"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-blocked-bg",
+      "min": 4.5,
+      "note": "fg link on blocked bg"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-blocked-bg",
+      "min": 4.5,
+      "note": "fg accent on blocked bg"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-blocked-bg",
+      "min": 4.5,
+      "note": "danger fg on blocked bg"
+    },
+    {
+      "fg": "--color-success-fg",
+      "bg": "--color-blocked-bg",
+      "min": 4.5,
+      "note": "success fg on blocked bg"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-blocked-bg",
+      "min": 3,
+      "note": "focus ring on blocked bg"
+    },
+    {
+      "fg": "--color-border-control",
+      "bg": "--color-blocked-bg",
+      "min": 3,
+      "note": "border control on blocked bg"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-cancelled-bg",
+      "min": 4.5,
+      "note": "fg default on cancelled bg"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-cancelled-bg",
+      "min": 4.5,
+      "note": "fg muted on cancelled bg"
+    },
+    {
+      "fg": "--color-fg-subtle",
+      "bg": "--color-cancelled-bg",
+      "min": 4.5,
+      "note": "fg subtle on cancelled bg"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-cancelled-bg",
+      "min": 4.5,
+      "note": "fg link on cancelled bg"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-cancelled-bg",
+      "min": 4.5,
+      "note": "fg accent on cancelled bg"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-cancelled-bg",
+      "min": 4.5,
+      "note": "danger fg on cancelled bg"
+    },
+    {
+      "fg": "--color-success-fg",
+      "bg": "--color-cancelled-bg",
+      "min": 4.5,
+      "note": "success fg on cancelled bg"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-cancelled-bg",
+      "min": 3,
+      "note": "focus ring on cancelled bg"
+    },
+    {
+      "fg": "--color-border-control",
+      "bg": "--color-cancelled-bg",
+      "min": 3,
+      "note": "border control on cancelled bg"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-running-bg",
+      "min": 4.5,
+      "note": "fg default on running bg"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-running-bg",
+      "min": 4.5,
+      "note": "fg muted on running bg"
+    },
+    {
+      "fg": "--color-fg-subtle",
+      "bg": "--color-running-bg",
+      "min": 4.5,
+      "note": "fg subtle on running bg"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-running-bg",
+      "min": 4.5,
+      "note": "fg link on running bg"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-running-bg",
+      "min": 4.5,
+      "note": "fg accent on running bg"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-running-bg",
+      "min": 4.5,
+      "note": "danger fg on running bg"
+    },
+    {
+      "fg": "--color-success-fg",
+      "bg": "--color-running-bg",
+      "min": 4.5,
+      "note": "success fg on running bg"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-running-bg",
+      "min": 3,
+      "note": "focus ring on running bg"
+    },
+    {
+      "fg": "--color-border-control",
+      "bg": "--color-running-bg",
+      "min": 3,
+      "note": "border control on running bg"
+    },
+    {
+      "fg": "--color-info-fg",
+      "bg": "--color-info-bg",
+      "min": 4.5,
+      "note": "info fg on info bg"
+    },
+    {
+      "fg": "--color-info-fg",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "info fg on bg surface"
+    },
+    {
+      "fg": "--color-info-fg",
+      "bg": "--color-bg-raised",
+      "min": 4.5,
+      "note": "info fg on bg raised"
+    },
+    {
+      "fg": "--color-info-fg",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "info fg on bg canvas"
+    },
+    {
+      "fg": "--color-info-fg",
+      "bg": "--color-bg-hover",
+      "min": 4.5,
+      "note": "info fg on bg hover"
+    },
+    {
+      "fg": "--color-warning-fg",
+      "bg": "--color-warning-bg",
+      "min": 4.5,
+      "note": "warning fg on warning bg"
+    },
+    {
+      "fg": "--color-warning-fg",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "warning fg on bg surface"
+    },
+    {
+      "fg": "--color-warning-fg",
+      "bg": "--color-bg-raised",
+      "min": 4.5,
+      "note": "warning fg on bg raised"
+    },
+    {
+      "fg": "--color-warning-fg",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "warning fg on bg canvas"
+    },
+    {
+      "fg": "--color-warning-fg",
+      "bg": "--color-bg-hover",
+      "min": 4.5,
+      "note": "warning fg on bg hover"
+    },
+    {
+      "fg": "--color-queued-fg",
+      "bg": "--color-queued-bg",
+      "min": 4.5,
+      "note": "queued fg on queued bg"
+    },
+    {
+      "fg": "--color-queued-fg",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "queued fg on bg surface"
+    },
+    {
+      "fg": "--color-queued-fg",
+      "bg": "--color-bg-raised",
+      "min": 4.5,
+      "note": "queued fg on bg raised"
+    },
+    {
+      "fg": "--color-queued-fg",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "queued fg on bg canvas"
+    },
+    {
+      "fg": "--color-queued-fg",
+      "bg": "--color-bg-hover",
+      "min": 4.5,
+      "note": "queued fg on bg hover"
+    },
+    {
+      "fg": "--color-blocked-fg",
+      "bg": "--color-blocked-bg",
+      "min": 4.5,
+      "note": "blocked fg on blocked bg"
+    },
+    {
+      "fg": "--color-blocked-fg",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "blocked fg on bg surface"
+    },
+    {
+      "fg": "--color-blocked-fg",
+      "bg": "--color-bg-raised",
+      "min": 4.5,
+      "note": "blocked fg on bg raised"
+    },
+    {
+      "fg": "--color-blocked-fg",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "blocked fg on bg canvas"
+    },
+    {
+      "fg": "--color-blocked-fg",
+      "bg": "--color-bg-hover",
+      "min": 4.5,
+      "note": "blocked fg on bg hover"
+    },
+    {
+      "fg": "--color-cancelled-fg",
+      "bg": "--color-cancelled-bg",
+      "min": 4.5,
+      "note": "cancelled fg on cancelled bg"
+    },
+    {
+      "fg": "--color-cancelled-fg",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "cancelled fg on bg surface"
+    },
+    {
+      "fg": "--color-cancelled-fg",
+      "bg": "--color-bg-raised",
+      "min": 4.5,
+      "note": "cancelled fg on bg raised"
+    },
+    {
+      "fg": "--color-cancelled-fg",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "cancelled fg on bg canvas"
+    },
+    {
+      "fg": "--color-cancelled-fg",
+      "bg": "--color-bg-hover",
+      "min": 4.5,
+      "note": "cancelled fg on bg hover"
+    },
+    {
+      "fg": "--color-running-fg",
+      "bg": "--color-running-bg",
+      "min": 4.5,
+      "note": "running fg on running bg"
+    },
+    {
+      "fg": "--color-running-fg",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "running fg on bg surface"
+    },
+    {
+      "fg": "--color-running-fg",
+      "bg": "--color-bg-raised",
+      "min": 4.5,
+      "note": "running fg on bg raised"
+    },
+    {
+      "fg": "--color-running-fg",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "running fg on bg canvas"
+    },
+    {
+      "fg": "--color-running-fg",
+      "bg": "--color-bg-hover",
+      "min": 4.5,
+      "note": "running fg on bg hover"
+    },
+    {
+      "fg": "--color-fg-on-accent",
+      "bg": "--color-accent",
+      "min": 4.5,
+      "note": "fg on accent on accent"
+    },
+    {
+      "fg": "--color-fg-on-accent",
+      "bg": "--color-accent-hover",
+      "min": 4.5,
+      "note": "fg on accent on accent hover"
+    },
+    {
+      "fg": "--color-fg-on-success",
+      "bg": "--color-success-fg",
+      "min": 4.5,
+      "note": "fg on success on success fg"
+    },
+    {
+      "fg": "--color-bg-canvas",
+      "bg": "--color-danger-fg",
+      "min": 4.5,
+      "note": "bg canvas on danger fg"
+    },
+    {
+      "fg": "--color-fg-inverse",
+      "bg": "--color-bg-inverse",
+      "min": 4.5,
+      "note": "fg inverse on bg inverse"
+    },
+    {
+      "fg": "--color-cancelled-dot",
+      "bg": "--color-bg-canvas",
+      "min": 3,
+      "note": "cancelled dot on bg canvas"
+    },
+    {
+      "fg": "--color-cancelled-dot",
+      "bg": "--color-bg-surface",
+      "min": 3,
+      "note": "cancelled dot on bg surface"
+    },
+    {
+      "fg": "--color-cancelled-dot",
+      "bg": "--color-bg-raised",
+      "min": 3,
+      "note": "cancelled dot on bg raised"
+    },
+    {
+      "fg": "--color-cancelled-dot",
+      "bg": "--color-bg-hover",
+      "min": 3,
+      "note": "cancelled dot on bg hover"
+    },
+    {
+      "fg": "--color-bg-canvas",
+      "bg": "--color-fg-accent",
+      "min": 3,
+      "note": "bg canvas on fg accent"
+    },
+    {
+      "fg": "--color-bg-canvas",
+      "bg": "--color-fg-muted",
+      "min": 3,
+      "note": "bg canvas on fg muted"
+    }
+  ]
+}

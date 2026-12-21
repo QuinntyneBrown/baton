@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Class structure — Configure a job
+class JobOptions {
+ -expanded: boolean
+ +edit(change: Option): void
+}
+class DraftMapper {
+ -issues: FieldError[]
+ +map(draft: JobDraft): Payload
+}
+class JobDraft {
+ -dependsOn: Guid[]
+ +title(): string
+}
+JobOptions ..> DraftMapper : invokes
+DraftMapper --> JobDraft : uses
+JobOptions ..> JobDraft : updates
+@enduml

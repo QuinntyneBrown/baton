@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Refresh sidebar — Navigate the workspace
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "WorkspaceShell" as p
+ participant "WorkspaceRouter" as s
+ participant "JobIndex" as m
+end box
+box "Backend — Tutti API" #D1FADF
+ participant "Tutti" as t
+end box
+u -> p : Open new job
+p -> s : Request sidebar [L2-008]
+s -> t : Fetch authorized summaries
+alt Request failed
+t --> s : Unavailable
+s --> p : Offer retry with composer intact
+else Success
+t --> s : Jobs or empty set
+s -> m : Merge by full GUID
+m --> s : In progress and Earlier
+s --> p : Show groups or first-use guidance
+end
+@enduml

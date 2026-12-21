@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Follow a job
+Person(u, "Baton user")
+System(a, "Baton", "Follow a job")
+System_Ext(t, "Tutti", "Streams job events and execution state")
+Rel(u, a, "Follow a job")
+Rel(a, t, "Receives job events and execution state", "HTTPS")
+@enduml

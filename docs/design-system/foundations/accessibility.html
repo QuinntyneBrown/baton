@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility · Baton foundations</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+<nav class="ds-nav" aria-label="Design system">
+<div class="ds-nav__brand"><a class="lockup" href="../index.html"><svg class="mark " viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mark__arc" d="M52 27 A24 24 0 0 1 29 51" stroke-width="4" stroke-linecap="round"/><line class="mark__stick" x1="22" y1="42" x2="47" y2="17" stroke-width="3.5" stroke-linecap="round"/><ellipse class="mark__grip" cx="18" cy="46" rx="7.5" ry="4.6" transform="rotate(-45 18 46)"/></svg><span class="wordmark">baton</span></a><button class="ds-theme-toggle">Light</button></div>
+<details open><summary>Foundations</summary><ul><li><a href="../foundations/color.html">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/layout.html">Layout</a></li><li><a href="../foundations/elevation.html">Elevation</a></li><li><a href="../foundations/shape.html">Shape</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/iconography.html">Iconography</a></li><li><a href="../foundations/theming.html">Theming</a></li><li><a href="../foundations/responsive.html">Responsive</a></li><li><a href="../foundations/accessibility.html">Accessibility</a></li><li><a href="../foundations/content.html">Content</a></li></ul></details><details open><summary>Components</summary><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/button-group.html">Button group</a></li><li><a href="../components/link.html">Link</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/textarea.html">Textarea</a></li><li><a href="../components/select.html">Select</a></li><li><a href="../components/checkbox.html">Checkbox</a></li><li><a href="../components/radio-group.html">Radio group</a></li><li><a href="../components/switch.html">Switch</a></li><li><a href="../components/number-stepper.html">Number stepper</a></li><li><a href="../components/form-field.html">Form field</a></li><li><a href="../components/form-layout.html">Form layout</a></li><li><a href="../components/top-bar.html">Top bar</a></li><li><a href="../components/sidebar.html">Sidebar</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/breadcrumb.html">Breadcrumb</a></li><li><a href="../components/pagination.html">Pagination</a></li><li><a href="../components/skip-link.html">Skip link</a></li><li><a href="../components/card.html">Card</a></li><li><a href="../components/accordion.html">Accordion</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/tooltip.html">Tooltip</a></li><li><a href="../components/divider.html">Divider</a></li><li><a href="../components/container.html">Container</a></li><li><a href="../components/table.html">Table</a></li><li><a href="../components/list.html">List</a></li><li><a href="../components/description-list.html">Description list</a></li><li><a href="../components/avatar.html">Avatar</a></li><li><a href="../components/badge.html">Badge</a></li><li><a href="../components/chip.html">Chip</a></li><li><a href="../components/code-block.html">Code block</a></li><li><a href="../components/event-log.html">Event log</a></li><li><a href="../components/toast.html">Toast</a></li><li><a href="../components/alert.html">Alert</a></li><li><a href="../components/inline-message.html">Inline message</a></li><li><a href="../components/progress-bar.html">Progress bar</a></li><li><a href="../components/spinner.html">Spinner</a></li><li><a href="../components/skeleton.html">Skeleton</a></li><li><a href="../components/empty-state.html">Empty state</a></li><li><a href="../components/error-page.html">Error page</a></li><li><a href="../components/composer.html">Composer</a></li><li><a href="../components/voice-bar.html">Voice bar</a></li><li><a href="../components/job-options.html">Job options</a></li><li><a href="../components/job-thread.html">Job thread</a></li><li><a href="../components/job-row.html">Job row</a></li><li><a href="../components/starter.html">Starter</a></li><li><a href="../components/brand-mark.html">Brand mark</a></li><li><a href="../components/footer.html">Footer</a></li></ul></details><details open><summary>Patterns</summary><ul><li><a href="../patterns/forms.html">Forms</a></li><li><a href="../patterns/feedback.html">Feedback and loading</a></li><li><a href="../patterns/empty-states.html">Empty and error states</a></li><li><a href="../patterns/navigation.html">Navigation and page structure</a></li><li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li><li><a href="../patterns/tables.html">Data tables and lists</a></li><li><a href="../patterns/notifications.html">Notifications</a></li><li><a href="../patterns/content.html">Content and tone</a></li></ul></details>
+</nav>
+<main id="main" class="ds-main">
+<header class="ds-header"><p class="ds-kicker">Foundations</p><h1>Accessibility</h1>
+<p class="ds-lead">Use these WCAG 2.2 AA acceptance criteria for every new flow.</p><ul class="ds-toc"><li><a href="#criteria">Criteria</a></li><li><a href="#testing">Testing</a></li><li><a href="#tokens">Tokens</a></li></ul></header>
+<section class="ds-section" id="criteria" ><h2><a href="#criteria">Criteria</a></h2><div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Requirement</th><th scope="col">SC</th><th scope="col">Acceptance rule</th></tr></thead><tbody><tr><td>Text contrast</td><td>1.4.3</td><td>Body, label and secondary text ≥ 4.5:1 against every surface it sits on; large text (≥ 24px, or ≥ 18.7px bold) ≥ 3:1. Pairs live in tokens/contrast-pairs.json.</td></tr>
+<tr><td>Non-text contrast</td><td>1.4.11</td><td>Input borders, focus rings, icons that carry meaning, chart marks, switch tracks ≥ 3:1 against adjacent colours. Decorative dividers are exempt and documented as such.</td></tr>
+<tr><td>Use of colour</td><td>1.4.1</td><td>Status is colour + icon + text; links are underlined; required fields say &quot;required&quot;; charts use pattern or labels.</td></tr>
+<tr><td>Resize and reflow</td><td>1.4.4, 1.4.10</td><td>All sizes in rem; layouts reflow to 320px CSS width with no two-dimensional scroll except data tables and maps.</td></tr>
+<tr><td>Text spacing</td><td>1.4.12</td><td>Nothing breaks when line height is 1.5×, paragraph spacing 2×, letter spacing 0.12em, word spacing 0.16em.</td></tr>
+<tr><td>Images</td><td>1.1.1</td><td>Informative images have alt; decorative SVGs have aria-hidden=&quot;true&quot;; icon-only controls have aria-label.</td></tr>
+<tr><td>Orientation and motion</td><td>1.3.4, 2.3.3</td><td>No orientation lock; every animation respects prefers-reduced-motion (durations are zeroed in tokens).</td></tr>
+<tr><td>Identify input purpose</td><td>1.3.5</td><td>autocomplete on name, e-mail, address, phone, credit-card fields.</td></tr>
+<tr><td>Keyboard</td><td>2.1.1, 2.1.2</td><td>Everything operable with Tab/Shift+Tab, Enter/Space, arrows where a widget pattern says so; no keyboard traps except modal dialogs, which release on Escape.</td></tr>
+<tr><td>Focus visible</td><td>2.4.7</td><td>One shared ring: 2px --color-focus-ring with 2px offset on :focus-visible; ≥ 3:1 against adjacent colours (2.4.11 focus appearance).</td></tr>
+<tr><td>Focus not obscured</td><td>2.4.11</td><td>Sticky headers, toasts and cookie banners never cover the focused element; scroll-padding-top matches the topbar height.</td></tr>
+<tr><td>Focus order</td><td>2.4.3</td><td>DOM order is visual order; no positive tabindex; dialogs move focus in and restore it on close.</td></tr>
+<tr><td>Target size</td><td>2.5.8</td><td>≥ 24×24 CSS px for every target, 44×44 for primary mobile actions; adjacent small targets have 24px spacing.</td></tr>
+<tr><td>Dragging</td><td>2.5.7</td><td>Any drag interaction (sliders, reorder, resize) has a single-pointer alternative (buttons, inputs).</td></tr>
+<tr><td>Timing</td><td>2.2.1, 2.2.2</td><td>Auto-dismissing toasts last ≥ 8 s, pause on hover/focus, and errors never auto-dismiss; carousels and tickers can be paused.</td></tr>
+<tr><td>Skip</td><td>2.4.1</td><td>A skip link to #main on every page; landmarks header, nav, main, footer.</td></tr>
+<tr><td>Page titles and headings</td><td>2.4.2, 2.4.6</td><td>Unique &lt;title&gt; per page, one &lt;h1&gt;, headings in order.</td></tr>
+<tr><td>Link purpose</td><td>2.4.4</td><td>Link text makes sense alone (&quot;View invoice INV-204&quot;, not &quot;click here&quot;).</td></tr>
+<tr><td>Pointer cancellation</td><td>2.5.2</td><td>Actions fire on click/keyup, never on mousedown.</td></tr>
+<tr><td>Labels</td><td>3.3.2</td><td>Visible label for every control; placeholders are hints, never labels; required state in the label text.</td></tr>
+<tr><td>Error identification and suggestion</td><td>3.3.1, 3.3.3</td><td>Error text names the field and says how to fix it; aria-invalid=&quot;true&quot; + aria-describedby; a summary links each error to its field; focus moves to the summary on submit.</td></tr>
+<tr><td>Error prevention</td><td>3.3.4</td><td>Destructive and financial actions are confirmable, reversible (Undo) or reviewed before submit.</td></tr>
+<tr><td>Redundant entry</td><td>3.3.7</td><td>Information already entered in a flow is pre-filled or selectable.</td></tr>
+<tr><td>Accessible authentication</td><td>3.3.8</td><td>No cognitive tests; paste and password managers allowed; e-mail or passkey alternatives documented.</td></tr>
+<tr><td>Consistent navigation and identification</td><td>3.2.3, 3.2.4</td><td>Same components, same order, same names on every page; icons mean one thing.</td></tr>
+<tr><td>Language</td><td>3.1.1</td><td>&lt;html lang&gt; on every page; lang on inline foreign phrases.</td></tr>
+<tr><td>On input</td><td>3.2.2</td><td>Changing a select or checkbox never navigates or submits by itself.</td></tr>
+<tr><td>Help</td><td>3.2.6</td><td>Help link in the same place on every page.</td></tr>
+<tr><td>Name, role, value</td><td>4.1.2</td><td>Native elements first (button, a, input, select, details, dialog where supported); ARIA only to fill gaps, following the WAI-ARIA Authoring Practices patterns named on each component page.</td></tr>
+<tr><td>Status messages</td><td>4.1.3</td><td>Toasts in role=&quot;status&quot; (polite) or role=&quot;alert&quot; (assertive for errors); counts and &quot;Saved&quot; indicators in live regions.</td></tr>
+</tbody></table></div></section>
+<section class="ds-section" id="testing" ><h2><a href="#testing">Testing</a></h2><p>Tab through each route in both directions. Check names and status changes with NVDA or VoiceOver. Test at 320px and 200% zoom, with text spacing, forced colors and reduced motion. Review errors, dismissal and focus return manually.</p></section>
+<section class="ds-section" id="tokens" ><h2><a href="#tokens">Tokens</a></h2><div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Token</th><th scope="col">Current value</th></tr></thead><tbody><tr><td><code>--control-height-xs</code></td><td><span data-token="--control-height-xs"></span></td></tr>
+<tr><td><code>--control-height-sm</code></td><td><span data-token="--control-height-sm"></span></td></tr>
+<tr><td><code>--control-height-md</code></td><td><span data-token="--control-height-md"></span></td></tr>
+<tr><td><code>--control-height-lg</code></td><td><span data-token="--control-height-lg"></span></td></tr>
+<tr><td><code>--control-height-xl</code></td><td><span data-token="--control-height-xl"></span></td></tr>
+<tr><td><code>--target-min</code></td><td><span data-token="--target-min"></span></td></tr>
+<tr><td><code>--target-comfortable</code></td><td><span data-token="--target-comfortable"></span></td></tr>
+<tr><td><code>--focus-ring-width</code></td><td><span data-token="--focus-ring-width"></span></td></tr>
+<tr><td><code>--focus-ring-offset</code></td><td><span data-token="--focus-ring-offset"></span></td></tr>
+</tbody></table></div></section>
+
+<a href="#main">Back to top ↑</a>
+</main></div>
+<script src="../assets/ds.js"></script>
+</body></html>

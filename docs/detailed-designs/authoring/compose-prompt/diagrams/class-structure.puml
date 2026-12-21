@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Class structure — Compose a prompt
+class PromptEditor {
+ -composing: boolean
+ +send(): void
+}
+class DictationSession {
+ -runId: number
+ +stop(): void
+}
+class PromptDraft {
+ -text: string
+ +insert(words: string): void
+}
+PromptEditor ..> DictationSession : invokes
+DictationSession --> PromptDraft : uses
+PromptEditor ..> PromptDraft : updates
+@enduml

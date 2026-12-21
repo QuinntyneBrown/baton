@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Navigate the workspace
+Person(u, "Baton user")
+System_Boundary(b, "Baton") {
+ Container(a, "Angular web application", "TypeScript", "Navigate the workspace")
+}
+System_Ext(t, "Tutti", "Supplies the client job list")
+Rel(u, a, "Navigate the workspace")
+Rel(a, t, "Uses", "HTTPS")
+@enduml

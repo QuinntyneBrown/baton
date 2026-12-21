@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Submit a job
+Person(u, "Baton user")
+System(a, "Baton", "Submit a job")
+System_Ext(t, "Tutti", "Accepts a job or returns an existing one")
+Rel(u, a, "Submit a job")
+Rel(a, t, "Submits a request", "HTTPS")
+@enduml

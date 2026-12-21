@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Inspect a result — Review an outcome
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "OutcomePanel" as p
+ participant "OutcomeReader" as s
+ participant "Outcome" as m
+end box
+box "Backend — Tutti API" #D1FADF
+ participant "Tutti" as t
+end box
+u -> p : Open final thread
+p -> s : Read result
+s -> t : Request authorized job
+t --> s : Final snapshot
+alt Succeeded
+s -> m : Decode text or JSON [L2-025]
+m --> s : Formatted data or safe error [L2-037]
+else Failed or cancelled
+s -> m : Collect attempt or cancellation details [L2-026]
+m --> s : Summary and log
+end
+s --> p : Present reported outcome
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Replace token — Update the connection
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "ConnectionPage" as p
+ participant "ConnectionEditor" as s
+ participant "Candidate" as m
+end box
+box "Backend — Tutti API" #D1FADF
+ participant "Tutti" as t
+end box
+u -> p : Replace masked token
+p -> s : Stage token [L2-005]
+s -> m : Check prefix and suffix length
+alt Wrong length
+s --> p : Show actual and expected counts
+else Valid
+s -> t : Verify once at saved origin
+t --> s : Identity or rejection
+alt Accepted
+s -> s : Invalidate previous state and streams
+s --> p : Publish new identity and reload jobs
+else Rejected
+s --> p : Keep session and offer retry
+end
+end
+@enduml

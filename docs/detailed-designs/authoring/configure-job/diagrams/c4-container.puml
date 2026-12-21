@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Configure a job
+Person(u, "Baton user")
+System_Boundary(b, "Baton") {
+ Container(a, "Angular web application", "TypeScript", "Configure a job")
+}
+System_Ext(t, "Tutti", "Schedules work and resolves matching keys")
+Rel(u, a, "Configure a job")
+Rel(a, t, "Uses", "HTTPS")
+@enduml

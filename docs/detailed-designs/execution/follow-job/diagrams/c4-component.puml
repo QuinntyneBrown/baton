@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Follow a job
+Container_Boundary(a, "Baton — Angular web application") {
+ Component(p, "ThreadPage", "TypeScript", "Renders request and progress")
+ Component(s, "ThreadSession", "TypeScript", "Coordinates the snapshot and live stream")
+ Component(m, "EventLog", "TypeScript", "Keeps ordered events and a visible range")
+}
+System_Ext(t, "Tutti", "Streams job events and execution state")
+Rel(p, s, "apply")
+Rel(s, m, "append")
+Rel(s, t, "Uses", "HTTPS")
+@enduml

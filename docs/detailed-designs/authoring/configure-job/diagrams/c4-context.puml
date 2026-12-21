@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Configure a job
+Person(u, "Baton user")
+System(a, "Baton", "Configure a job")
+System_Ext(t, "Tutti", "Schedules work and resolves matching keys")
+Rel(u, a, "Configure a job")
+Rel(a, t, "Submits settings and keys", "HTTPS")
+@enduml

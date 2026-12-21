@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Class structure — Protect a session
+class SessionGuard {
+ -locked: boolean
+ +enter(route: URL): Decision
+}
+class SessionStore {
+ -generation: number
+ +invalidate(): void
+}
+class SessionRecord {
+ -clientId: Guid
+ +matches(epoch: number): boolean
+}
+SessionGuard ..> SessionStore : invokes
+SessionStore --> SessionRecord : uses
+@enduml

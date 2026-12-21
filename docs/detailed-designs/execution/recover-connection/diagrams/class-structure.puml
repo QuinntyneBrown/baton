@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Class structure — Recover a connection
+class RecoveryBanner {
+ -offline: boolean
+ +check(): void
+}
+class RecoveryLoop {
+ -attempt: number
+ +resume(cursor: Cursor): void
+}
+class ReplayWindow {
+ -cursor: Cursor
+ +accept(event: JobEvent): boolean
+}
+RecoveryBanner ..> RecoveryLoop : invokes
+RecoveryLoop --> ReplayWindow : uses
+@enduml

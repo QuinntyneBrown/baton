@@ -1,0 +1,31 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Enable device alerts — Receive job updates
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "NoticeStack" as p
+ participant "NoticeRouter" as s
+end box
+u -> p : Turn on [L2-034]
+p -> s : Request browser permission
+s -> s : Inspect permission result
+alt Granted
+s --> p : Enable device switch
+else Denied or unsupported
+s --> p : Explain restriction and keep switch off
+end
+@enduml

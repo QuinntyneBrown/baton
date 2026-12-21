@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Find jobs
+Container_Boundary(a, "Baton — Angular web application") {
+ Component(p, "HistoryPage", "TypeScript", "Presents rows and filter counts")
+ Component(s, "HistoryQuery", "TypeScript", "Combines status and substring predicates")
+ Component(m, "JobIndex", "TypeScript", "Maintains the current client summaries")
+}
+System_Ext(t, "Tutti", "Returns authorized job summaries")
+Rel(p, s, "select")
+Rel(s, m, "merge")
+Rel(s, t, "Uses", "HTTPS")
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Open a thread — Follow a job
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "ThreadPage" as p
+ participant "ThreadSession" as s
+ participant "EventLog" as m
+end box
+box "Backend — Tutti API" #D1FADF
+ participant "Tutti" as t
+end box
+u -> p : Open thread
+p -> s : Validate GUID [L2-037]
+alt Invalid
+s --> p : Show unavailable
+else Valid
+s -> t : Load job [L2-022]
+alt Unavailable
+t --> s : Retrieval error
+s --> p : Offer retry and history
+else Authorized
+t --> s : Snapshot
+s -> m : Seed event history
+s --> p : Display original request and waiting reason [L2-023]
+end
+end
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Prove behaviour — Verify behaviour
+actor "Maintainer" as u
+box "Frontend — Baton acceptance checks" #E0F2FE
+ participant "CoverageReport" as p
+ participant "TraceCheck" as s
+end box
+box "Backend — Local test tooling" #FFF4E5
+ participant "Test runner" as t
+end box
+u -> p : Select new case
+p -> s : Start baseline [L2-044]
+s -> t : Execute case
+t --> s : Failure reason
+alt Expected missing behaviour
+s --> p : Record baseline
+u -> p : Request run after change
+p -> s : Repeat identical case
+s -> t : Execute case
+t --> s : Pass or remaining failure
+s --> p : Record result
+else Setup problem
+s --> p : Flag invalid baseline
+end
+@enduml

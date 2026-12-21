@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Class structure — Verify behaviour
+class CoverageReport {
+ -missing: string[]
+ +review(): void
+}
+class TraceCheck {
+ -ids: string[]
+ +check(files: File[]): Finding[]
+}
+class Criterion {
+ -ordinal: number
+ +key(): string
+}
+CoverageReport ..> TraceCheck : invokes
+TraceCheck --> Criterion : uses
+@enduml

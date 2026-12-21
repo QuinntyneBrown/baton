@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Reuse a request — Review an outcome
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "OutcomePanel" as p
+ participant "OutcomeReader" as s
+ participant "Outcome" as m
+end box
+u -> p : Send again [L2-027]
+p -> s : Load failed or cancelled request
+s -> m : Copy original options and prompt
+m --> s : Editable draft
+s --> p : Open composer without submission
+@enduml

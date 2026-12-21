@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Protect a session
+Person(u, "Baton user")
+System(a, "Baton", "Protect a session")
+System_Ext(t, "Tutti", "Authorizes private access")
+Rel(u, a, "Protect a session")
+Rel(a, t, "Requests private access", "HTTPS")
+@enduml

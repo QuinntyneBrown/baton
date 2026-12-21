@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Find jobs
+Person(u, "Baton user")
+System(a, "Baton", "Find jobs")
+System_Ext(t, "Tutti", "Returns authorized job summaries")
+Rel(u, a, "Find jobs")
+Rel(a, t, "Reads authorized job summaries", "HTTPS")
+@enduml

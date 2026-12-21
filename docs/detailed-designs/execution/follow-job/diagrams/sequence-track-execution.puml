@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Track execution — Follow a job
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "ThreadPage" as p
+ participant "ThreadSession" as s
+ participant "EventLog" as m
+end box
+box "Backend — Tutti API" #D1FADF
+ participant "Tutti" as t
+end box
+u -> p : Follow active job
+p -> s : Attach stream
+s -> t : GET /api/jobs/{id}/events [L2-024]
+loop Incoming frames
+t --> s : Timestamped event
+alt Invalid frame
+s -> s : Preserve last valid position [L2-037]
+else Valid
+s -> m : Append in order
+m --> s : Count and visible range [L2-042]
+s --> p : Show attempt and elapsed time
+end
+end
+s -> s : Stop clock and stream on terminal state
+s --> p : Retain complete log
+@enduml

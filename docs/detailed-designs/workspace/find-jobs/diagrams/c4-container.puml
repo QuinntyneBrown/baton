@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Find jobs
+Person(u, "Baton user")
+System_Boundary(b, "Baton") {
+ Container(a, "Angular web application", "TypeScript", "Find jobs")
+}
+System_Ext(t, "Tutti", "Returns authorized job summaries")
+Rel(u, a, "Find jobs")
+Rel(a, t, "Uses", "HTTPS")
+@enduml

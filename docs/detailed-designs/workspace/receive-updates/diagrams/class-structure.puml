@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Class structure — Receive job updates
+class NoticeStack {
+ -visible: Notice[]
+ +dismiss(id: string): void
+}
+class NoticeRouter {
+ -enabled: boolean
+ +route(change: Change): void
+}
+class Notice {
+ -remainingMs: number
+ +pause(): void
+}
+NoticeStack ..> NoticeRouter : invokes
+NoticeRouter --> Notice : uses
+@enduml

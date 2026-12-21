@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Adapt the workspace
+Container_Boundary(a, "Baton — Angular web application") {
+ Component(p, "WorkspaceFrame", "TypeScript", "Arranges navigation and main content")
+ Component(s, "FocusManager", "TypeScript", "Coordinates modal focus and announcements")
+ Component(m, "LayoutState", "TypeScript", "Tracks the current presentation")
+}
+System_Ext(t, "Browser", "Reports viewport and focus changes")
+Rel(p, s, "restore")
+Rel(s, m, "mode")
+Rel(p, m, "Updates view state")
+Rel(p, t, "Uses", "Browser API")
+Rel(s, t, "Uses", "Browser API")
+@enduml

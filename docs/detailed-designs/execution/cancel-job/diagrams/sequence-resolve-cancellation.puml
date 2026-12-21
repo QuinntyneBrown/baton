@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Resolve cancellation — Cancel a job
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "CancelDialog" as p
+ participant "CancelAction" as s
+ participant "JobState" as m
+end box
+box "Backend — Tutti API" #D1FADF
+ participant "Tutti" as t
+end box
+u -> p : Confirm [L2-029]
+p -> s : Lock repeated confirmation
+s -> m : Check terminal state
+alt Already finished
+m --> s : Terminal
+s --> p : Remove action
+else Still active
+s -> t : Request cancellation once
+alt Confirmed or concurrent finish
+t --> s : Authoritative outcome
+s -> m : Merge terminal status once
+s --> p : Update thread and lists
+else Timeout
+t --> s : Unknown
+s --> p : Retain status and offer retry
+end
+end
+@enduml

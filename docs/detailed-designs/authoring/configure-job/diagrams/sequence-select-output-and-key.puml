@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+hide footbox
+title Select output and key — Configure a job
+actor "Baton user" as u
+box "Frontend — Baton" #E0F2FE
+ participant "JobOptions" as p
+ participant "DraftMapper" as s
+end box
+box "Backend — Tutti API" #D1FADF
+ participant "Tutti" as t
+end box
+u -> p : Choose format and optional key
+p -> s : Map output [L2-016]
+alt Malformed or missing JSON schema
+s --> p : Mark field and stop
+else Valid
+s --> p : Attach output and optional key
+u -> p : Explicitly send
+p -> t : POST /api/jobs via submission flow
+t --> p : Existing or new job ID
+p --> u : Open one thread
+end
+@enduml
