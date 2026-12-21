@@ -30,6 +30,9 @@ export function relative(job: Summary, now = Date.now()) {
 
 @Injectable({ providedIn: 'root' })
 export class Jobs {
+  private timer?: number;
+  private busy = false;
+  private readonly terminal = new Map<string, string>();
   draft = new Draft();
   accepted?: { jobId: string; status: string };
   private readonly store = inject(SessionStore);
@@ -52,9 +55,13 @@ export class Jobs {
   bind(generation: number, id: string, reject: () => void) {
     if (this.session?.generation === generation && this.session.id === id) return;
     this.clear();
+    this.timer = window.setInterval(() => void this.refresh(true), 15000);
     this.session = { generation, id, cancel: new AbortController(), reject };
   }
   clear() {
+    clearInterval(this.timer);
+    this.busy = false;
+    this.terminal.clear();
     this.session?.cancel.abort();
     this.session = undefined;
     this.draft = new Draft();
@@ -95,10 +102,19 @@ export class Jobs {
     return response;
   }
 
-  async refresh() {
+  observe(job: { jobId: string; status: string }) {
+    if (active(job)) return;
+    const key = job.jobId.toLowerCase();
+    this.terminal.set(key, job.status);
+    this.rows.update((rows) =>
+      rows.map((row) => (row.jobId.toLowerCase() === key ? { ...row, status: job.status } : row)),
+    );
+  }
+  async refresh(background = false) {
     const session = this.session;
-    if (!session || this.state() === 'loading') return;
-    this.state.set('loading');
+    if (!session || this.busy) return;
+    this.busy = true;
+    if (!background) this.state.set('loading');
     try {
       const index = new Map<string, Summary>();
       const cursors = new Set<string>();
@@ -126,12 +142,19 @@ export class Jobs {
         if (typeof cursor !== 'string' || cursors.has(cursor)) throw Error('Invalid cursor');
         cursors.add(cursor);
       } while (cursor);
+      for (const [key, row] of index) {
+        const status = this.terminal.get(key);
+        if (status && active(row)) index.set(key, { ...row, status });
+        else if (!active(row)) this.terminal.set(key, row.status);
+      }
       this.rows.set(
         [...index.values()].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)),
       );
       this.state.set('ready');
     } catch {
-      if (session === this.session) this.state.set('error');
+      if (session === this.session && !background) this.state.set('error');
+    } finally {
+      if (session === this.session) this.busy = false;
     }
   }
 }

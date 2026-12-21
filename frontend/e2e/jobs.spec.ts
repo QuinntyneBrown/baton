@@ -2,8 +2,8 @@
 // Traces to: L2-019, L2-021, L2-037, L2-007, L2-022, L2-035, L2-008
 // Description: Inspect paged job history without rendering untrusted markup.
 import { test, expect } from '@playwright/test';
-test.beforeEach(async({context})=>{
-  await context.route('https://tutti.local/api/jobs**', r=>r.fulfill({json:{items:[]}}));
+test.beforeEach(async ({ context }) => {
+  await context.route('https://tutti.local/api/jobs**', (r) => r.fulfill({ json: { items: [] } }));
 });
 test.use({ channel: 'chrome', baseURL: 'https://baton.local' });
 const rows = ['Running', 'Queued', 'Blocked', 'Succeeded', 'Failed', 'Cancelled', 'Succeeded'].map(
@@ -146,27 +146,64 @@ test('L2-037.2 L2-035.3 rejects malformed and inaccessible threads', async ({ pa
   expect(calls).toBe(2);
 });
 
-test('L2-008.1 L2-008.2 L2-008.3 L2-019.3 retries and moves a terminal job only once',async({page})=>{
- let calls=0;
- await page.route('https://tutti.local/api/jobs?*',r=>{
-   calls++;
-   if(calls===1)return r.abort();
-   const items=rows.map((row,i)=>i===0&&calls>=3?{...row,status:'Succeeded'}:row);
-   return r.fulfill({json:{items}});
- });
- const sidebar=page.getByRole('navigation');
- await sidebar.getByText('Try again').click({timeout:3000});
- const active=sidebar.getByRole('list',{name:'In progress'});
- const earlier=sidebar.getByRole('list',{name:'Earlier'});
- await expect(active.getByRole('link')).toHaveCount(3);
- await expect(earlier.getByRole('link')).toHaveCount(4);
- for(let i=0;i<2;i++){
-  await sidebar.getByRole('button',{name:'Refresh jobs'}).click();
-  await expect(active.getByRole('link')).toHaveCount(2);
-  await expect(earlier.getByRole('link')).toHaveCount(5);
-  await expect(page).toHaveURL(/\/new$/);
- }
- await page.route('https://tutti.local/api/jobs/**',r=>r.fulfill({status:404}));
- await active.getByText('Review 1').click();
- await expect(sidebar.locator('a[aria-current=page]')).toContainText('Review 1');
+test('L2-008.1 L2-008.2 L2-008.3 L2-019.3 retries and moves a terminal job only once', async ({
+  page,
+}) => {
+  let calls = 0;
+  await page.route('https://tutti.local/api/jobs?*', (r) => {
+    calls++;
+    if (calls === 1) return r.abort();
+    const items = rows.map((row, i) =>
+      i === 0 && calls >= 3 ? { ...row, status: 'Succeeded' } : row,
+    );
+    return r.fulfill({ json: { items } });
+  });
+  const sidebar = page.getByRole('navigation');
+  await sidebar.getByText('Try again').click({ timeout: 3000 });
+  const active = sidebar.getByRole('list', { name: 'In progress' });
+  const earlier = sidebar.getByRole('list', { name: 'Earlier' });
+  await expect(active.getByRole('link')).toHaveCount(3);
+  await expect(earlier.getByRole('link')).toHaveCount(4);
+  for (let i = 0; i < 2; i++) {
+    await sidebar.getByRole('button', { name: 'Refresh jobs' }).click();
+    await expect(active.getByRole('link')).toHaveCount(2);
+    await expect(earlier.getByRole('link')).toHaveCount(5);
+    await expect(page).toHaveURL(/\/new$/);
+  }
+  await page.route('https://tutti.local/api/jobs/**', (r) => r.fulfill({ status: 404 }));
+  await active.getByText('Review 1').click();
+  await expect(sidebar.locator('a[aria-current=page]')).toContainText('Review 1');
+});
+
+test('L2-019.3 L2-008.3 L2-035.5 polls concurrent jobs without terminal regression or signed-out requests', async ({
+  page,
+}) => {
+  await page.waitForURL('/new');
+  await page.clock.install();
+  await page.reload();
+  await expect(page.locator('.newjob')).toBeVisible();
+  await expect(page.getByText("Your first job will appear here.")).toBeVisible();
+  let calls = 0;
+  await page.route('https://tutti.local/api/jobs?*', (r) => {
+    calls++;
+    const items = rows.map((row, i) =>
+      i === 1 && calls === 2 ? { ...row, status: 'Succeeded' } : row,
+    );
+    return r.fulfill({ json: { items } });
+  });
+  await page.getByRole('link', { name: 'All jobs' }).click();
+  const tabs = page.locator('.tabs');
+  await expect(tabs).toContainText('In progress 3');
+  for (let i = 2; i <= 3; i++) {
+    await page.clock.fastForward(15000);
+    await expect.poll(() => calls).toBe(i);
+    await expect(tabs).toContainText('In progress 2');
+    await expect(tabs).toContainText('Succeeded 3');
+  }
+  await page.getByRole('link', { name: 'New job' }).click();
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Sign out' }).click();
+  await page.waitForURL('/connect');
+  await page.clock.fastForward(60000);
+  expect(calls).toBe(3);
 });

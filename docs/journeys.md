@@ -30,7 +30,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 20 | Sign out locally | Clear device access while keeping jobs available in Tutti. | 100% | 0 | 006, 035 |
 | 21 | Use accessible controls | Navigate by keyboard and hear status changes through assistive technology. | 10% | 1.8 | 040 |
 | 22 | Work across screen sizes | Use the workspace on phones, tablets and desktops. | 10% | 1.8 | 038 |
-| 23 | Monitor other jobs | Receive and dismiss updates without repeating alerts for the open job. | 0% | 2 | 032–033, 037 |
+| 23 | Monitor other jobs | Refresh history and dismiss updates without repeating alerts for the open job. | 30% | 1.4 | 032–033, 037 |
 | 24 | Check connectivity | Confirm the active client and whether Tutti is reachable. | 100% | 0 | 003 |
 | 25 | Replace a token | Verify a replacement before discarding the working token. | 0% | 1 | 005 |
 | 26 | Change servers | Test a new address while retaining previous settings on failure. | 0% | 1 | 004 |

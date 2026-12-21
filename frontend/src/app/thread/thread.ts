@@ -85,6 +85,7 @@ export class Thread {
       )
         throw Error();
       if (this.jobs.accepted?.jobId === id) this.jobs.accepted = undefined;
+      this.jobs.observe(job);
       this.job.set(job);
       this.state.set('ready');
       if (active(job)) void this.follow(id, signal);
@@ -191,9 +192,10 @@ export class Thread {
               completedAt: terminal ? (previous.completedAt ?? time.toISOString()) : undefined,
             };
             if (event.result) next.result = event.result;
+            this.jobs.observe(next);
             this.job.set(next);
             if (previous.status !== text || previous.attempt !== next.attempt) {
-              void this.jobs.refresh();
+              void this.jobs.refresh(true);
               await this.sync(id, signal, next);
               if (signal.aborted) return;
             }

@@ -12,7 +12,7 @@ A toast is a temporary message about another job. A device notification reports 
 - **`NoticeRouter`** — selects the delivery channel. Its entry point is `route(change: Change): void`.
 - **`Notice`** — tracks one transition and its lifetime. Its entry point is `pause(): void`.
 
-The router compares fresh job summaries with the last accepted states. The initial snapshot seeds the comparison without historical alerts. The all-job update transport and stable transition identity remain `<TO SUPPLY>`. A session-scoped record suppresses replay. Foreground alerts skip the open thread. Start, busy, success and failure messages include available computer, reason or duration. View opens the job. View output targets its result. Send again opens a failure draft.
+The router compares fresh job summaries with the last accepted states. The initial snapshot seeds the comparison without historical alerts. Tutti ClientRoutes exposes per-job streams only. Refresh the authenticated list every 15 seconds with at most one request chain per session. Merge by full ID and retain confirmed terminal states over stale active rows. Compare status and attempt within a session for transition identity. A session-scoped record suppresses replay. Foreground alerts skip the open thread. Start, busy, success and failure messages include available computer, reason or duration. View opens the job. View output targets its result. Send again opens a failure draft.
 
 Each toast owns its timer. Hover or focus suspends the remaining eight-second interval until both clear. Failure persists until dismissal or action. Independent close buttons preserve the current editing focus.
 
