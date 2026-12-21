@@ -117,7 +117,7 @@ export class Thread {
   private readonly now = signal(Date.now());
   protected readonly clock = computed(() => {
     const job = this.job();
-    if (!job?.startedAt) return;
+    if (!job?.startedAt || ['Queued', 'Blocked'].includes(job.status)) return;
     const start = Date.parse(job.startedAt);
     const end = job.completedAt ? Date.parse(job.completedAt) : this.now();
     if (!Number.isFinite(end - start)) return;
@@ -188,6 +188,12 @@ export class Thread {
             const next = {
               ...previous,
               status: text,
+              startedAt:
+                text === 'Running' &&
+                (previous.status !== 'Running' ||
+                  (previous.attempt !== undefined && previous.attempt !== event.attempt))
+                  ? time.toISOString()
+                  : previous.startedAt,
               nodeName: event.computer ?? previous.nodeName,
               attempt: event.attempt ?? previous.attempt,
               completedAt: terminal ? (previous.completedAt ?? time.toISOString()) : undefined,

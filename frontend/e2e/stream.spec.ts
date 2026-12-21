@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-024, L2-036, L2-037, L2-008, L2-025, L2-030
+// Traces to: L2-024, L2-036, L2-037, L2-008, L2-025, L2-030, L2-014
 // Description: Follow authenticated execution updates.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -161,4 +161,37 @@ test('L2-030.1 L2-030.2 L2-030.3 resumes with a cursor, replaces expired replay 
   await page.getByRole('link', { name: 'New job' }).click();
   await page.clock.fastForward(20000);
   expect(calls).toBe(7);
+});
+
+test('L2-014.3 L2-014.4 reassigns in place and stops on failure', async ({ page }) => {
+  await page.waitForURL('/new');
+  let posts = 0;
+  await page.route('https://tutti.local/api/jobs', (r) => {
+    posts++;
+    return r.abort();
+  });
+  await page.route(api, (r) => r.fulfill({ json: { ...job, status: 'Queued' } }));
+  const release = Promise.withResolvers<void>();
+  await page.route(api + '/events', async (r) => {
+    await release.promise;
+    const body = ['Running', 'Running', 'Failed']
+      .map(
+        (status, i) =>
+          'id: ' +
+          i +
+          '-0-0\nevent: status\ndata: ' +
+          JSON.stringify({ jobId, status, computer: i ? 'Second' : 'First', attempt: i ? 2 : 1 }) +
+          '\n\n',
+      )
+      .join('');
+    await r.fulfill({ contentType: 'text/event-stream', body });
+  });
+  await page.goto('/jobs/' + jobId);
+  await expect(page.locator('main .status')).toHaveText('Queued');
+  await expect(page.getByRole('progressbar')).toHaveCount(0);
+  release.resolve();
+  await expect(page.locator('main .status')).toHaveText('Failed');
+  await expect(page.locator('main')).toContainText('Second · Attempt 2');
+  await expect(page.locator('.log__text')).toHaveText(['Running', 'Running', 'Failed']);
+  expect(posts).toBe(0);
 });

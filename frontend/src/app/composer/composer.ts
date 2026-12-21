@@ -34,6 +34,17 @@ export class Composer {
   readonly badTitle = computed(
     () => this.attempted() && (!this.title().trim() || this.title().length > 200),
   );
+  readonly errors = computed(() => {
+    const errors = [];
+    if (this.badTitle()) errors.push({ id: 'title', label: 'Title' });
+    if (!this.draft.validMinutes()) errors.push({ id: 'minutes', label: 'Time limit' });
+    if (!this.draft.validAttempts()) errors.push({ id: 'attempts', label: 'Attempts' });
+    if (!this.draft.validRepo()) errors.push({ id: 'repo', label: 'Repository' });
+    return errors;
+  });
+  focus(id: string) {
+    document.getElementById(id)?.focus();
+  }
   key(event: KeyboardEvent) {
     if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229 || event.shiftKey)
       return;
@@ -44,7 +55,7 @@ export class Composer {
     const draft = this.draft;
     if (draft.pending() || this.jobs.offline()) return;
     this.attempted.set(true);
-    const invalid = !draft.add() || !draft.validRepo();
+    const invalid = !draft.add() || this.errors().length > 0;
     if (this.badTitle() || invalid) this.expanded.set(true);
     if (invalid) return;
     if (this.badTitle() || this.badPrompt()) return;

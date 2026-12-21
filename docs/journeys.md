@@ -25,7 +25,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 15 | Find past work | Browse counts, search titles or full IDs by status, or retry loading history. | 100% | 0 | 019–021, 041 |
 | 16 | Explain a delay | Identify queue conditions and dependencies blocking execution. | 0% | 1 | 023 |
 | 17 | Chain jobs | Choose prerequisite jobs or submit a follow-up from a thread. | 0% | 2 | 015 |
-| 18 | Control scheduling | Set priority, time limits and retries after computer loss. | 0% | 1 | 014 |
+| 18 | Control scheduling | Set priority, time limits and total attempts after computer loss. | 100% | 0 | 014 |
 | 19 | Specify output and deduplication | Choose a result format and reuse matching jobs by key. | 0% | 1 | 016, 018 |
 | 20 | Sign out locally | Clear device access while keeping jobs available in Tutti. | 100% | 0 | 006, 035 |
 | 21 | Use accessible controls | Navigate by keyboard and hear status changes through assistive technology. | 10% | 1.8 | 040 |

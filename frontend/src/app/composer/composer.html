@@ -19,11 +19,29 @@
     @if (expanded()) {
       <section class="options" aria-label="Job options">
         <div class="options__grid">
+          @if (attempted() && errors().length) {
+            <div class="form-summary errors span-2" role="alert">
+              <h2>
+                {{ errors().length }} {{ errors().length === 1 ? 'error' : 'errors' }} to fix before
+                sending
+              </h2>
+              <ul>
+                @for (error of errors(); track error.id) {
+                  <li>
+                    <a [href]="'#' + error.id" (click)="$event.preventDefault(); focus(error.id)">{{
+                      error.label
+                    }}</a>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
           <div class="field span-2">
             <label
               >Title<input
                 class="input"
                 #name
+                id="title"
                 [value]="title()"
                 (input)="override.set(name.value)"
                 [attr.aria-invalid]="badTitle()"
@@ -119,6 +137,68 @@
               [attr.aria-checked]="draft.push()"
               (click)="draft.edit(); draft.push.set(!draft.push())"
             ></button>
+          </div>
+          <div class="field">
+            <label for="minutes">Time limit</label>
+            <input
+              class="input"
+              id="minutes"
+              #minutes
+              type="number"
+              min="1"
+              max="240"
+              [value]="draft.minutes()"
+              (input)="draft.minutes.set(minutes.value)"
+              [attr.aria-invalid]="attempted() && !draft.validMinutes()"
+              aria-describedby="minutes-hint"
+            />
+            <p
+              class="field__hint"
+              id="minutes-hint"
+              [class.composer__error]="attempted() && !draft.validMinutes()"
+            >
+              Enter 1 to 240 whole minutes. Queue time is excluded.
+            </p>
+          </div>
+          <div class="field">
+            <label for="priority">Priority</label>
+            <select
+              class="input"
+              id="priority"
+              #priority
+              (change)="draft.priority.set(priority.value)"
+            >
+              @for (value of ['Low', 'Normal', 'High']; track value) {
+                <option
+                  [value]="value.toLowerCase()"
+                  [selected]="draft.priority() === value.toLowerCase()"
+                >
+                  {{ value }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="attempts">Attempts</label>
+            <input
+              class="input"
+              id="attempts"
+              #attempts
+              type="number"
+              min="1"
+              max="5"
+              [value]="draft.attempts()"
+              (input)="draft.attempts.set(attempts.value)"
+              [attr.aria-invalid]="attempted() && !draft.validAttempts()"
+              aria-describedby="attempts-hint"
+            />
+            <p
+              class="field__hint"
+              id="attempts-hint"
+              [class.composer__error]="attempted() && !draft.validAttempts()"
+            >
+              Enter 1 to 5 whole attempts, including the first. Retries apply after computer loss.
+            </p>
           </div>
         </div>
       </section>

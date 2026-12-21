@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-009, L2-012, L2-017, L2-041, L2-018, L2-013
+// Traces to: L2-009, L2-012, L2-017, L2-041, L2-018, L2-013, L2-014
 // Description: Compose a job using keyboard or starters.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -211,4 +211,48 @@ test('L2-013.1 L2-013.2 L2-013.3 L2-013.4 maps repository, optional ref and requ
   await send();
   expect(bodies[2].repository).toBeUndefined();
   expect(bodies[2].pushBranch).toBe(false);
+});
+
+test('L2-014.1 L2-014.2 L2-017.3 L2-017.4 validates limits and maps scheduling', async ({
+  page,
+}) => {
+  const prompt = page.locator('.composer__text');
+  await prompt.fill('Build');
+  const options = page.getByRole('button', { name: 'Options' });
+  await options.click();
+  const title = page.getByLabel('Title', { exact: true });
+  const minutes = page.getByLabel('Time limit', { exact: true });
+  const attempts = page.getByLabel('Attempts', { exact: true });
+  await title.fill('');
+  await minutes.fill('0', { timeout: 2000 });
+  await options.click();
+  await prompt.press('Enter');
+  const summary = page.locator('.errors');
+  await expect(summary).toContainText('2 errors');
+  await expect(summary.getByRole('link')).toHaveCount(2);
+  await summary.getByText('Time limit').click();
+  await expect(minutes).toBeFocused();
+  await title.fill('Fixed');
+  await attempts.fill('1.5');
+  await minutes.fill('240.5');
+  await prompt.press('Enter');
+  await expect(summary).toContainText('2 errors');
+  let posted = 0;
+  await page.route('https://tutti.local/api/jobs', async (r) => {
+    const n = ++posted;
+    expect(r.request().postDataJSON()).toMatchObject({
+      timeLimitSeconds: n === 1 ? 60 : 14400,
+      maxAttempts: n,
+      priority: ['low', 'normal', 'high'][n % 3],
+    });
+    await r.fulfill({ status: 400, json: { errors: { prompt: ['Try again.'] } } });
+  });
+  for (let n = 1; n <= 5; n++) {
+    await attempts.fill(String(n));
+    await minutes.fill(n === 1 ? '1' : '240');
+    await page.getByLabel('Priority').selectOption(['low', 'normal', 'high'][n % 3]);
+    await prompt.press('Enter');
+    await expect(page.getByText('Try again.', {exact:true})).toBeVisible();
+  }
+  expect(posted).toBe(5);
 });

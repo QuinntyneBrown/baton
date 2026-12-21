@@ -79,3 +79,7 @@ Use six pressed-state buttons in Options and a native compact select. Store both
 ## Repository input
 
 Tutti ClientRoutes has no repository picker API. Accept HTTPS, SSH and git@ URLs directly. Keep branch push off by default. Omit an empty ref. Add lowercase capability names on Enter or Add and show removable tags. Include pending valid text on submission.
+
+## Scheduling validation
+
+Keep numeric input as draft text so an empty or fractional value stays editable. Check all limits together and link the summary to invalid controls. Compute elapsed time only for an executing or completed attempt. A reassignment refreshes execution metadata without another submission.

@@ -8,6 +8,15 @@ export class Draft {
   readonly pending = signal(false);
   readonly uncertain = signal(false);
   readonly problem = signal('');
+  readonly minutes = signal('45');
+  readonly priority = signal('normal');
+  readonly attempts = signal('3');
+  readonly validMinutes = computed(() => this.inRange(this.minutes(), 240));
+  readonly validAttempts = computed(() => this.inRange(this.attempts(), 5));
+  private inRange(text: string, max: number) {
+    const n = Number(text);
+    return Number.isInteger(n) && n >= 1 && n <= max;
+  }
   readonly url = signal('');
   readonly ref = signal('');
   readonly push = signal(false);
@@ -57,6 +66,9 @@ export class Draft {
     const url = this.url().trim();
     return {
       prompt: this.prompt(),
+      priority: this.priority(),
+      maxAttempts: Number(this.attempts()),
+      timeLimitSeconds: Number(this.minutes()) * 60,
       title: this.title(),
       kind: this.kind(),
       repository: url ? { url, ref: this.ref().trim() || undefined } : undefined,
@@ -74,6 +86,9 @@ export class Draft {
     this.edit();
     this.prompt.set('');
     this.repository('');
+    this.priority.set('normal');
+    this.minutes.set('45');
+    this.attempts.set('3');
     this.capabilities.set([]);
     this.capability.set('');
     this.capError.set('');
