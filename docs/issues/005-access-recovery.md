@@ -1,6 +1,6 @@
 # 005 — Recover from refused and delayed checks
 
-**Status:** Open · **Type:** Slice · **Journey:** J07 · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** J07 · **Effort:** 2 days
 
 ## Goal
 
@@ -30,8 +30,8 @@ Mark steps that don't apply as N/A, with the reason.
 - [x] 4. HTML mocks match the design (UI)
 - [x] 5. N/A — Existing alerts, field errors and button styles.
 - [x] 6. Detailed design written
-- [ ] 7. Acceptance tests written and passing
-- [ ] 8. Requirement statuses, journeys and this issue's status updated
+- [x] 7. Acceptance tests written and passing
+- [x] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
@@ -39,4 +39,6 @@ Depends on [004](004-connect.md). Follow the [increment cycle](../implementation
 
 2026-12-20, Chrome 0.1.4. The initial tests failed on missing countdown and stale private view. npm test, build and four browser tests now pass. Controlled errors cover a 42-second countdown, manual retry, unreachable host, 401 field errors and rejected restore. Live revocation of B locks the page on focus and Sign in again clears the record.
 
-Release blocker for 005, 008 and 042: Tutti ClientAuthentication returns 401 and 429 before WebOriginCheck adds CORS headers. Chrome cannot distinguish these from a network failure. A saved check offers sign-in without asserting revocation, retaining the pair until explicit removal. Verify readable 401 and exposed Retry-After from an allowed origin after Tutti support lands. Do not loosen origin checks or proxy tokens. Roll back to the prior static build if needed.
+Original blocker, resolved by Tutti 158: Tutti ClientAuthentication returns 401 and 429 before WebOriginCheck adds CORS headers. Chrome cannot distinguish these from a network failure. A saved check offers sign-in without asserting revocation, retaining the pair until explicit removal. Verify readable 401 and exposed Retry-After from an allowed origin after Tutti support lands. Do not loosen origin checks or proxy tokens. Roll back to the prior static build if needed.
+
+2026-12-20, Chrome with Baton 0.1.8. Before Tutti 158 the explicit revoked-banner assertion failed. It now passes with live client B. An isolated Tutti node verified readable 401, 429 and Retry-After in Chromium. The controlled Baton test verifies the exact 42-second retry boundary. npm test passed. At least one active token must still grant the web origin, otherwise browsers correctly block the request.

@@ -97,6 +97,7 @@ test('L2-001.3 L2-036.3 L2-035.4 checks two distinct identities from Baton', asy
           revoked.add(id);
           await page.evaluate(() => window.dispatchEvent(new Event('focus')));
           await expect(page.locator('.newjob')).toHaveCount(0);
+          await expect(page.getByRole('alert')).toContainText('revoked');
           await page.getByRole('button', { name: 'Sign in again' }).click({ timeout: 3000 });
           await expect(field).toHaveValue('');
           expect(calls).toBe(3);
