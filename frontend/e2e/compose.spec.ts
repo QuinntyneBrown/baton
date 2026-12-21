@@ -1,0 +1,72 @@
+// Acceptance Test
+// Traces to: L2-009, L2-012, L2-017, L2-041
+// Description: Compose a job using keyboard or starters.
+import { test, expect } from '@playwright/test';
+test.beforeEach(async ({ context }) => {
+  await context.route('https://tutti.local/api/jobs**', (r) => r.fulfill({ json: { items: [] } }));
+});
+test.use({ channel: 'chrome', baseURL: 'https://baton.local' });
+test.beforeEach(async ({ page }) => {
+  await page.route('https://tutti.local/api/client', (r) =>
+    r.fulfill({ json: { id: 'a', name: 'Studio' } }),
+  );
+  await page.goto('/connect');
+  await page.locator('#tok').fill('tutti_' + 'x'.repeat(43));
+  await page.locator('[type=submit]').click();
+});
+test('L2-009.1 L2-009.2 L2-009.3 L2-009.4 L2-012.1 L2-012.2 L2-012.3 L2-017.1 edits a multiline prompt', async ({
+  page,
+}) => {
+  const prompt = page.getByLabel('Prompt', { exact: true });
+  await expect(page.locator('.composer__count')).toHaveText('0 / 65,536');
+  for (const kind of ['Review', 'Test', 'Spec']) {
+    await page.getByRole('button', { name: new RegExp('^' + kind) }).click();
+    await expect(page.getByLabel('Job kind', { exact: true })).toHaveValue(kind.toLowerCase());
+    await expect(prompt).not.toHaveValue('');
+    await prompt.fill('');
+  }
+  await prompt.fill('Title');
+  await prompt.press('Shift+Enter');
+  await prompt.pressSequentially('text');
+  await expect(prompt).toHaveValue('Title\ntext');
+  await page.getByRole('button', { name: 'Options' }).click();
+  const title = page.getByLabel('Title', { exact: true });
+  await expect(title).toHaveValue('Title');
+  await page.getByLabel('Options kind').selectOption('custom');
+  await expect(page.getByLabel('Job kind', { exact: true })).toHaveValue('custom');
+  await title.fill('');
+  await page.getByRole('button', { name: 'Options' }).click();
+  await prompt.fill('Other');
+  await prompt.dispatchEvent('keydown', { key: 'Enter', isComposing: true });
+  await expect(title).toBeHidden();
+  await prompt.press('Enter');
+  await expect(title).toHaveValue('');
+  await expect(title).toHaveAttribute('aria-invalid', 'true');
+  await prompt.fill('x'.repeat(65537));
+  await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await expect(prompt).toHaveAttribute('aria-invalid', 'true');
+  await expect(prompt).toHaveValue('x'.repeat(65537));
+});
+test('L2-041.3 paints near-limit edits within 100 ms', async ({ page }) => {
+  const times = await page.locator('.composer__text').evaluate(async (element) => {
+    const input = element as HTMLTextAreaElement;
+    const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+    const times = [];
+    for (let i = 0; i < 100; i++) {
+      const start = performance.now();
+      input.value = 'x'.repeat(65400 + i);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await frame();
+      await frame();
+      if (
+        !document
+          .querySelector('.composer__count')
+          ?.textContent?.includes((65400 + i).toLocaleString('en-US'))
+      )
+        throw Error('Stale count');
+      times.push(performance.now() - start);
+    }
+    return times;
+  });
+  expect(times.sort((a, b) => a - b)[94]).toBeLessThan(100);
+});

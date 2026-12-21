@@ -70,3 +70,7 @@ Support and permission checks precede listening.
 Invalidating the run protects subsequent edits from late results.
 
 ![Behaviour — Stop listening — Compose a prompt](diagrams/sequence-stop-listening.png)
+
+## Keyboard implementation
+
+A shared Angular composer uses a native textarea and stores an optional title override separately. Undefined follows the first line. An empty override stays empty. The key handler leaves composing events and Shift+Enter to the browser.

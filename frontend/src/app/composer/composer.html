@@ -1,0 +1,96 @@
+<section batonComposer aria-label="Compose a job">
+  <div class="composer__box" [attr.data-invalid]="badPrompt() || badTitle() ? '' : null">
+    <textarea
+      #editor
+      class="composer__text"
+      aria-label="Prompt"
+      aria-describedby="prompt-info"
+      placeholder="What should Tutti build?"
+      [value]="prompt()"
+      (input)="prompt.set(editor.value)"
+      (keydown)="key($event)"
+      [attr.aria-invalid]="badPrompt()"
+    ></textarea>
+    <div id="prompt-info">
+      @if (badPrompt()) {
+        <p class="composer__error" role="alert">Enter a prompt of 1 to 65,536 characters.</p>
+      }
+    </div>
+    @if (expanded()) {
+      <div class="form composer__options">
+        <label
+          >Title<input
+            class="input"
+            #name
+            [value]="title()"
+            (input)="override.set(name.value)"
+            [attr.aria-invalid]="badTitle()"
+            aria-describedby="title-info"
+        /></label>
+        <div id="title-info">
+          @if (badTitle()) {
+            <p class="composer__error" role="alert">Enter a title of 1 to 200 characters.</p>
+          }
+        </div>
+        <label
+          >Options kind<select class="input" #option (change)="kind.set(option.value)">
+            @for (k of kinds; track k) {
+              <option [selected]="kind() === k.toLowerCase()" [value]="k.toLowerCase()">
+                {{ k }}
+              </option>
+            }
+          </select></label
+        >
+      </div>
+    }
+    <div class="composer__bar">
+      <div class="composer__kind">
+        <select aria-label="Job kind" #quick (change)="kind.set(quick.value)">
+          @for (k of kinds; track k) {
+            <option [selected]="kind() === k.toLowerCase()" [value]="k.toLowerCase()">
+              {{ k }}
+            </option>
+          }</select
+        ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+      </div>
+      <button
+        class="btn btn--sm"
+        [attr.aria-expanded]="expanded()"
+        (click)="expanded.set(!expanded())"
+      >
+        Options
+      </button>
+      <div class="composer__send">
+        <span class="composer__count">{{ count() }} / 65,536</span>
+        <button class="send" aria-label="Send" (click)="send()">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 20V4m-7 7 7-7 7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <p class="composer__hint">
+    {{ client().host }} · {{ client().name }} · <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line
+  </p>
+  @if (starters() && !prompt()) {
+    <div class="starters">
+      <p class="starters__label">Try a suggestion</p>
+      <ul>
+        @for (example of examples; track example.kind) {
+          <li>
+            <button
+              batonStarter
+              (click)="
+                prompt.set(example.text); kind.set(example.kind.toLowerCase()); editor.focus()
+              "
+            >
+              <span class="starter__kind">{{ example.kind }}</span
+              >{{ example.text }}
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</section>

@@ -55,7 +55,7 @@
         >
       </div>
       <div class="sidebar__scroll">
-        <app-recent [path]="path()" (open)="navigate($event.event,$event.path)" />
+        <app-recent [path]="path()" (open)="navigate($event.event, $event.path)" />
         <a
           class="btn sidebar__all"
           href="/jobs"
@@ -80,7 +80,9 @@
     </nav>
     <div class="app__main">
       @if (path().startsWith('/jobs/')) {
-        <app-thread [id]="path().slice(6)" />
+        <app-thread [id]="path().slice(6)"
+          ><app-composer [client]="client" [starters]="false"
+        /></app-thread>
       } @else if (path() === '/jobs') {
         <app-history />
       } @else if (path() === '/connection') {
@@ -114,6 +116,7 @@
                 (confirmed)="signOut()"
               />
             </div>
+            <app-composer [client]="client" />
           </div>
         </main>
       }
