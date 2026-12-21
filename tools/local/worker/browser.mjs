@@ -63,7 +63,7 @@ try {
   const origin = "https://tutti.local:" + server.address().port;
   browser = await chromium.launch({ channel: "chrome" });
   async function connect(token) {
-    const page = await browser.newPage();
+    const page = await (await browser.newContext()).newPage();
     page.setDefaultTimeout(6000);
     await page.goto("https://baton.local/connect");
     await page.locator("#addr").fill(origin);
@@ -182,6 +182,59 @@ try {
     },
   });
   expect(denied.status()).toBe(400);
+  const missing = "11111111-2222-3333-4444-555555555555";
+  for (const id of [parent, missing]) {
+    for (const suffix of ["", "/events", "/output", "/cancel"]) {
+      const result = await other.request.fetch(
+        origin + "/api/jobs/" + id + suffix,
+        {
+          method: suffix === "/cancel" ? "POST" : "GET",
+          headers: {
+            Origin: "https://baton.local",
+            Authorization: "Bearer " + config.b,
+            Accept:
+              suffix === "/events" ? "text/event-stream" : "application/json",
+          },
+          maxRedirects: 0,
+          timeout: 5000,
+        },
+      );
+      expect(result.status()).toBe(404);
+      expect((await result.text()).includes("Parent job")).toBe(false);
+    }
+    const dependency = await other.request.post(origin + "/api/jobs", {
+      headers: {
+        Origin: "https://baton.local",
+        Authorization: "Bearer " + config.b,
+      },
+      maxRedirects: 0,
+      data: {
+        kind: "review",
+        title: "Missing",
+        prompt: "Denied",
+        dependsOn: [id],
+      },
+    });
+    expect(dependency.status()).toBe(400);
+  }
+  const parallel = await other.context().newPage();
+  await parallel.goto("https://baton.local/new");
+  await parallel.locator(".composer__text").fill("Private isolation marker");
+  await other.getByRole("link", { name: /Connection/ }).click();
+  await other.getByRole("button", { name: /Sign out and/ }).click();
+  await other
+    .getByRole("dialog")
+    .getByText("Sign out", { exact: true })
+    .click();
+  await parallel.waitForURL("https://baton.local/connect");
+  await other.goBack();
+  await expect(other.locator("#tok")).toBeVisible();
+  const stored = JSON.stringify(
+    await parallel.context().storageState({ indexedDB: true }),
+  );
+  expect(
+    stored.includes(config.b) || stored.includes("Private isolation marker"),
+  ).toBe(false);
   const ids = [];
   for (const kind of ["implement", "implement", "review"]) {
     await first.getByRole("link", { name: "New job" }).click();

@@ -1,6 +1,6 @@
 # 036 — Verify isolation across all private surfaces
 
-**Status:** Open · **Type:** Slice · **Journey:** J06 · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** J06 · **Effort:** 2 days
 
 ## Goal
 
@@ -29,15 +29,17 @@ Run two browser contexts and tabs with distinct real clients. Compare foreign an
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. N/A — Verification and release tooling only.
-- [ ] 4. N/A — Verification and release tooling only.
-- [ ] 5. N/A — Verification and release tooling only.
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and passing
-- [ ] 8. Requirement statuses, journeys and this issue's status updated
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. N/A — Verification and release tooling only.
+- [x] 4. N/A — Verification and release tooling only.
+- [x] 5. N/A — Verification and release tooling only.
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and passing
+- [x] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [019](019-search.md), [035](035-change-address.md), [029](029-cancel.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
+
+Chrome 0.1.37. Raw dependency failure failed first. npm test, production build, all 46 browser cases and two-client worker passed. Foreign and missing detail, stream, output, cancel and dependency matched. Verified private marker cleanup, Back, delayed checks and live revocation. Restore prior wwwroot to roll back.

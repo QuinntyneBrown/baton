@@ -75,3 +75,7 @@ Start behind a neutral status while reading IndexedDB. Without a pair, replace t
 ### Forget this device
 
 A native modal names the host and defaults focus to Stay signed in. Confirm once, advance the generation and remove the pair atomically. Broadcast the generation alone. Receiving tabs abort pending work and clear the private view before showing Connect. Do not send a logout request. Hide private content on pagehide and check the record on a persisted pageshow. A storage failure keeps cleanup available for retry.
+
+## Isolation matrix
+
+Exercise two independent browser contexts on the disposable node. Compare denied and missing detail, output, events, dependencies and cancellation without logging bodies. After sign-out navigate Back and examine browser storage for residual client markers.

@@ -118,6 +118,10 @@ export class Composer {
       });
       if (response.status === 400 || response.status === 422) {
         const problem = await response.json().catch(() => null);
+        if (problem?.errors?.dependsOn) {
+          draft.problem.set('Job unavailable. Check the prerequisites.');
+          return;
+        }
         const message = Object.values(problem?.errors ?? {}).flat()[0];
         draft.problem.set(
           typeof message === 'string' &&

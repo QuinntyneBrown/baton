@@ -13,7 +13,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 3 | Submit a job | Correct draft errors, send once, preserve later edits and open the accepted job. | 100% | 0 | 017–018, 041 |
 | 4 | Follow live progress | See the request, settings, computer, attempts, elapsed time and ordered events. | 70% | 1.8 | 022, 024, 037, 042 |
 | 5 | Use a result | Read and copy multiline text, JSON or individual result fields. | 100% | 0 | 025, 037 |
-| 6 | Resume a private session | Restore access while keeping other clients’ jobs and credentials private. | 50% | 1.5 | 035–037 |
+| 6 | Resume a private session | Restore access while keeping other clients’ job details and events and credentials private. | 100% | 0 | 035–037 |
 | 7 | Recover access | Resolve rejected credentials, rate limits or an unreachable host. | 100% | 0 | 002 |
 | 8 | Resume interrupted updates | Reconnect the event stream and replay missed events by cursor without duplicates. | 100% | 0 | 030, 042 |
 | 9 | Keep working offline | Edit drafts offline and choose when to send after checking missed updates. | 100% | 0 | 031 |
