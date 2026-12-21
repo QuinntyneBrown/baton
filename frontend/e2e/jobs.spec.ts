@@ -275,7 +275,7 @@ test('L2-031.1 L2-031.2 L2-031.3 protects edits and reports three missed updates
   await prompt.fill('before');
   online = false;
   await page.evaluate(() => window.dispatchEvent(new Event('offline')));
-  await expect(page.locator('.banner')).toContainText('tutti.local');
+  await expect(page.locator('.banner--success,.banner--danger')).toContainText('tutti.local');
   await prompt.fill('after');
   const send = page.getByRole('button', { name: 'Send', exact: true });
   await expect(send).toBeDisabled();
@@ -283,12 +283,12 @@ test('L2-031.1 L2-031.2 L2-031.3 protects edits and reports three missed updates
   items = items.map((row) => ({ ...row, status: 'Succeeded' }));
   online = true;
   await page.getByRole('button', { name: 'Check connection' }).click();
-  await expect(page.locator('.banner')).toContainText('3 job updates');
+  await expect(page.locator('.banner--success,.banner--danger')).toContainText('3 job updates');
   await expect(send).toBeEnabled();
   await page.clock.fastForward(4500);
-  await expect(page.locator('.banner')).toBeVisible();
+  await expect(page.locator('.banner--success,.banner--danger')).toBeVisible();
   await page.clock.fastForward(600);
-  await expect(page.locator('.banner')).toHaveCount(0);
+  await expect(page.locator('.banner--success,.banner--danger')).toHaveCount(0);
   await expect(prompt).toHaveValue('after');
   expect(posts).toBe(0);
 });

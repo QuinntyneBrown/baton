@@ -45,12 +45,16 @@
         type="button"
         class="switch"
         role="switch"
-        aria-checked="false"
+        [attr.aria-checked]="device.enabled()"
+        (click)="device.toggle()"
         aria-labelledby="notify"
-        disabled
+        [disabled]="device.pending()"
       ></button>
     </div>
   </section>
+  @if (device.message()) {
+    <p role="status">{{ device.message() }}</p>
+  }
   <ng-content />
   <p class="signout-help">
     Your jobs stay in Tutti. Sign back in with the same token to see them again.

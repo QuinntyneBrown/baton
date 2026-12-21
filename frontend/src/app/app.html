@@ -105,6 +105,28 @@
           <button class="btn" (click)="jobs.restored.set(null)">Dismiss</button>
         </div>
       }
+      @if (
+        path() === '/new' &&
+        !device.enabled() &&
+        !device.dismissed() &&
+        !jobs.offline() &&
+        jobs.restored() === null &&
+        jobs.counts()[1]
+      ) {
+        <div class="banner banner--running">
+          <span>{{ device.message() || 'Get notified when a job finishes on this device.' }}</span>
+          <button class="btn" [disabled]="device.pending()" (click)="device.toggle()">
+            Turn on
+          </button>
+          <button
+            class="btn"
+            aria-label="Dismiss notification offer"
+            (click)="device.dismissed.set(true)"
+          >
+            ×
+          </button>
+        </div>
+      }
       @if (path().startsWith('/jobs/')) {
         <app-thread #thread [id]="path().slice(6)"
           ><app-composer

@@ -1,3 +1,4 @@
+import { Device } from './device';
 import { Toast } from './toast/toast';
 import { Composer } from './composer/composer';
 import { version } from '../../package.json';
@@ -51,6 +52,7 @@ import { SessionStore, Pair } from './session-store';
   styleUrl: './app.scss',
 })
 export class App {
+  readonly device = inject(Device);
   protected readonly version = version;
   protected readonly busy = signal(false);
   protected readonly visible = signal(false);

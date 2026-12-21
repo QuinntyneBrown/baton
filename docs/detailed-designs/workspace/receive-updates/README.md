@@ -74,3 +74,7 @@ A denied permission keeps in-app updates available.
 ## Foreground routing
 
 Compare each full-ID summary to its prior snapshot and suppress unchanged or already handled transitions. A notice owns a remaining millisecond budget and a pair of hover and focus flags. Revalidate ownership and failure state before loading a draft from an alert.
+
+## Device permission and privacy
+
+Persist a boolean device preference independently of credentials. Check browser permission before delivery. Only send terminal status with an opaque job ID tag. On click compare the captured session generation with storage and the active binding. Close outstanding notifications at sign-out.

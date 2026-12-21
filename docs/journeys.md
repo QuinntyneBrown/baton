@@ -34,7 +34,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 24 | Check connectivity | Confirm the active client and whether Tutti is reachable. | 100% | 0 | 003 |
 | 25 | Replace a token | Verify a replacement before discarding the working token. | 0% | 1 | 005 |
 | 26 | Change servers | Test a new address while retaining previous settings on failure. | 0% | 1 | 004 |
-| 27 | Enable background alerts | Opt into device notifications when jobs finish with Baton backgrounded. | 0% | 1.5 | 034 |
+| 27 | Enable background alerts | Opt into private device notifications when jobs finish with Baton backgrounded. | 100% | 0 | 034 |
 | 28 | Dictate a prompt | Dictate editable text, stop recording or continue typing if unavailable. | 0% | 2.5 | 010–011 |
 | 29 | Choose a theme | Switch between light and dark views. | 100% | 0 | 039 |
 

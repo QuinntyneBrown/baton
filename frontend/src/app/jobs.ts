@@ -1,3 +1,4 @@
+import { Device } from './device';
 import { Draft } from './draft';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { SessionStore } from './session-store';
@@ -32,8 +33,24 @@ export function relative(job: Summary, now = Date.now()) {
 
 @Injectable({ providedIn: 'root' })
 export class Jobs {
+  readonly device = inject(Device);
   readonly alerts = signal<Summary[]>([]);
   private handled = new Set<string>();
+  private notify(id: string, status: string) {
+    const session = this.session;
+    this.device.send(id, status, async () => {
+      const saved = await this.store.read().catch(() => null);
+      if (
+        session &&
+        session === this.session &&
+        saved?.generation === session.generation &&
+        saved.pair?.id === session.id
+      ) {
+        window.focus();
+        this.openJob?.(id);
+      }
+    });
+  }
   private transitions(index: Map<string, Summary>) {
     const previous = new Map(this.rows().map((row) => [row.jobId.toLowerCase(), row]));
     for (const [id, row] of index) {
@@ -48,6 +65,7 @@ export class Jobs {
       const key = JSON.stringify([id, row.status, row.attemptCount, row.waiting?.message]);
       if (this.handled.has(key)) continue;
       this.handled.add(key);
+      this.notify(id, row.status);
       if (document.hidden || location.pathname.toLowerCase() === '/jobs/' + id) continue;
       if (
         ['Running', 'Succeeded', 'Failed'].includes(row.status) ||
@@ -120,6 +138,7 @@ export class Jobs {
     this.offline.set(false);
     this.restored.set(null);
     this.busy = false;
+    this.device.clear();
     this.terminal.clear();
     this.alerts.set([]);
     this.handled.clear();
@@ -167,6 +186,11 @@ export class Jobs {
   observe(job: { jobId: string; status: string }) {
     if (active(job)) return;
     const key = job.jobId.toLowerCase();
+    if (
+      !this.terminal.has(key) &&
+      this.rows().some((row) => row.jobId.toLowerCase() === key && active(row))
+    )
+      this.notify(key, job.status);
     this.terminal.set(key, job.status);
     this.rows.update((rows) =>
       rows.map((row) => (row.jobId.toLowerCase() === key ? { ...row, status: job.status } : row)),

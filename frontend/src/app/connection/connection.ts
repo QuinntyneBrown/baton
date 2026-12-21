@@ -1,4 +1,5 @@
-import { Component, input, output } from '@angular/core';
+import { Device } from '../device';
+import { Component, inject, input, output } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { version } from '../../../package.json';
 import { BrandMark } from '../../../projects/components/brand-mark/brand-mark';
@@ -17,6 +18,7 @@ export interface Client {
   styleUrl: './connection.scss',
 })
 export class Connection {
+  readonly device = inject(Device);
   readonly client = input.required<Client>();
   readonly status = input.required<string>();
   readonly checked = input.required<number>();
