@@ -73,3 +73,7 @@ The settings view accepts a public identity projection without credentials and e
 ## Replacement commit
 
 The editor keeps the candidate token inside a masked native dialog. Validate the suffix length before fetching. Commit only if storage generation is unchanged. Abort old operations, reset the job index and notify other tabs with only the new generation. Rebind the sidebar before displaying replacement jobs.
+
+## Trusted alias
+
+Reuse the original address validator. Show the normalized destination before activation. Read the token from the current generation only after confirmation and reject redirects. A failure or a different client ID never commits the candidate.

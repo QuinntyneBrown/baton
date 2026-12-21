@@ -20,6 +20,51 @@
     <div>
       <dt>Address</dt>
       <dd class="mono">{{ client().origin }}</dd>
+      <button
+        class="btn btn--sm"
+        (click)="failure.set(''); destination.set(client().origin); alias.showModal()"
+      >
+        Change address
+      </button>
+      <dialog
+        #alias
+        class="kit-dialog dialog__panel"
+        aria-labelledby="change-title"
+        (cancel)="pending() && $event.preventDefault()"
+      >
+        <div class="dialog__header"><h2 id="change-title">Change address</h2></div>
+        <div class="dialog__body">
+          <label for="alias">New Tutti address</label>
+          <input
+            class="input input--mono"
+            type="url"
+            id="alias"
+            #address
+            [readonly]="pending()"
+            [value]="destination()"
+            (input)="destination.set(address.value); failure.set('')"
+          />
+          @if (originOf(destination()); as target) {
+            <p>
+              Check and save sends your current token to <strong>{{ target.origin }}</strong>. Only
+              continue if you trust this address.
+            </p>
+          }
+          @if (failure()) {
+            <p role="alert">{{ failure() }}</p>
+          }
+        </div>
+        <div class="dialog__footer">
+          <button class="btn" [disabled]="pending()" (click)="alias.close()">Cancel</button>
+          <button
+            class="btn btn--primary"
+            [disabled]="pending()"
+            (click)="save(alias, address, true)"
+          >
+            {{ pending() ? 'Checking address…' : failure() ? 'Try again' : 'Check and save' }}
+          </button>
+        </div>
+      </dialog>
     </div>
     <div>
       <dt>Client token</dt>

@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-003, L2-043, L2-034, L2-037, L2-005, L2-035, L2-036
+// Traces to: L2-003, L2-043, L2-034, L2-037, L2-005, L2-035, L2-036, L2-004
 // Description: Verify public connection details, a single pending check and outage recovery.
 import { test, expect } from '@playwright/test';
 import { version } from '../package.json';
@@ -186,4 +186,53 @@ test('L2-005.1 L2-005.2 L2-005.3 L2-005.4 L2-035.5 L2-036.1 verifies before swit
   await expect(page.locator('.composer__text')).toHaveValue('');
   await page.reload();
   await expect(page.locator('main')).toContainText('Second client');
+});
+test('L2-004.1 L2-004.2 L2-004.3 L2-004.4 L2-036.2 verifies a trusted alias and rejects redirects', async ({
+  page,
+}) => {
+  const alias = 'https://tutti.local:9443';
+  let calls = 0,
+    lists = 0;
+  const client = { name: 'One', id: 'one' };
+  await page.route('https://tutti.local/api/client', (r) => r.fulfill({ json: client }));
+  await page.route(alias + '/api/jobs**', (r) => {
+    lists++;
+    return r.fulfill({ json: { items: [] } });
+  });
+  const gate = Promise.withResolvers<void>();
+  await page.route(alias + '/api/client', async (r) => {
+    expect(r.request().headers()['authorization']).toMatch(/^Bearer tutti_/);
+    if (++calls === 1) return r.abort('timedout');
+    if (calls === 2)
+      return r.fulfill({ status: 302, headers: { Location: 'https://tutti.local/api/client' } });
+    if (calls === 3) return r.fulfill({ json: { name: 'Two', id: 'two' } });
+    await gate.promise;
+    return r.fulfill({ json: client });
+  });
+  await page.goto('/connect');
+  await page.locator('#tok').fill('tutti_' + 'x'.repeat(43));
+  await page.locator('[type=submit]').click();
+  await page.getByRole('link', { name: /Connection/ }).click();
+  const trigger = page.getByRole('button', { name: 'Change address' });
+  const dialog = page.getByRole('dialog');
+  await trigger.click({ timeout: 2000 });
+  await dialog.getByText('Cancel').click();
+  await trigger.click();
+  const field = dialog.getByLabel('New Tutti address');
+  await field.fill(alias + '/bad');
+  await dialog.getByRole('button', { name: 'Check and save' }).click();
+  await expect(dialog).toContainText('HTTPS');
+  await field.fill(alias);
+  await expect(dialog).toContainText(alias);
+  expect(calls).toBe(0);
+  await dialog.getByRole('button', { name: 'Check and save' }).click();
+  for (let i = 0; i < 3; i++) await dialog.getByText('Try again').click();
+  await expect(dialog.getByText('Checking address…')).toBeDisabled();
+  await expect.poll(() => calls).toBe(4);
+  gate.resolve();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator('main')).toContainText(alias);
+  await expect.poll(() => lists).toBeGreaterThan(0);
+  await page.reload();
+  await expect(page.locator('main')).toContainText(alias);
 });

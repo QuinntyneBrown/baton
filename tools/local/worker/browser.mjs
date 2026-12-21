@@ -20,7 +20,7 @@ const node = spawn(
   { stdio: ["pipe", "pipe", "inherit"] },
 );
 const exit = once(node, "exit");
-let browser, server;
+let browser, server, alias;
 try {
   const config = await new Promise((resolve, reject) => {
     const timer = setTimeout(
@@ -210,11 +210,29 @@ try {
   await expect(first.locator("main .status")).toHaveText("Cancelled", {
     timeout: 10000,
   });
+  alias = createServer(
+    { key: readFileSync(tls + "-key.pem"), cert: readFileSync(tls + ".pem") },
+    gateway.handleRequest,
+  );
+  alias.listen(0, "127.0.0.1");
+  await once(alias, "listening");
+  const destination = "https://tutti.local:" + alias.address().port;
+  await first.getByRole("link", { name: /Connection/ }).click();
+  await first.getByRole("button", { name: "Change address" }).click();
+  await first.locator("#alias").fill(destination);
+  const refreshed = first.waitForResponse((r) =>
+    r.url().startsWith(destination + "/api/jobs?"),
+  );
+  await first.getByRole("button", { name: "Check and save" }).click();
+  expect((await refreshed).ok()).toBe(true);
+  await expect(first.locator("main")).toContainText(destination);
   console.log(
     "Isolated worker passed history, thread refresh and second-client denial.",
   );
 } finally {
   await browser?.close();
+  alias?.closeAllConnections();
+  alias?.close();
   server?.closeAllConnections();
   server?.close();
   node.stdin.end();

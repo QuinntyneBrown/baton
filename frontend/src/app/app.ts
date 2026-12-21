@@ -13,7 +13,7 @@ import {
   BatonFormLayout,
 } from '../../projects/components/directives';
 import { ThemeToggle } from '../../projects/components/theme-toggle/theme-toggle';
-import { Connection, Client } from './connection/connection';
+import { Connection, Client, originOf } from './connection/connection';
 import { Recent } from './recent/recent';
 import { Thread } from './thread/thread';
 import { Jobs } from './jobs';
@@ -248,8 +248,8 @@ export class App {
     this.remaining.set(0);
     this.rejected.set(false);
     const { signal } = this.activity;
-    const url = URL.parse(address);
-    this.addressError.set(!url || !/^https:\/\/[^/@?#\\\s]+\/?$/i.test(address));
+    const url = originOf(address);
+    this.addressError.set(!url);
     this.tokenError.set(!/^tutti_\S{43}$/.test(token));
     if (!url || this.addressError() || this.tokenError()) return;
     this.visible.set(false);
@@ -392,11 +392,16 @@ export class App {
     });
     this.identity.set(client);
   }
-  protected readonly replace = async (token: string, signal: AbortSignal) => {
+  protected readonly replace = async (value: string, signal: AbortSignal, address = false) => {
     const client = this.identity();
     const generation = this.generation;
     if (!client || signal.aborted) return false;
-    const response = await fetch(client.origin + '/api/client', {
+    const saved = await this.store.read();
+    if (saved.generation !== generation || !saved.pair || saved.pair.id !== client.id) return false;
+    const origin = address ? originOf(value)?.origin : client.origin;
+    if (!origin) return false;
+    const token = address ? saved.pair.token : value;
+    const response = await fetch(origin + '/api/client', {
       headers: { Authorization: 'Bearer ' + token },
       redirect: 'error',
       credentials: 'omit',
@@ -414,7 +419,8 @@ export class App {
       generation !== this.generation
     )
       return false;
-    const pair = { origin: client.origin, token, id: verified.id };
+    if (address && verified.id !== client.id) return false;
+    const pair = { origin, token, id: verified.id };
     if (!(await this.store.replace(generation, pair))) return false;
     this.activity.abort();
     this.activity = new AbortController();
@@ -422,7 +428,7 @@ export class App {
     this.channel.postMessage(this.generation);
     this.jobs.clear();
     this.busy.set(false);
-    this.activate({ ...client, id: verified.id, name: verified.name });
+    this.activate({ origin, host: new URL(origin).host, id: verified.id, name: verified.name });
     void this.jobs.refresh();
     return true;
   };

@@ -4,6 +4,9 @@ import { DatePipe } from '@angular/common';
 import { version } from '../../../package.json';
 import { BrandMark } from '../../../projects/components/brand-mark/brand-mark';
 
+export function originOf(address: string) {
+  return /^https:\/\/[^/@?#\\\s]+\/?$/i.test(address) ? URL.parse(address) : null;
+}
 export interface Client {
   id: string;
   name: string;
@@ -24,7 +27,10 @@ export class Connection {
   readonly checked = input.required<number>();
   readonly check = output<void>();
   protected readonly version = version;
-  readonly replace = input.required<(token: string, signal: AbortSignal) => Promise<boolean>>();
+  readonly replace =
+    input.required<(token: string, signal: AbortSignal, address?: boolean) => Promise<boolean>>();
+  protected destination = signal('');
+  protected originOf = originOf;
   protected pending = signal(false);
   protected failure = signal('');
   protected reveal = signal(false);
@@ -38,11 +44,17 @@ export class Connection {
   ngOnDestroy() {
     this.controller?.abort();
   }
-  protected async save(dialog: HTMLDialogElement, field: HTMLInputElement) {
+  protected async save(dialog: HTMLDialogElement, field: HTMLInputElement, address = false) {
     if (this.pending()) return;
     const value = field.value;
     this.reveal.set(false);
-    if (!/^tutti_\S{43}$/.test(value)) {
+    if (address && !originOf(value)) {
+      this.failure.set(
+        'Enter an HTTPS host and optional port without credentials, path, query or fragment.',
+      );
+      return;
+    }
+    if (!address && !/^tutti_\S{43}$/.test(value)) {
       this.failure.set(
         'Enter tutti_ and 43 characters. ' +
           value.replace(/^tutti_/, '').length +
@@ -54,7 +66,7 @@ export class Connection {
     this.pending.set(true);
     const run = (this.controller = new AbortController());
     try {
-      if (await this.replace()(value, run.signal)) {
+      if (await this.replace()(value, run.signal, address)) {
         dialog.close();
         this.reset(field);
         return;
@@ -65,6 +77,10 @@ export class Connection {
       this.pending.set(false);
     }
     if (!run.signal.aborted)
-      this.failure.set('Could not verify the replacement. Your token is unchanged.');
+      this.failure.set(
+        address
+          ? 'Could not verify this address for the same client. Your address is unchanged.'
+          : 'Could not verify the replacement. Your token is unchanged.',
+      );
   }
 }
