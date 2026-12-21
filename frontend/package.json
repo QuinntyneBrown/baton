@@ -1,13 +1,14 @@
 {
   "name": "baton",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "test:deployed": "playwright test e2e/deployment.spec.ts --reporter=line"
+    "test:deployed": "playwright test e2e/deployment.spec.ts --reporter=line",
+    "test:identity": "playwright test e2e/identity.spec.ts --reporter=line"
   },
   "private": true,
   "packageManager": "npm@11.19.1",

@@ -25,15 +25,21 @@ Provision two disposable tokens with the exact allowed web origin and an isolate
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. [Baton design system](../design-system/README.md) reviewed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. [Baton design system](../design-system/README.md) reviewed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. N/A — Existing masked field and button styles cover these checks.
+- [x] 6. Detailed design written
 - [ ] 7. Acceptance tests written and passing
 - [ ] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [002](002-local-release.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
+
+## Verification
+
+On 2026-12-20 the invalid-field test reported zero invalid inputs instead of two. After inline validation, npm test and the deployed Chrome smoke passed on 0.1.2. The live browser identity test still failed to verify client A. The gateway returned plain HTTP 403 on OPTIONS even with the origin allowed. The installed gateway files postdate the running listener and the scheduled task logged EADDRINUSE. Recheck the gateway before testing client B.
+
+Run `./tools/local/identity.ps1` for HTTP preflight diagnostics and `npm --prefix frontend run test:identity` for the real Chrome flow on the local owner machine. Both create temporary clients with only https://baton.local permitted and revoke them in cleanup. The browser test requires Node to trust the local CA (on this machine set `$env:NODE_USE_SYSTEM_CA='1'`). No existing tokens need to change.

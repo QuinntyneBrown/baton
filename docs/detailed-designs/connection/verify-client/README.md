@@ -14,7 +14,7 @@ A client token identifies the set of jobs a device can access. The connection sc
 
 The form at `/connect` starts with `https://tutti.local` and explains token creation under Clients & network. Closing the form resets the reveal control. The validator accepts an HTTPS origin with an optional port and no user information, extra path, query or fragment. It checks the literal `tutti_` prefix and 43 non-whitespace characters before any network activity.
 
-`IdentityCheck` accepts one pending check. Its fetch adapter rejects redirects and sends the token only in the authentication header. The header scheme and cross-origin access configuration remain `<TO SUPPLY>`. Only successful checks reach the device credential store. A rejected candidate never replaces an active session.
+`IdentityCheck` accepts one pending check. Its fetch adapter rejects redirects and sends the token only in the authentication header. Use Authorization with the Bearer scheme and omit cookies. A Tutti client token must list the exact Baton HTTPS origin. The local acceptance fixture creates two temporary clients from an isolated Tutti owner context, then revokes only those clients in cleanup. Browser pages use separate empty contexts and never receive the owner cookie. Only successful checks reach the device credential store. A rejected candidate never replaces an active session.
 
 ## Requirements
 

@@ -112,8 +112,15 @@
             type="url"
             value="https://tutti.local"
             autocomplete="url"
-            aria-describedby="addr-help"
+            (input)="addressError.set(false)"
+            [attr.aria-invalid]="addressError()"
+            [attr.aria-describedby]="addressError() ? 'addr-err' : 'addr-help'"
           />
+          @if (addressError()) {
+            <p class="field__error" id="addr-err" role="alert">
+              Enter an HTTPS address with just a host and optional port.
+            </p>
+          }
           <p class="field__help" id="addr-help">
             On this computer it’s https://tutti.local. From another device, the computer’s name,
             like https://studio-mac.local:7443.
@@ -132,7 +139,9 @@
               [readonly]="busy()"
               [type]="visible() ? 'text' : 'password'"
               autocomplete="current-password"
-              aria-describedby="tok-help"
+              (input)="tokenError.set(false)"
+              [attr.aria-invalid]="tokenError()"
+              [attr.aria-describedby]="tokenError() ? 'tok-err' : 'tok-help'"
             />
             <button
               class="btn btn--icon input-wrap__btn"
@@ -149,6 +158,11 @@
               </svg>
             </button>
           </div>
+          @if (tokenError()) {
+            <p class="field__error" id="tok-err" role="alert">
+              Enter tutti_ followed by 43 characters without spaces.
+            </p>
+          }
           <p class="field__help" id="tok-help">
             The owner creates one in Tutti under Clients &amp; network.
           </p>

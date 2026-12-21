@@ -61,3 +61,21 @@ it('L2-043.3 shows the running semantic version before sign-in', () => {
   fixture.detectChanges();
   expect(fixture.nativeElement.textContent).toMatch(/Baton \d+\.\d+\.\d+/);
 });
+
+it('L2-001.2 L2-036.2 identifies each invalid field before sending', () => {
+  const request = vi.fn();
+  vi.stubGlobal('fetch', request);
+  const fixture = TestBed.createComponent(App);
+  fixture.detectChanges();
+  const page = fixture.nativeElement;
+  for (const address of ['http://tutti.local', 'https://user@host', 'https://host/a', 'https://host?q', 'https://host#x']) {
+    page.querySelector('#addr').value = address;
+    page.querySelector('#tok').value = 'tutti_short';
+    page.querySelector('form').dispatchEvent(new Event('submit'));
+    fixture.detectChanges();
+    expect(page.querySelectorAll('input[aria-invalid=true]')).toHaveLength(2);
+    expect(page.querySelector('#tok-err').textContent).toContain('43');
+    expect(page.querySelector('#addr-err').textContent).toContain('HTTPS');
+  }
+  expect(request).not.toHaveBeenCalled();
+});

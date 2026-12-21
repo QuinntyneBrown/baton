@@ -11,18 +11,15 @@ export class App {
   protected readonly busy = signal(false);
   protected readonly visible = signal(false);
   protected readonly message = signal('');
+  protected readonly addressError = signal(false);
+  protected readonly tokenError = signal(false);
 
   protected async check(address: string, token: string) {
     if (this.busy()) return;
     const url = URL.parse(address);
-    if (!url || !/^https:\/\/[^/@?#\\\s]+\/?$/i.test(address)) {
-      this.message.set('Enter an HTTPS address with just a host and optional port.');
-      return;
-    }
-    if (!/^tutti_\S{43}$/.test(token)) {
-      this.message.set('Enter tutti_ followed by 43 characters without spaces.');
-      return;
-    }
+    this.addressError.set(!url || !/^https:\/\/[^/@?#\\\s]+\/?$/i.test(address));
+    this.tokenError.set(!/^tutti_\S{43}$/.test(token));
+    if (!url || this.addressError() || this.tokenError()) return;
     this.visible.set(false);
     this.busy.set(true);
     this.message.set('');
