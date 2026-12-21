@@ -1,0 +1,45 @@
+// Acceptance Test
+// Traces to: L2-002, L2-035
+// Description: Guard private content through initial verification and a delayed restart.
+import { test, expect } from '@playwright/test';
+
+test.use({ channel: 'chrome', baseURL: 'https://baton.local' });
+
+test('L2-035.1 L2-002.1 L2-035.2 guards entry and rejected restore', async ({ page }) => {
+  let calls = 0;
+  const gate = Promise.withResolvers<void>();
+  await page.route('https://tutti.local/api/client', async (route) => {
+    if (++calls === 1) return route.fulfill({ json: { id: '1', name: 'Studio' } });
+    await gate.promise;
+    return route.fulfill({ status: 401 });
+  });
+  await page.goto('/new');
+  await expect(page).toHaveURL(/\/connect$/);
+  expect(calls).toBe(0);
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 2000));
+  await page.locator('#tok').fill('tutti_' + 'a'.repeat(43));
+  await page.locator('[type=submit]').click();
+  await expect
+    .poll(async () => {
+      await page.clock.runFor(1);
+      return page.getByRole('status').textContent();
+    })
+    .toContain('Studio');
+  await page.clock.runFor(598);
+  await expect(page).toHaveURL(/\/connect$/);
+  await page.clock.runFor(2);
+  await expect(page).toHaveURL(/\/new$/);
+  await page.clock.resume();
+  await expect(page.locator('h1')).toHaveText('What should Tutti build?');
+  await page.reload();
+  await expect.poll(() => calls).toBe(2);
+  await expect(page.locator('body')).not.toContainText('Studio');
+  await expect(page.locator('.newjob')).toHaveCount(0);
+  gate.resolve();
+  await expect(page).toHaveURL(/\/connect$/);
+  await expect(page.locator('#tok')).toHaveValue('');
+  await page.reload();
+  await expect(page.locator('#tok')).toBeVisible();
+  expect(calls).toBe(2);
+});

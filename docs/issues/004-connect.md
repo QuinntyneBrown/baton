@@ -1,6 +1,6 @@
 # 004 — Enter the workspace after verification
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days
 
 ## Goal
 
@@ -26,15 +26,19 @@ Finish the form guidance and inline validation. Save only a verified pair, show 
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. [Baton design system](../design-system/README.md) reviewed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and passing
-- [ ] 8. Requirement statuses, journeys and this issue's status updated
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. [Baton design system](../design-system/README.md) reviewed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. N/A — Reuse the existing design system styles and tokens.
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and passing
+- [x] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [003](003-live-identity.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
+
+[Magic Patterns access states](https://www.magicpatterns.com/os/jfw7pqSfpTiVt7hto7gYNw?file=bZFtm5YxMveLqr6XL7XXLc) · [Connect](../mocks/pages/connect/default.html) · [Confirmation](../mocks/pages/connect/success.html) · [Workspace](../mocks/pages/new-job/default.html). Reuse the design system hero and form. Composer controls arrive with 013.
+
+2026-12-20, Chrome 0.1.3. Before implementation /new resolved to / instead of /connect. Controlled tests now cover the confirmation interval, delayed 401, no private flash and removal on rejection. Both live clients passed reload. npm test, production build and three browser tests passed. Roll back using the previous static build.

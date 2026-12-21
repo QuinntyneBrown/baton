@@ -1,0 +1,9 @@
+.newjob {
+  min-height: 100dvh;
+}
+.restore {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  color: var(--color-fg-muted);
+}

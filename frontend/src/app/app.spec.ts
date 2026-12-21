@@ -2,14 +2,20 @@
 // Traces to: L2-001, L2-002, L2-036, L2-043
 // Description: Verify the local connection form and restrict token transport.
 import { TestBed } from '@angular/core/testing';
-import { afterEach, expect, it, vi } from 'vitest';
+import 'fake-indexeddb/auto';
+import { beforeEach, afterEach, expect, it, vi } from 'vitest';
 import { App } from './app';
 
+beforeEach(() => {
+  globalThis.indexedDB = new IDBFactory();
+});
 afterEach(() => vi.unstubAllGlobals());
 
 it('L2-002.2 keeps a rejected token out of the status message and allows correction', async () => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 401 })));
   const fixture = TestBed.createComponent(App);
+  fixture.detectChanges();
+  await fixture.whenStable();
   fixture.detectChanges();
   const page = fixture.nativeElement;
   const token = 'tutti_' + 'x'.repeat(43);
@@ -27,6 +33,8 @@ it('L2-001.3 L2-036.3 checks once via HTTPS and displays the verified client', a
   const request = vi.fn().mockResolvedValue(Response.json({ name: 'Studio', id: '123' }));
   vi.stubGlobal('fetch', request);
   const fixture = TestBed.createComponent(App);
+  fixture.detectChanges();
+  await fixture.whenStable();
   fixture.detectChanges();
   const page = fixture.nativeElement;
   const address = page.querySelector('#addr');
@@ -56,19 +64,29 @@ it('L2-001.3 L2-036.3 checks once via HTTPS and displays the verified client', a
   );
 });
 
-it('L2-043.3 shows the running semantic version before sign-in', () => {
+it('L2-043.3 shows the running semantic version before sign-in', async () => {
   const fixture = TestBed.createComponent(App);
+  fixture.detectChanges();
+  await fixture.whenStable();
   fixture.detectChanges();
   expect(fixture.nativeElement.textContent).toMatch(/Baton \d+\.\d+\.\d+/);
 });
 
-it('L2-001.2 L2-036.2 identifies each invalid field before sending', () => {
+it('L2-001.2 L2-036.2 identifies each invalid field before sending', async () => {
   const request = vi.fn();
   vi.stubGlobal('fetch', request);
   const fixture = TestBed.createComponent(App);
   fixture.detectChanges();
+  await fixture.whenStable();
+  fixture.detectChanges();
   const page = fixture.nativeElement;
-  for (const address of ['http://tutti.local', 'https://user@host', 'https://host/a', 'https://host?q', 'https://host#x']) {
+  for (const address of [
+    'http://tutti.local',
+    'https://user@host',
+    'https://host/a',
+    'https://host?q',
+    'https://host#x',
+  ]) {
     page.querySelector('#addr').value = address;
     page.querySelector('#tok').value = 'tutti_short';
     page.querySelector('form').dispatchEvent(new Event('submit'));

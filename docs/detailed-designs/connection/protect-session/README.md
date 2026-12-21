@@ -67,3 +67,7 @@ Local cleanup closes every private view even during a network outage.
 The response guard checks both ownership and generation before rendering.
 
 ![Behaviour — Reject stale data — Protect a session](diagrams/sequence-reject-stale-data.png)
+
+### Workspace entry
+
+Start behind a neutral status while reading IndexedDB. Without a pair, replace the URL with /connect. A manual check commits origin, token and client ID together only after a valid response. Keep the form locked for the 600 ms confirmation. On reload, require the same ID and current generation before mounting /new. A failed check keeps the workspace closed. A 401 or mismatched identity removes the pair. Network failures leave the saved record available for a later explicit restart. Never use history state for credentials.

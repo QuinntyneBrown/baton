@@ -8,12 +8,12 @@ Completion measures working, tested Angular functionality. The identity-check pr
 
 | Rank | Journey | Description | Complete | Effort (days) | L2 requirements |
 |---:|---|---|---:|---:|---|
-| 1 | Connect to Tutti | Verify an address and token, then confirm the connected client and identify the release. | 67% | 2 | 001, 036 |
+| 1 | Connect to Tutti | Verify an address and token, then confirm the connected client and identify the release. | 100% | 0 | 001, 036 |
 | 2 | Write a prompt | Start from a suggestion or type and edit multiline instructions. | 0% | 2 | 009, 041 |
 | 3 | Submit a job | Correct draft errors, send once and open the accepted job. | 0% | 3 | 017–018, 041 |
 | 4 | Follow live progress | See the request, settings, computer, attempts, elapsed time and events. | 0% | 5 | 022, 024, 037, 042 |
 | 5 | Use a result | Read and copy text, JSON or individual result fields. | 0% | 2 | 025, 037 |
-| 6 | Resume a private session | Restore access while keeping other clients’ jobs and credentials private. | 0% | 3 | 035–037 |
+| 6 | Resume a private session | Restore access while keeping other clients’ jobs and credentials private. | 33% | 2 | 035–037 |
 | 7 | Recover access | Resolve rejected credentials, rate limits or an unreachable host. | 0% | 1.5 | 002 |
 | 8 | Resume interrupted updates | Reconnect the event stream and recover missed events without duplicates. | 0% | 3 | 030, 042 |
 | 9 | Keep working offline | Edit drafts offline and choose when to send after reconnection. | 0% | 2 | 031 |
@@ -46,3 +46,4 @@ Completion measures working, tested Angular functionality. The identity-check pr
 | 31 | Verify coverage | Trace criteria to cases, run the local matrix and verify release evidence. | 33% | 4 | 044 |
 
 [Acceptance criteria](specs/L2.md) · [Detailed designs and open API questions](detailed-designs/README.md)
+

@@ -61,6 +61,11 @@ test('L2-001.3 L2-036.3 checks two distinct identities from Baton', async ({ bro
         expect(calls).toBe(1);
         expect(unsafe).toBe(false);
         expect((await context.cookies(tutti)).length).toBe(0);
+        await expect(page).toHaveURL(baton + '/new');
+        await page.reload();
+        await expect(page.locator('.newjob')).toContainText(name);
+        expect(calls).toBe(2);
+        expect(unsafe).toBe(false);
         const denied = await context.request.get(tutti + '/api/client', {
           headers:{Origin:'https://unlisted.invalid',Authorization:'Bearer ' + token}, maxRedirects:0
         });

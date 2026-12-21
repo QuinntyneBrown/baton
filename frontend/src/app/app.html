@@ -1,66 +1,45 @@
 <a class="skip-link" href="#main">Skip to content</a>
-<main id="main" class="auth">
-  <section class="auth__brand" aria-label="About Baton">
-    <span class="lockup"
-      ><svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <path
-          class="mark__arc"
-          d="M52 27 A24 24 0 0 1 29 51"
-          stroke-width="4"
-          stroke-linecap="round"
-        />
-        <line
-          class="mark__stick"
-          x1="22"
-          y1="42"
-          x2="47"
-          y2="17"
-          stroke-width="3.5"
-          stroke-linecap="round"
-        />
-        <ellipse
-          class="mark__grip"
-          cx="18"
-          cy="46"
-          rx="7.5"
-          ry="4.6"
-          transform="rotate(-45 18 46)"
-        /></svg
-      ><span class="wordmark">baton</span></span
-    >
-    <svg
-      class="mark mark--paper auth__watermark"
-      viewBox="0 0 64 64"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        class="mark__arc"
-        d="M52 27 A24 24 0 0 1 29 51"
-        stroke-width="4"
-        stroke-linecap="round"
-      />
-      <line
-        class="mark__stick"
-        x1="22"
-        y1="42"
-        x2="47"
-        y2="17"
-        stroke-width="3.5"
-        stroke-linecap="round"
-      />
-      <ellipse class="mark__grip" cx="18" cy="46" rx="7.5" ry="4.6" transform="rotate(-45 18 46)" />
-    </svg>
-    <div class="auth__pitch">
-      <h2>Say what you want built. The computers on your network play it.</h2>
-      <p>
-        Baton is a chat client for Tutti. Every message you send becomes a job, and the reply is the
-        job running live.
-      </p>
+@if (restoring()) {
+  <main id="main" class="restore"><p role="status">Checking connection…</p></main>
+} @else if (identity(); as client) {
+  <main id="main" class="newjob">
+    <div class="newjob__inner">
+      <div class="hero">
+        <svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path
+            class="mark__arc"
+            d="M52 27 A24 24 0 0 1 29 51"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <line
+            class="mark__stick"
+            x1="22"
+            y1="42"
+            x2="47"
+            y2="17"
+            stroke-width="3.5"
+            stroke-linecap="round"
+          />
+          <ellipse
+            class="mark__grip"
+            cx="18"
+            cy="46"
+            rx="7.5"
+            ry="4.6"
+            transform="rotate(-45 18 46)"
+          />
+        </svg>
+        <h1 class="hero__title">What should Tutti build?</h1>
+        <p class="hero__sub">
+          Connected to <span class="mono text-strong">{{ client.host }}</span> as {{ client.name }}.
+        </p>
+      </div>
     </div>
-  </section>
-  <section class="auth__form">
-    <div class="auth__mobile-brand">
+  </main>
+} @else {
+  <main id="main" class="auth">
+    <section class="auth__brand" aria-label="About Baton">
       <span class="lockup"
         ><svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <path
@@ -88,95 +67,170 @@
           /></svg
         ><span class="wordmark">baton</span></span
       >
-    </div>
-    <div class="auth__inner">
-      <h1 class="auth__title">Connect to Tutti</h1>
-      <p class="auth__lead">
-        Use the address of any computer running Tutti and a client token from its owner.
-      </p>
-
-      <form
-        class="auth__fields"
-        novalidate
-        (submit)="$event.preventDefault(); check(address.value, token.value)"
-        (input)="message.set('')"
-        aria-label="Connect to Tutti"
+      <svg
+        class="mark mark--paper auth__watermark"
+        viewBox="0 0 64 64"
+        fill="none"
+        aria-hidden="true"
       >
-        <div class="field">
-          <label class="field__label" for="addr">Tutti address</label>
-          <input
-            class="input input--lg input--mono"
-            id="addr"
-            #address
-            [readonly]="busy()"
-            type="url"
-            value="https://tutti.local"
-            autocomplete="url"
-            (input)="addressError.set(false)"
-            [attr.aria-invalid]="addressError()"
-            [attr.aria-describedby]="addressError() ? 'addr-err' : 'addr-help'"
-          />
-          @if (addressError()) {
-            <p class="field__error" id="addr-err" role="alert">
-              Enter an HTTPS address with just a host and optional port.
-            </p>
-          }
-          <p class="field__help" id="addr-help">
-            On this computer it’s https://tutti.local. From another device, the computer’s name,
-            like https://studio-mac.local:7443.
-          </p>
-        </div>
-        <div class="field">
-          <div class="field__row">
-            <label class="field__label" for="tok">Client token</label
-            ><span class="text-caption text-subtle">Starts with tutti_</span>
-          </div>
-          <div class="input-wrap">
+        <path
+          class="mark__arc"
+          d="M52 27 A24 24 0 0 1 29 51"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+        <line
+          class="mark__stick"
+          x1="22"
+          y1="42"
+          x2="47"
+          y2="17"
+          stroke-width="3.5"
+          stroke-linecap="round"
+        />
+        <ellipse
+          class="mark__grip"
+          cx="18"
+          cy="46"
+          rx="7.5"
+          ry="4.6"
+          transform="rotate(-45 18 46)"
+        />
+      </svg>
+      <div class="auth__pitch">
+        <h2>Say what you want built. The computers on your network play it.</h2>
+        <p>
+          Baton is a chat client for Tutti. Every message you send becomes a job, and the reply is
+          the job running live.
+        </p>
+      </div>
+    </section>
+    <section class="auth__form">
+      <div class="auth__mobile-brand">
+        <span class="lockup"
+          ><svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path
+              class="mark__arc"
+              d="M52 27 A24 24 0 0 1 29 51"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <line
+              class="mark__stick"
+              x1="22"
+              y1="42"
+              x2="47"
+              y2="17"
+              stroke-width="3.5"
+              stroke-linecap="round"
+            />
+            <ellipse
+              class="mark__grip"
+              cx="18"
+              cy="46"
+              rx="7.5"
+              ry="4.6"
+              transform="rotate(-45 18 46)"
+            /></svg
+          ><span class="wordmark">baton</span></span
+        >
+      </div>
+      <div class="auth__inner">
+        <h1 class="auth__title">Connect to Tutti</h1>
+        <p class="auth__lead">
+          Use the address of any computer running Tutti and a client token from its owner.
+        </p>
+
+        <form
+          class="auth__fields"
+          novalidate
+          (submit)="$event.preventDefault(); check(address.value, token.value)"
+          (input)="message.set('')"
+          aria-label="Connect to Tutti"
+        >
+          <div class="field">
+            <label class="field__label" for="addr">Tutti address</label>
             <input
               class="input input--lg input--mono"
-              id="tok"
-              #token
+              id="addr"
+              #address
               [readonly]="busy()"
-              [type]="visible() ? 'text' : 'password'"
-              autocomplete="current-password"
-              (input)="tokenError.set(false)"
-              [attr.aria-invalid]="tokenError()"
-              [attr.aria-describedby]="tokenError() ? 'tok-err' : 'tok-help'"
+              type="url"
+              value="https://tutti.local"
+              autocomplete="url"
+              (input)="addressError.set(false)"
+              [attr.aria-invalid]="addressError()"
+              [attr.aria-describedby]="addressError() ? 'addr-err' : 'addr-help'"
             />
-            <button
-              class="btn btn--icon input-wrap__btn"
-              type="button"
-              (click)="visible.set(!visible())"
-              [attr.aria-label]="visible() ? 'Hide token' : 'Show token'"
-              [attr.aria-pressed]="visible()"
-            >
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                <path
-                  d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"
-                />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-            </button>
-          </div>
-          @if (tokenError()) {
-            <p class="field__error" id="tok-err" role="alert">
-              Enter tutti_ followed by 43 characters without spaces.
+            @if (addressError()) {
+              <p class="field__error" id="addr-err" role="alert">
+                Enter an HTTPS address with just a host and optional port.
+              </p>
+            }
+            <p class="field__help" id="addr-help">
+              On this computer it’s https://tutti.local. From another device, the computer’s name,
+              like https://studio-mac.local:7443.
             </p>
-          }
-          <p class="field__help" id="tok-help">
-            The owner creates one in Tutti under Clients &amp; network.
-          </p>
-        </div>
-        <button class="btn btn--primary btn--xl btn--block" type="submit" [disabled]="busy()">
-          {{ busy() ? 'Checking token…' : 'Check connection' }}
-        </button>
-        <p role="status">{{ message() }}</p>
-      </form>
-      <p class="auth__foot">
-        This preview checks your identity only. It does not save your token or submit jobs. In
-        Tutti, allow https://baton.local for this token.
-      </p>
-      <footer class="auth__foot mono">Baton {{ version }}</footer>
-    </div>
-  </section>
-</main>
+          </div>
+          <div class="field">
+            <div class="field__row">
+              <label class="field__label" for="tok">Client token</label
+              ><span class="text-caption text-subtle">Starts with tutti_</span>
+            </div>
+            <div class="input-wrap">
+              <input
+                class="input input--lg input--mono"
+                id="tok"
+                #token
+                [readonly]="busy()"
+                [type]="visible() ? 'text' : 'password'"
+                autocomplete="current-password"
+                (input)="tokenError.set(false)"
+                [attr.aria-invalid]="tokenError()"
+                [attr.aria-describedby]="tokenError() ? 'tok-err' : 'tok-help'"
+              />
+              <button
+                class="btn btn--icon input-wrap__btn"
+                type="button"
+                [disabled]="busy()"
+                (click)="visible.set(!visible())"
+                [attr.aria-label]="visible() ? 'Hide token' : 'Show token'"
+                [attr.aria-pressed]="visible()"
+              >
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path
+                    d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"
+                  />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            @if (tokenError()) {
+              <p class="field__error" id="tok-err" role="alert">
+                Enter tutti_ followed by 43 characters without spaces.
+              </p>
+            }
+            <p class="field__help" id="tok-help">
+              The owner creates one in Tutti under Clients &amp; network.
+            </p>
+          </div>
+          <button
+            class="btn btn--xl btn--block"
+            [class.btn--primary]="!confirmed()"
+            [class.btn--success]="confirmed()"
+            type="submit"
+            [disabled]="busy()"
+          >
+            {{ confirmed() ? message() : busy() ? 'Checking token…' : 'Check connection' }}
+          </button>
+          <p role="status" [class.visually-hidden]="confirmed()">{{ message() }}</p>
+        </form>
+        <p class="auth__foot">
+          Baton keeps your token on this device and sends it only to the Tutti address you choose.
+          You only see jobs this token sent. In Tutti, allow https://baton.local for this token.
+        </p>
+        <footer class="auth__foot mono">Baton {{ version }}</footer>
+      </div>
+    </section>
+  </main>
+}
