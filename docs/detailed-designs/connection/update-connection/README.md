@@ -69,3 +69,7 @@ Successful replacement clears the old client before loading new jobs.
 ![Behaviour — Replace token — Update the connection](diagrams/sequence-replace-token.png)
 
 The settings view accepts a public identity projection without credentials and emits a check action. Resolve the saved pair for the current generation only. A single check updates a shared status and timestamp without dismantling the page. A transport failure retains the last verified identity. A different ID or explicit 401 invalidates the session. Notifications stay disabled until issue 032.
+
+## Replacement commit
+
+The editor keeps the candidate token inside a masked native dialog. Validate the suffix length before fetching. Commit only if storage generation is unchanged. Abort old operations, reset the job index and notify other tabs with only the new generation. Rebind the sidebar before displaying replacement jobs.

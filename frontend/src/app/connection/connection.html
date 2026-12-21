@@ -24,6 +24,46 @@
     <div>
       <dt>Client token</dt>
       <dd class="mono" aria-label="Masked token">tutti_••••••••••••</dd>
+      <button class="btn btn--sm" (click)="reset(candidate); edit.showModal()">
+        Replace token
+      </button>
+      <dialog
+        class="kit-dialog dialog__panel"
+        #edit
+        aria-labelledby="replace-title"
+        (cancel)="pending() && $event.preventDefault()"
+        (close)="reset(candidate)"
+      >
+        <div class="dialog__header"><h2 id="replace-title">Replace token</h2></div>
+        <div class="dialog__body">
+          <p>
+            Verify a new token with {{ client().host }}. This clears the current workspace on this
+            device.
+          </p>
+          <label for="replacement">New client token</label>
+          <input
+            class="input input--mono"
+            id="replacement"
+            #candidate
+            [type]="reveal() ? 'text' : 'password'"
+            [readonly]="pending()"
+            autocomplete="off"
+            (input)="failure.set('')"
+          />
+          <button class="btn" [disabled]="pending()" (click)="reveal.set(!reveal())">
+            {{ reveal() ? 'Hide token' : 'Show token' }}
+          </button>
+          @if (failure()) {
+            <p role="alert">{{ failure() }}</p>
+          }
+        </div>
+        <div class="dialog__footer">
+          <button class="btn" [disabled]="pending()" (click)="edit.close()">Cancel</button>
+          <button class="btn btn--primary" [disabled]="pending()" (click)="save(edit, candidate)">
+            {{ pending() ? 'Checking token…' : failure() ? 'Try again' : 'Replace token' }}
+          </button>
+        </div>
+      </dialog>
     </div>
     <div>
       <dt>Last checked</dt>

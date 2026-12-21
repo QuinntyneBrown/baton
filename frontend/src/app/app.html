@@ -139,6 +139,7 @@
         <app-history />
       } @else if (path() === '/connection') {
         <app-connection
+          [replace]="replace"
           [client]="client"
           [checked]="checked()"
           [status]="status()"

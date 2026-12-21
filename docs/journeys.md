@@ -32,7 +32,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 22 | Work across screen sizes | Use the workspace on phones, tablets and desktops. | 10% | 1.8 | 038 |
 | 23 | Monitor other jobs | Refresh history and act on concurrent alerts without repeating alerts for the open job. | 100% | 0 | 032–033, 037 |
 | 24 | Check connectivity | Confirm the active client and whether Tutti is reachable. | 100% | 0 | 003 |
-| 25 | Replace a token | Verify a replacement before discarding the working token. | 0% | 1 | 005 |
+| 25 | Replace a token | Verify a replacement before clearing previous client data. | 100% | 0 | 005 |
 | 26 | Change servers | Test a new address while retaining previous settings on failure. | 0% | 1 | 004 |
 | 27 | Enable background alerts | Opt into private device notifications when jobs finish with Baton backgrounded. | 100% | 0 | 034 |
 | 28 | Dictate a prompt | Dictate at the current selection, stop recording or continue typing if unavailable. | 100% | 0 | 010–011 |

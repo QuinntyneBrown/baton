@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-003, L2-043, L2-034, L2-037
+// Traces to: L2-003, L2-043, L2-034, L2-037, L2-005, L2-035, L2-036
 // Description: Verify public connection details, a single pending check and outage recovery.
 import { test, expect } from '@playwright/test';
 import { version } from '../package.json';
@@ -125,14 +125,65 @@ test('L2-034.1 L2-034.2 L2-034.3 L2-034.4 L2-037.4 opts into private device aler
   await page.evaluate(() => (window as any).sent[0].onclick());
   await expect(page).toHaveURL('/connect');
 });
-test('L2-034.2 retains settings on browsers without device notifications',async({page})=>{
- await page.addInitScript(()=>{delete (window as any).Notification});
- await page.route('https://tutti.local/api/client',r=>r.fulfill({json:{id:'a',name:'Studio'}}));
- await page.goto('/connect');
- await page.locator('#tok').fill('tutti_'+'x'.repeat(43));
- await page.locator('[type=submit]').click();
- await page.getByRole('link',{name:/Connection/}).click();
- await page.getByRole('switch').click();
- await expect(page.getByText(/unsupported/)).toBeVisible();
- await expect(page.getByRole('switch')).toHaveAttribute('aria-checked','false');
+test('L2-034.2 retains settings on browsers without device notifications', async ({ page }) => {
+  await page.addInitScript(() => {
+    delete (window as any).Notification;
+  });
+  await page.route('https://tutti.local/api/client', (r) =>
+    r.fulfill({ json: { id: 'a', name: 'Studio' } }),
+  );
+  await page.goto('/connect');
+  await page.locator('#tok').fill('tutti_' + 'x'.repeat(43));
+  await page.locator('[type=submit]').click();
+  await page.getByRole('link', { name: /Connection/ }).click();
+  await page.getByRole('switch').click();
+  await expect(page.getByText(/unsupported/)).toBeVisible();
+  await expect(page.getByRole('switch')).toHaveAttribute('aria-checked', 'false');
+});
+test('L2-005.1 L2-005.2 L2-005.3 L2-005.4 L2-035.5 L2-036.1 verifies before switching clients across tabs', async ({
+  page,
+  context,
+}) => {
+  const next = 'tutti_' + 'b'.repeat(43);
+  const gate = Promise.withResolvers<void>();
+  let calls = 0;
+  await context.route('https://tutti.local/api/client', async (r) => {
+    if (r.request().headers()['authorization'] === 'Bearer ' + next) {
+      if (++calls === 1) return r.fulfill({ status: 401 });
+      await gate.promise;
+      return r.fulfill({ json: { id: 'b', name: 'Second client' } });
+    }
+    return r.fulfill({ json: { id: 'a', name: 'First client' } });
+  });
+  await page.goto('/connect');
+  await page.locator('#tok').fill('tutti_' + 'a'.repeat(43));
+  await page.locator('[type=submit]').click();
+  await page.locator('.composer__text').fill('Prior draft');
+  const other = await context.newPage();
+  await other.goto('https://baton.local/new');
+  await expect(other.locator('.newjob')).toBeVisible();
+  await page.getByRole('link', { name: /Connection/ }).click();
+  const trigger = page.getByRole('button', { name: 'Replace token' });
+  const dialog = page.getByRole('dialog');
+  const token = dialog.getByLabel('New client token');
+  await trigger.click({ timeout: 2000 });
+  await token.fill('tutti_' + 'b'.repeat(36));
+  await dialog.getByRole('button', { name: 'Replace token' }).click();
+  await expect(dialog).toContainText('36 of 43');
+  await dialog.getByText('Cancel').click();
+  await trigger.click();
+  await expect(token).toHaveValue('');
+  await token.fill(next);
+  await expect(token).toHaveAttribute('type', 'password');
+  await dialog.getByRole('button', { name: 'Replace token' }).click();
+  await dialog.getByText('Try again').click();
+  await expect(dialog.getByText('Checking token…')).toBeDisabled();
+  expect(calls).toBe(2);
+  gate.resolve();
+  await expect(page.locator('main')).toContainText('Second client');
+  await expect(other).toHaveURL(/\/connect$/);
+  await page.getByRole('link', { name: 'New job' }).click();
+  await expect(page.locator('.composer__text')).toHaveValue('');
+  await page.reload();
+  await expect(page.locator('main')).toContainText('Second client');
 });

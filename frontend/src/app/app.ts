@@ -335,16 +335,7 @@ export class App {
         if (destination !== location.pathname) history.replaceState(null, '', destination);
         this.path.set(destination);
       }
-      this.status.set('Connected');
-      this.checked.set(Date.now());
-      this.jobs.bind(this.generation, client.id, () => {
-        this.jobs.clear();
-        this.identity.set(null);
-        this.connect();
-        this.accessError.set('Your token was revoked. Ask the owner for a new token.');
-        void this.forget();
-      });
-      this.identity.set({ id: client.id, name: client.name, host: url.host, origin: url.origin });
+      this.activate({ id: client.id, name: client.name, host: url.host, origin: url.origin });
     } catch {
       if (signal.aborted) return;
       if (saved && this.identity()) return;
@@ -389,4 +380,50 @@ export class App {
       this.generation = current.generation;
     }
   }
+  private activate(client: Client) {
+    this.status.set('Connected');
+    this.checked.set(Date.now());
+    this.jobs.bind(this.generation, client.id, () => {
+      this.jobs.clear();
+      this.identity.set(null);
+      this.connect();
+      this.accessError.set('Your token was revoked. Ask the owner for a new token.');
+      void this.forget();
+    });
+    this.identity.set(client);
+  }
+  protected readonly replace = async (token: string, signal: AbortSignal) => {
+    const client = this.identity();
+    const generation = this.generation;
+    if (!client || signal.aborted) return false;
+    const response = await fetch(client.origin + '/api/client', {
+      headers: { Authorization: 'Bearer ' + token },
+      redirect: 'error',
+      credentials: 'omit',
+      cache: 'no-store',
+      signal: AbortSignal.any([this.activity.signal, signal, AbortSignal.timeout(15000)]),
+    });
+    if (!response.ok) return false;
+    const verified = await response.json();
+    if (
+      typeof verified?.id !== 'string' ||
+      !verified.id.trim() ||
+      typeof verified.name !== 'string' ||
+      !verified.name.trim() ||
+      signal.aborted ||
+      generation !== this.generation
+    )
+      return false;
+    const pair = { origin: client.origin, token, id: verified.id };
+    if (!(await this.store.replace(generation, pair))) return false;
+    this.activity.abort();
+    this.activity = new AbortController();
+    this.generation++;
+    this.channel.postMessage(this.generation);
+    this.jobs.clear();
+    this.busy.set(false);
+    this.activate({ ...client, id: verified.id, name: verified.name });
+    void this.jobs.refresh();
+    return true;
+  };
 }
