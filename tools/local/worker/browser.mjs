@@ -75,12 +75,16 @@ try {
   );
   await first.getByLabel("Job kind", { exact: true }).selectOption("review");
   await first.locator(".composer__text").fill("Return the word done.");
+  await first.getByRole("button", { name: "Options" }).click();
+  await first.getByLabel("Title", { exact: true }).fill("Private fixture");
   await first.getByRole("button", { name: "Send", exact: true }).click();
   const response = await post;
   expect(response.status()).toBe(202);
   const { jobId } = await response.json();
   await expect(first).toHaveURL("https://baton.local/jobs/" + jobId);
   await expect(first.locator(".composer__text")).toHaveValue("");
+  await expect(first.locator("main h1")).toHaveText("Private fixture");
+  await expect(first.locator(".settings")).toContainText(/review/i);
   await expect(first.locator(".log")).toContainText("Working", {
     timeout: 15000,
   });

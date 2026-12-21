@@ -71,3 +71,7 @@ The draft counts the active job once when building a follow-up.
 The submission flow delegates duplicate detection to Tutti.
 
 ![Behaviour — Select output and key — Configure a job](diagrams/sequence-select-output-and-key.png)
+
+## Editing kind and title
+
+Use six pressed-state buttons in Options and a native compact select. Store both in the same draft. Keep the title editable beyond 200 characters with an inline correction and a live length hint.

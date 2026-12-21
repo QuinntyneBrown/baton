@@ -32,7 +32,7 @@ test('L2-009.1 L2-009.2 L2-009.3 L2-009.4 L2-012.1 L2-012.2 L2-012.3 L2-017.1 ed
   await page.getByRole('button', { name: 'Options' }).click();
   const title = page.getByLabel('Title', { exact: true });
   await expect(title).toHaveValue('Title');
-  await page.getByLabel('Options kind').selectOption('custom');
+  await page.getByRole('button', { name: 'Custom' }).click();
   await expect(page.getByLabel('Job kind', { exact: true })).toHaveValue('custom');
   await title.fill('');
   await page.getByRole('button', { name: 'Options' }).click();
@@ -123,4 +123,43 @@ test('L2-018.3 L2-018.4 L2-017.2 retains corrections and uncertain requests', as
   await page.getByRole('link', { name: 'New job' }).click();
   await expect(prompt).toHaveValue(text);
   expect(calls).toBe(2);
+});
+
+test('L2-012.1 L2-012.2 L2-012.3 L2-017.1 L2-017.2 synchronizes six kinds and corrects an explicit title', async ({
+  page,
+}) => {
+  const prompt = page.locator('.composer__text');
+  const title = page.getByLabel('Title', { exact: true });
+  const options = page.getByRole('button', { name: 'Options' });
+  await prompt.fill('First\nNext');
+  await options.click();
+  await prompt.fill('Changed\nNext');
+  await expect(title).toHaveValue('Changed');
+  await title.fill('x'.repeat(201));
+  await prompt.press('Enter');
+  await expect(title).toHaveAttribute('aria-invalid', 'true');
+  await title.fill('Edited title');
+  await options.click();
+  await prompt.fill('More');
+  await options.click();
+  await expect(title).toHaveValue('Edited title');
+  const kinds = ['Implement', 'Spec', 'Design', 'Test', 'Review', 'Custom'];
+  const submitted: string[] = [];
+  await page.route('https://tutti.local/api/jobs', async (r) => {
+    const body = r.request().postDataJSON();
+    submitted.push(body.kind);
+    expect(body.title).toBe('Edited title');
+    await r.fulfill({ status: 400, json: { errors: { prompt: ['Change prompt.'] } } });
+  });
+  for (const kind of kinds) {
+    const button = page
+      .getByRole('group', { name: 'Kind' })
+      .getByRole('button', { name: kind, exact: true });
+    await button.click({ timeout: 2000 });
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByLabel('Job kind')).toHaveValue(kind.toLowerCase());
+    await prompt.press('Enter');
+    await expect(page.getByText('Change prompt.')).toBeVisible();
+  }
+  expect(submitted).toEqual(kinds.map((k) => k.toLowerCase()));
 });

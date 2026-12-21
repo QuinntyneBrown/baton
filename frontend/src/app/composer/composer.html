@@ -17,31 +17,42 @@
       }
     </div>
     @if (expanded()) {
-      <div class="form composer__options">
-        <label
-          >Title<input
-            class="input"
-            #name
-            [value]="title()"
-            (input)="override.set(name.value)"
-            [attr.aria-invalid]="badTitle()"
-            aria-describedby="title-info"
-        /></label>
-        <div id="title-info">
-          @if (badTitle()) {
-            <p class="composer__error" role="alert">Enter a title of 1 to 200 characters.</p>
-          }
+      <section class="options" aria-label="Job options">
+        <div class="options__grid">
+          <div class="field span-2">
+            <label
+              >Title<input
+                class="input"
+                #name
+                [value]="title()"
+                (input)="override.set(name.value)"
+                [attr.aria-invalid]="badTitle()"
+                aria-describedby="title-info"
+            /></label>
+            <div id="title-info">
+              <p class="field__hint">
+                {{ title().length }} / 200 · Uses the first line until you edit it.
+              </p>
+              @if (badTitle()) {
+                <p class="composer__error" role="alert">Enter a title of 1 to 200 characters.</p>
+              }
+            </div>
+          </div>
+          <div class="field span-2">
+            <p class="field__label">Kind</p>
+            <div class="segmented" role="group" aria-label="Kind">
+              @for (k of kinds; track k) {
+                <button
+                  [attr.aria-pressed]="kind() === k.toLowerCase()"
+                  (click)="draft.edit(); kind.set(k.toLowerCase())"
+                >
+                  {{ k }}
+                </button>
+              }
+            </div>
+          </div>
         </div>
-        <label
-          >Options kind<select class="input" #option (change)="kind.set(option.value)">
-            @for (k of kinds; track k) {
-              <option [selected]="kind() === k.toLowerCase()" [value]="k.toLowerCase()">
-                {{ k }}
-              </option>
-            }
-          </select></label
-        >
-      </div>
+      </section>
     }
     <div class="composer__bar">
       <div class="composer__kind">
