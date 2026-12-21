@@ -1,6 +1,6 @@
 # 009 — Navigate a guarded workspace
 
-**Status:** Open · **Type:** Slice · **Journey:** J14 · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** J14 · **Effort:** 2 days
 
 ## Goal
 
@@ -25,15 +25,17 @@ Build the collapsible shell, skip link and active route selection. Test the 404 
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. [Baton design system](../design-system/README.md) reviewed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and passing
-- [ ] 8. Requirement statuses, journeys and this issue's status updated
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. [Baton design system](../design-system/README.md) reviewed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. N/A — Reuse the existing design system styles and tokens.
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and passing
+- [x] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [008](008-connection.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
+
+Chrome 0.1.10 on 2026-12-20. Missing URL initially displayed Connect. Signed-in and signed-out recovery, 320–1440 px navigation, Escape, history and real client A recovery passed. npm test, production build and nine Chrome tests passed. All jobs and thread links are reserved for 010 and 011. Roll back via previous wwwroot.

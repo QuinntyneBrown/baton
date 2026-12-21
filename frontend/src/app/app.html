@@ -1,61 +1,112 @@
-<a batonSkipLink [attr.href]="identity() ? path() + '#main' : '/connect#main'">Skip to content</a>
+<a batonSkipLink [attr.href]="notFound() ? '#main' : path() + '#main'">Skip to content</a>
 @if (restoring()) {
-  <main id="main" class="restore"><p role="status">Checking connection…</p></main>
+  <main tabindex="-1" id="main" class="restore"><p role="status">Checking connection…</p></main>
 } @else if (accessError()) {
-  <main id="main" class="restore">
+  <main tabindex="-1" id="main" class="restore">
     <div class="notice notice--danger" role="alert">
       <p>{{ accessError() }}</p>
       <button class="btn" [disabled]="busy()" (click)="signInAgain()">Sign in again</button>
     </div>
   </main>
+} @else if (notFound()) {
+  <main tabindex="-1" id="main" class="lost">
+    <div>
+      <baton-brand-mark />
+      <p class="lost__code">404</p>
+      <h1>This page isn’t part of Baton</h1>
+      <p>The link may be from an older version. Your jobs are where they were.</p>
+      <div class="empty__actions">
+        <a href="/new" class="btn btn--primary" (click)="navigate($event, '/new')">New job</a>
+      </div>
+    </div>
+  </main>
 } @else if (identity(); as client) {
-  <nav aria-label="Workspace" class="workspace-nav">
-    <a
-      href="/new"
-      class="btn"
-      (click)="navigate($event, '/new')"
-      [attr.aria-current]="path() === '/new' ? 'page' : null"
-      >New job</a
-    >
-    <a
-      href="/connection"
-      class="btn"
-      (click)="navigate($event, '/connection')"
-      [attr.aria-current]="path() === '/connection' ? 'page' : null"
-      >Connection</a
-    >
-  </nav>
-  @if (path() === '/connection') {
-    <app-connection [client]="client" [checked]="checked()" [status]="status()" (check)="recheck()">
-      <app-sign-out
-        [host]="client.host"
-        [pending]="signingOut()"
-        [error]="cleanupError()"
-        (confirmed)="signOut()"
-      />
-    </app-connection>
-  } @else {
-    <main id="main" class="newjob">
-      <div class="newjob__inner">
-        <div class="hero">
-          <baton-brand-mark />
-          <h1 class="hero__title">What should Tutti build?</h1>
-          <p class="hero__sub">
-            {{ status() }} · <span class="mono text-strong">{{ client.host }}</span> as
-            {{ client.name }}.
-          </p>
+  <div class="app">
+    <header class="appbar">
+      <button
+        id="menu-toggle"
+        class="btn btn--icon"
+        aria-label="Navigation"
+        aria-controls="workspace"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="menuOpen.set(!menuOpen())"
+      >
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </button>
+      <span class="lockup"><baton-brand-mark />baton</span>
+    </header>
+    <nav id="workspace" aria-label="Workspace" class="sidebar" [class.sidebar--open]="menuOpen()">
+      <div class="sidebar__brand">
+        <span class="lockup"><baton-brand-mark />baton</span>
+      </div>
+      <div class="sidebar__new">
+        <a
+          href="/new"
+          class="btn btn--primary"
+          (click)="navigate($event, '/new')"
+          [attr.aria-current]="path() === '/new' ? 'page' : null"
+        >
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12h14" /></svg
+          >New job</a
+        >
+      </div>
+      <div class="sidebar__scroll"></div>
+      <a
+        href="/connection"
+        class="sidebar__account"
+        (click)="navigate($event, '/connection')"
+        [attr.aria-current]="path() === '/connection' ? 'page' : null"
+        [attr.aria-label]="'Connection for ' + client.name"
+      >
+        <span class="avatar" aria-hidden="true">{{ client.name.slice(0, 1) }}</span>
+        <span class="sidebar__who"
+          ><span class="sidebar__name truncate">{{ client.name }}</span>
+          <span class="sidebar__addr">{{ status() }} · {{ client.host }}</span></span
+        >
+      </a>
+    </nav>
+    <div class="app__main">
+      @if (path() === '/connection') {
+        <app-connection
+          [client]="client"
+          [checked]="checked()"
+          [status]="status()"
+          (check)="recheck()"
+        >
           <app-sign-out
             [host]="client.host"
             [pending]="signingOut()"
             [error]="cleanupError()"
             (confirmed)="signOut()"
           />
-        </div>
-      </div>
-    </main>
-  }
+        </app-connection>
+      } @else {
+        <main tabindex="-1" id="main" class="newjob">
+          <div class="newjob__inner">
+            <div class="hero">
+              <baton-brand-mark />
+              <h1 class="hero__title">What should Tutti build?</h1>
+              <p class="hero__sub">
+                {{ status() }} · <span class="mono text-strong">{{ client.host }}</span> as
+                {{ client.name }}.
+              </p>
+              <app-sign-out
+                [host]="client.host"
+                [pending]="signingOut()"
+                [error]="cleanupError()"
+                (confirmed)="signOut()"
+              />
+            </div>
+          </div>
+        </main>
+      }
+    </div>
+  </div>
 } @else {
-  <main id="main" class="auth">
+  <main tabindex="-1" id="main" class="auth">
     <section class="auth__brand" aria-label="About Baton">
       <span class="lockup"><baton-brand-mark /><span class="wordmark">baton</span></span>
       <svg

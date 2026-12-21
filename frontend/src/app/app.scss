@@ -1,14 +1,48 @@
-.newjob {
-  min-height: 100dvh;
-}
 .restore {
   min-height: 100dvh;
   display: grid;
   place-items: center;
   color: var(--color-fg-muted);
 }
-.workspace-nav {
-  display: flex;
-  gap: var(--space-2);
-  padding: var(--space-4);
+.app__main {
+  overflow: auto;
+}
+.sidebar__addr,
+.hero__sub {
+  overflow-wrap: anywhere;
+}
+.appbar {
+  justify-content: flex-start;
+}
+@media (min-width: 992px) {
+  .app {
+    flex-direction: row;
+    height: 100dvh;
+  }
+  .appbar {
+    display: none;
+  }
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    width: var(--layout-sidebar-width);
+    background: var(--color-bg-surface);
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 991px) {
+  .sidebar--open {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg-surface);
+    position: fixed;
+    inset: var(--layout-appbar-height) 0 0;
+    z-index: var(--z-sticky);
+  }
+  .sidebar__brand {
+    display: none;
+  }
+  .app__main {
+    min-height: calc(100dvh - var(--layout-appbar-height));
+  }
 }

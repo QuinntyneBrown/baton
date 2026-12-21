@@ -1,5 +1,5 @@
 import { version } from '../../package.json';
-import { Component, signal, inject, PendingTasks, DestroyRef } from '@angular/core';
+import { Component, signal, computed, inject, PendingTasks, DestroyRef } from '@angular/core';
 
 import { BrandMark } from '../../projects/components/brand-mark/brand-mark';
 import {
@@ -28,6 +28,7 @@ import { SessionStore, Pair } from './session-store';
     BatonFormLayout,
   ],
   host: {
+    '(window:keydown.escape)': 'closeMenu()',
     '(window:focus)': 'resume()',
     '(window:pagehide)': 'suspend()',
     '(window:pageshow)': 'onShow($event)',
@@ -50,14 +51,35 @@ export class App {
   protected readonly restoring = signal(true);
   protected readonly identity = signal<Client | null>(null);
   protected readonly path = signal(location.pathname);
+  protected readonly menuOpen = signal(false);
+  protected readonly notFound = computed(
+    () => !['/', '/connect', '/new', '/connection'].includes(this.path()),
+  );
+
+  protected closeMenu() {
+    if (this.menuOpen()) {
+      this.menuOpen.set(false);
+      document.getElementById('menu-toggle')?.focus();
+    }
+  }
+
+  private connect() {
+    this.menuOpen.set(false);
+    this.path.set('/connect');
+    history.replaceState(null, '', '/connect');
+  }
+
   protected readonly status = signal('Connected');
   protected readonly checked = signal(0);
 
   protected navigate(event: MouseEvent, path: string) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    this.menuOpen.set(false);
+    if (!this.identity()) return this.connect();
     if (this.path() !== path) history.pushState(null, '', path);
     this.path.set(path);
+    requestAnimationFrame(() => document.getElementById('main')?.focus());
   }
 
   protected async recheck() {
@@ -100,7 +122,7 @@ export class App {
 
   protected onBack() {
     this.path.set(location.pathname);
-    if (!this.identity() && !this.restoring()) history.replaceState(null, '', '/connect');
+    if (!this.identity() && !this.restoring()) this.connect();
   }
 
   private lock(generation: number) {
@@ -112,7 +134,7 @@ export class App {
     this.confirmed.set(false);
     this.accessError.set('');
     this.message.set('Signed out. Your token was removed from this device.');
-    history.replaceState(null, '', '/connect');
+    this.connect();
   }
 
   protected async signOut() {
@@ -173,7 +195,7 @@ export class App {
     } catch {
       this.message.set('Enable site storage to connect on this device.');
     } finally {
-      if (!this.identity()) history.replaceState(null, '', '/connect');
+      if (!this.identity() && !this.notFound()) this.connect();
       this.restoring.set(false);
     }
   }
@@ -204,7 +226,7 @@ export class App {
         if (response.status === 401) {
           if (saved) {
             this.identity.set(null);
-            history.replaceState(null, '', '/connect');
+            this.connect();
             this.accessError.set('Your token was revoked. Ask the owner for a new token.');
             await this.forget();
           } else {
@@ -231,7 +253,7 @@ export class App {
       }
       if (saved && saved.id !== client.id) {
         this.identity.set(null);
-        history.replaceState(null, '', '/connect');
+        this.connect();
         await this.forget();
         this.message.set('Client identity changed. Sign in again.');
         return;
@@ -264,8 +286,9 @@ export class App {
         return;
       }
       if (!this.identity()) {
-        const destination = saved && location.pathname === '/connection' ? '/connection' : '/new';
-        history.replaceState(null, '', destination);
+        const destination =
+          saved && !['/', '/connect'].includes(location.pathname) ? location.pathname : '/new';
+        if (destination !== location.pathname) history.replaceState(null, '', destination);
         this.path.set(destination);
       }
       this.status.set('Connected');

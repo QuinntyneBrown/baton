@@ -21,7 +21,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 11 | Send again | Edit and resubmit a previous request while preserving its history. | 0% | 1.5 | 027 |
 | 12 | Cancel unfinished work | Review consequences, confirm or dismiss cancellation, and handle rejection. | 0% | 2 | 028–029 |
 | 13 | Choose where work runs | Set title, kind, repository, ref, required capabilities and branch pushing. | 0% | 2.5 | 012–013 |
-| 14 | Navigate the workspace | Open recent jobs, history, settings or direct links and recover invalid links. | 0% | 3 | 007–008, 041 |
+| 14 | Navigate the workspace | Open recent jobs, history, settings or direct links and recover invalid links. | 40% | 2 | 007–008, 041 |
 | 15 | Find past work | Browse counts, search and filter jobs, or retry loading history. | 0% | 3 | 019–021, 041 |
 | 16 | Explain a delay | Identify queue conditions and dependencies blocking execution. | 0% | 1 | 023 |
 | 17 | Chain jobs | Choose prerequisite jobs or submit a follow-up from a thread. | 0% | 2 | 015 |
@@ -29,7 +29,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 19 | Specify output and deduplication | Choose a result format and reuse matching jobs by key. | 0% | 1 | 016, 018 |
 | 20 | Sign out locally | Clear device access while keeping jobs available in Tutti. | 100% | 0 | 006, 035 |
 | 21 | Use accessible controls | Navigate by keyboard and hear status changes through assistive technology. | 10% | 1.8 | 040 |
-| 22 | Work across screen sizes | Use the workspace on phones, tablets and desktops. | 0% | 2 | 038 |
+| 22 | Work across screen sizes | Use the workspace on phones, tablets and desktops. | 10% | 1.8 | 038 |
 | 23 | Monitor other jobs | Receive and dismiss updates without repeating alerts for the open job. | 0% | 2 | 032–033, 037 |
 | 24 | Check connectivity | Confirm the active client and whether Tutti is reachable. | 100% | 0 | 003 |
 | 25 | Replace a token | Verify a replacement before discarding the working token. | 0% | 1 | 005 |

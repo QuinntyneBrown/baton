@@ -79,6 +79,9 @@ test('L2-001.3 L2-036.3 L2-035.4 checks two distinct identities from Baton', asy
         });
         expect(denied.status()).toBe(403);
         if (label === 'A') {
+          await page.goto(baton + '/missing');
+          await page.getByRole('link', { name: 'New job' }).click();
+          await expect(page.locator('.newjob')).toContainText(name);
           await page.getByRole('link', { name: /Connection/ }).click();
           await expect(page.locator('main')).toContainText(id);
           const recheck = page.waitForResponse(endpoint);
@@ -95,7 +98,7 @@ test('L2-001.3 L2-036.3 L2-035.4 checks two distinct identities from Baton', asy
           await context.setOffline(false);
           await page.reload();
           await expect(field).toHaveValue('');
-          expect(calls).toBe(3);
+          expect(calls).toBe(4);
         }
         if (label === 'B') {
           const removed = await owner.delete('/api/client-tokens/' + id, { headers });

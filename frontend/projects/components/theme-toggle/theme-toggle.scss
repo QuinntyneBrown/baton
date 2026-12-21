@@ -1,5 +1,6 @@
 :host {
-  position: absolute;
+  position: fixed;
+  z-index: var(--z-sticky);
   top: var(--space-4);
   right: var(--space-4);
 }

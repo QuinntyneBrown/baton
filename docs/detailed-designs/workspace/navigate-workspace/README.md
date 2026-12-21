@@ -61,3 +61,5 @@ Routing selects the full job identity even when visible prefixes collide.
 Loading and retry states stay inside the sidebar.
 
 ![Behaviour — Refresh sidebar — Navigate the workspace](diagrams/sequence-refresh-sidebar.png)
+
+A single path signal follows initial load, internal links and popstate. Unknown paths render a public 404 with guarded destinations. Keep protected links out of the signed-out navigation. At 992 px the sidebar sits beside the workspace. Below it, the menu button toggles navigation, Escape returns focus and selecting a route closes the panel.
