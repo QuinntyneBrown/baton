@@ -1,6 +1,13 @@
 <a class="skip-link" href="#main">Skip to content</a>
 @if (restoring()) {
   <main id="main" class="restore"><p role="status">Checking connection…</p></main>
+} @else if (accessError()) {
+  <main id="main" class="restore">
+    <div class="notice notice--danger" role="alert">
+      <p>{{ accessError() }}</p>
+      <button class="btn" [disabled]="busy()" (click)="signInAgain()">Sign in again</button>
+    </div>
+  </main>
 } @else if (identity(); as client) {
   <main id="main" class="newjob">
     <div class="newjob__inner">
@@ -145,7 +152,7 @@
           class="auth__fields"
           novalidate
           (submit)="$event.preventDefault(); check(address.value, token.value)"
-          (input)="message.set('')"
+          (input)="!remaining() && message.set('')"
           aria-label="Connect to Tutti"
         >
           <div class="field">
@@ -185,9 +192,9 @@
                 [readonly]="busy()"
                 [type]="visible() ? 'text' : 'password'"
                 autocomplete="current-password"
-                (input)="tokenError.set(false)"
-                [attr.aria-invalid]="tokenError()"
-                [attr.aria-describedby]="tokenError() ? 'tok-err' : 'tok-help'"
+                (input)="tokenError.set(false); rejected.set(false)"
+                [attr.aria-invalid]="tokenError() || rejected()"
+                [attr.aria-describedby]="rejected() ? 'result' : tokenError() ? 'tok-err' : 'tok-help'"
               />
               <button
                 class="btn btn--icon input-wrap__btn"
@@ -219,11 +226,11 @@
             [class.btn--primary]="!confirmed()"
             [class.btn--success]="confirmed()"
             type="submit"
-            [disabled]="busy()"
+            [disabled]="busy() || remaining() > 0"
           >
             {{ confirmed() ? message() : busy() ? 'Checking token…' : 'Check connection' }}
           </button>
-          <p role="status" [class.visually-hidden]="confirmed()">{{ message() }}</p>
+          <p [attr.aria-live]="remaining() ? 'off' : 'polite'" id="result" role="status" [class.visually-hidden]="confirmed()">{{ message() }}</p>
         </form>
         <p class="auth__foot">
           Baton keeps your token on this device and sends it only to the Tutti address you choose.

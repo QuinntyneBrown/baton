@@ -61,3 +61,5 @@ The form keeps invalid input local and opens the workspace after verification.
 A retry deadline prevents repeated requests during the server’s cooldown.
 
 ![Behaviour — Recover from rejection — Verify a client](diagrams/sequence-recover-from-rejection.png)
+
+Use an absolute Retry-After deadline, rounded up to whole seconds. Check it both when submitting and when updating the display. Editing inputs cannot bypass the deadline. A foreground return rechecks the current identity. On active rejection remove the record and present Sign in again with no private content. A failed candidate only marks the input.

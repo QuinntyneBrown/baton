@@ -8,8 +8,9 @@ test.use({ channel: 'chrome', trace: 'off', video: 'off', screenshot: 'off' });
 const tutti = 'https://tutti.local';
 const baton = 'https://baton.local';
 
-test('L2-001.3 L2-036.3 checks two distinct identities from Baton', async ({ browser, playwright }) => {
+test('L2-001.3 L2-036.3 L2-035.4 checks two distinct identities from Baton', async ({ browser, playwright }) => {
   const owner = await playwright.request.newContext({baseURL:tutti, maxRedirects:0});
+  const revoked = new Set<string>();
   const ids = new Set<string>();
   await owner.get('/');
   const csrf = (await owner.storageState()).cookies.find(c => c.name === '__Host-Tutti-CSRF');
@@ -70,12 +71,22 @@ test('L2-001.3 L2-036.3 checks two distinct identities from Baton', async ({ bro
           headers:{Origin:'https://unlisted.invalid',Authorization:'Bearer ' + token}, maxRedirects:0
         });
         expect(denied.status()).toBe(403);
+        if (label === 'B') {
+          const removed = await owner.delete('/api/client-tokens/' + id, {headers});
+          expect(removed.ok()).toBe(true);
+          revoked.add(id);
+          await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+          await expect(page.locator('.newjob')).toHaveCount(0);
+          await page.getByRole('button',{name:'Sign in again'}).click({timeout:3000});
+          await expect(field).toHaveValue('');
+          expect(calls).toBe(3);
+        }
         expect(denied.headers()['access-control-allow-origin']).toBeUndefined();
       } finally { await context.close(); }
     }
     expect(ids.size).toBe(2);
   } finally {
-    const cleanup = await Promise.allSettled([...ids].map(async id => {
+    const cleanup = await Promise.allSettled([...ids].filter(id => !revoked.has(id)).map(async id => {
       const r = await owner.delete('/api/client-tokens/' + id,{headers});
       if (!r.ok()) throw Error('Failed to revoke test client');
     }));

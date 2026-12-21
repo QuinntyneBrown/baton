@@ -5,6 +5,7 @@ import { SessionStore, Pair } from './session-store';
 
 @Component({
   selector: 'app-root',
+  host: { '(window:focus)': 'resume()' },
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -23,7 +24,36 @@ export class App {
   protected readonly identity = signal<{ name: string; host: string } | null>(null);
   protected readonly confirmed = signal(false);
 
+  protected readonly rejected = signal(false);
+  protected readonly accessError = signal('');
+  protected readonly remaining = signal(0);
+  private deadline = 0;
+  private timer?: number;
+
+  protected resume() {
+    if (!this.identity() || this.busy() || this.restoring()) return;
+    this.identity.set(null);
+    this.restoring.set(true);
+    void this.restore();
+  }
+
+  private cooldown(header: string | null) {
+    const value = header?.trim() || '60';
+    const now = Date.now();
+    const end = /^\d+$/.test(value) ? now + Number(value) * 1000 : Date.parse(value);
+    this.deadline = Number.isFinite(end) ? end : now + 60000;
+    const tick = () => {
+      const seconds = Math.max(0, Math.ceil((this.deadline - Date.now()) / 1000));
+      this.remaining.set(seconds);
+      const clock = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+      this.message.set(seconds ? 'Too many tries. Try again in ' + clock : '0:00 — Ready to retry.');
+      if (seconds) this.timer = window.setTimeout(tick, 250);
+    };
+    tick();
+  }
+
   constructor() {
+    this.destroyRef.onDestroy(() => clearTimeout(this.timer));
     inject(PendingTasks).run(() => this.restore());
   }
 
@@ -41,7 +71,10 @@ export class App {
   }
 
   protected async check(address: string, token: string, saved?: Pair) {
-    if (this.busy()) return;
+    if (this.busy() || Date.now() < this.deadline) return;
+    clearTimeout(this.timer);
+    this.remaining.set(0);
+    this.rejected.set(false);
     const url = URL.parse(address);
     this.addressError.set(!url || !/^https:\/\/[^/@?#\\\s]+\/?$/i.test(address));
     this.tokenError.set(!/^tutti_\S{43}$/.test(token));
@@ -58,14 +91,20 @@ export class App {
         signal: AbortSignal.timeout(15000),
       });
       if (!response.ok) {
-        if (saved && response.status === 401) await this.forget();
-        this.message.set(
-          response.status === 401
-            ? 'Token rejected. Ask the owner for a new token.'
-            : response.status === 429
-              ? 'Too many requests. Try again later.'
-              : 'Tutti refused the check. Verify the token and allowed origin.',
-        );
+        if (response.status === 401) {
+          if (saved) {
+            this.identity.set(null);
+            this.accessError.set('Your token was revoked. Ask the owner for a new token.');
+            await this.forget();
+          } else {
+            this.rejected.set(true);
+            this.message.set('Token rejected. Ask the owner for a new token.');
+          }
+        } else if (response.status === 429) {
+          this.cooldown(response.headers.get('Retry-After'));
+        } else {
+          this.message.set('Tutti refused the check. Verify the token and allowed origin.');
+        }
         return;
       }
       const client = await response.json();
@@ -108,6 +147,10 @@ export class App {
       history.replaceState(null, '', '/new');
       this.identity.set({ name: client.name, host: url.host });
     } catch {
+      if (saved) {
+        this.accessError.set('Could not verify access to ' + url.host + '. Check your network or sign in again.');
+        return;
+      }
       this.message.set(
         'Could not verify ' +
           url.host +
@@ -115,6 +158,19 @@ export class App {
       );
     } finally {
       this.confirmed.set(false);
+      this.busy.set(false);
+    }
+  }
+
+  protected async signInAgain() {
+    if (this.busy()) return;
+    this.busy.set(true);
+    try {
+      await this.forget();
+      this.accessError.set('');
+    } catch {
+      this.accessError.set('Unable to clear stored access. Check browser storage.');
+    } finally {
       this.busy.set(false);
     }
   }

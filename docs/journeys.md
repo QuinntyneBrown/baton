@@ -14,7 +14,7 @@ Completion measures working, tested Angular functionality. The identity-check pr
 | 4 | Follow live progress | See the request, settings, computer, attempts, elapsed time and events. | 0% | 5 | 022, 024, 037, 042 |
 | 5 | Use a result | Read and copy text, JSON or individual result fields. | 0% | 2 | 025, 037 |
 | 6 | Resume a private session | Restore access while keeping other clients’ jobs and credentials private. | 33% | 2 | 035–037 |
-| 7 | Recover access | Resolve rejected credentials, rate limits or an unreachable host. | 0% | 1.5 | 002 |
+| 7 | Recover access | Resolve rejected credentials, rate limits or an unreachable host. | 75% | 0.5 | 002 |
 | 8 | Resume interrupted updates | Reconnect the event stream and recover missed events without duplicates. | 0% | 3 | 030, 042 |
 | 9 | Keep working offline | Edit drafts offline and choose when to send after reconnection. | 0% | 2 | 031 |
 | 10 | Investigate an unsuccessful job | Understand why a job failed or who cancelled it. | 0% | 1 | 026 |

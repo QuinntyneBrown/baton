@@ -24,15 +24,19 @@ Exercise rejection, unreachable server and Retry-After 42 with a controlled cloc
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. [Baton design system](../design-system/README.md) reviewed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. [Baton design system](../design-system/README.md) reviewed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. N/A — Existing alerts, field errors and button styles.
+- [x] 6. Detailed design written
 - [ ] 7. Acceptance tests written and passing
 - [ ] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [004](004-connect.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
+
+2026-12-20, Chrome 0.1.4. The initial tests failed on missing countdown and stale private view. npm test, build and four browser tests now pass. Controlled errors cover a 42-second countdown, manual retry, unreachable host, 401 field errors and rejected restore. Live revocation of B locks the page on focus and Sign in again clears the record.
+
+Release blocker for 005, 008 and 042: Tutti ClientAuthentication returns 401 and 429 before WebOriginCheck adds CORS headers. Chrome cannot distinguish these from a network failure. A saved check offers sign-in without asserting revocation, retaining the pair until explicit removal. Verify readable 401 and exposed Retry-After from an allowed origin after Tutti support lands. Do not loosen origin checks or proxy tokens. Roll back to the prior static build if needed.

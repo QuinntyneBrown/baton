@@ -38,8 +38,41 @@ test('L2-035.1 L2-002.1 L2-035.2 guards entry and rejected restore', async ({ pa
   await expect(page.locator('.newjob')).toHaveCount(0);
   gate.resolve();
   await expect(page).toHaveURL(/\/connect$/);
+  await expect(page.getByRole('alert')).toContainText('revoked');
+  await page.getByRole('button', {name:'Sign in again'}).click();
   await expect(page.locator('#tok')).toHaveValue('');
   await page.reload();
   await expect(page.locator('#tok')).toBeVisible();
   expect(calls).toBe(2);
+});
+
+test('L2-002.2 L2-002.3 L2-002.4 limits retries and never saves failures', async ({page}) => {
+  let calls = 0;
+  await page.route('https://tutti.local/api/client', route => {
+    if (++calls === 1) return route.fulfill({status:429,headers:{'Retry-After':'42','Access-Control-Expose-Headers':'Retry-After'}});
+    if (calls === 2) return route.abort();
+    return route.fulfill({status:401});
+  });
+  await page.goto('/connect');
+  await page.clock.install();
+  const submit = page.locator('[type=submit]');
+  await page.locator('#tok').fill('tutti_' + 'x'.repeat(43));
+  await submit.click();
+  await expect(page.getByRole('status')).toContainText('0:42');
+  await page.clock.fastForward(41000);
+  await expect(submit).toBeDisabled();
+  await page.locator('form').evaluate(form => (form as HTMLFormElement).requestSubmit());
+  expect(calls).toBe(1);
+  await page.clock.fastForward(1000);
+  await expect(page.getByRole('status')).toContainText('0:00');
+  await expect(submit).toBeEnabled();
+  expect(calls).toBe(1);
+  await submit.click();
+  await expect(page.getByRole('status')).toContainText('tutti.local');
+  await submit.click();
+  await expect(page.locator('#tok')).toHaveAttribute('aria-invalid','true');
+  await expect(page.getByRole('status')).toContainText('new token');
+  await page.reload();
+  await expect(page.locator('#tok')).toHaveValue('');
+  expect(calls).toBe(3);
 });
