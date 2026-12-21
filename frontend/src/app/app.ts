@@ -97,6 +97,7 @@ export class App {
   }
 
   protected go(path: string) {
+    this.jobs.draft.stopVoice?.();
     this.menuOpen.set(false);
     if (!this.identity()) return this.connect();
     if (this.path() !== path) history.pushState(null, '', path);
@@ -156,6 +157,7 @@ export class App {
   }
 
   protected onBack() {
+    this.jobs.draft.stopVoice?.();
     this.path.set(location.pathname);
     if (!this.identity() && !this.restoring()) this.connect();
   }
@@ -174,6 +176,7 @@ export class App {
   }
 
   protected async signOut() {
+    this.jobs.draft.stopVoice?.();
     if (this.signingOut()) return;
     this.signingOut.set(true);
     this.cleanupError.set('');

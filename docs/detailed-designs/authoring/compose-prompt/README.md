@@ -74,3 +74,7 @@ Invalidating the run protects subsequent edits from late results.
 ## Keyboard implementation
 
 A shared Angular composer uses a native textarea and stores an optional title override separately. Undefined follows the first line. An empty override stays empty. The key handler leaves composing events and Shift+Enter to the browser.
+
+## Browser recognition
+
+Feature-detect SpeechRecognition and webkitSpeechRecognition. First use requires a disclosure and Start action. Hold one recognizer per mounted editor, accept each final index once, and invalidate listeners before abort. Use native selection offsets and restore the caret after input.

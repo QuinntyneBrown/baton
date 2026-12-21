@@ -95,6 +95,8 @@ export class Draft {
       requiredCapabilities: this.capabilities(),
     };
   }
+  disclosed = false;
+  stopVoice?: () => void;
   revision = 0;
 
   edit() {

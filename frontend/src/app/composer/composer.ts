@@ -1,3 +1,4 @@
+import { Voice } from './voice';
 import { guid, Jobs } from '../jobs';
 import { Component, inject, output, computed, input, signal } from '@angular/core';
 import { BatonComposer, BatonStarter } from '../../../projects/components/directives';
@@ -5,6 +6,7 @@ import { Client } from '../connection/connection';
 
 @Component({
   selector: 'app-composer',
+  host: { '(window:keydown.escape)': 'voice.stop()', '(window:pagehide)': 'voice.stop()' },
   imports: [BatonComposer, BatonStarter],
   templateUrl: './composer.html',
   styleUrl: './composer.scss',
@@ -21,6 +23,10 @@ export class Composer {
   readonly open = output<string>();
   protected readonly jobs = inject(Jobs);
   readonly draft = this.jobs.draft;
+  readonly voice = new Voice(this.draft);
+  ngOnDestroy() {
+    this.voice.stop();
+  }
   readonly after = input('');
   readonly dependencyError = signal('');
   readonly dependencies = computed(() => [
@@ -87,6 +93,7 @@ export class Composer {
     if (!event.repeat) this.send();
   }
   async send() {
+    this.voice.stop();
     const draft = this.draft;
     if (draft.pending() || this.jobs.offline()) return;
     this.attempted.set(true);

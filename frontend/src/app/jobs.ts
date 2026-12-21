@@ -133,6 +133,7 @@ export class Jobs {
     this.session = { generation, id, cancel: new AbortController(), reject };
   }
   clear() {
+    this.draft.stopVoice?.();
     clearInterval(this.timer);
     clearTimeout(this.dismiss);
     this.offline.set(false);

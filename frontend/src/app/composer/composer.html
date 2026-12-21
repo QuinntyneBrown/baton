@@ -297,6 +297,36 @@
         </div>
       </section>
     }
+    @if (voice.busy()) {
+      <div class="voicebar" role="status">
+        <span class="voicebar__label">{{
+          voice.listening() ? 'Listening…' : 'Starting microphone…'
+        }}</span>
+        <button class="btn" (click)="voice.stop()">Stop dictation</button>
+      </div>
+    }
+    @if (voice.error()) {
+      <div class="notice" role="alert">
+        {{ voice.error() }}
+        <button class="btn" (click)="voice.start(editor, disclosure)">Try again</button>
+      </div>
+    }
+    <dialog #disclosure class="kit-dialog dialog__panel" aria-labelledby="disclosure">
+      <div class="dialog__header"><h2 id="disclosure">Dictate your prompt?</h2></div>
+      <div class="dialog__body">
+        Your browser may process audio outside this device. Baton sends no audio to Tutti. Only the
+        text you choose to submit is sent.
+      </div>
+      <div class="dialog__footer">
+        <button class="btn" (click)="disclosure.close()">Cancel</button>
+        <button
+          class="btn btn--primary"
+          (click)="disclosure.close(); voice.start(editor, disclosure, true)"
+        >
+          Start dictation
+        </button>
+      </div>
+    </dialog>
     <div class="composer__bar">
       <div class="composer__kind">
         <select aria-label="Job kind" #quick (change)="kind.set(quick.value)">
@@ -319,6 +349,17 @@
           {{ draft.url().trim().split('/').pop() }}{{ draft.ref() ? ' @ ' + draft.ref() : '' }}
         </button>
       }
+      <button
+        class="btn btn--icon"
+        aria-label="Dictate"
+        [disabled]="voice.busy()"
+        (click)="voice.start(editor, disclosure)"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="9" y="2" width="6" height="13" rx="3" />
+          <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3" />
+        </svg>
+      </button>
       <div class="composer__send">
         <span class="composer__count">{{ count() }} / 65,536</span>
         <button
