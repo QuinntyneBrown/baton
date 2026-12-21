@@ -10,12 +10,14 @@ import {
   BatonFormLayout,
 } from '../../projects/components/directives';
 import { ThemeToggle } from '../../projects/components/theme-toggle/theme-toggle';
+import { Connection, Client } from './connection/connection';
 import { SignOut } from './sign-out/sign-out';
 import { SessionStore, Pair } from './session-store';
 
 @Component({
   selector: 'app-root',
   imports: [
+    Connection,
     SignOut,
     ThemeToggle,
     BrandMark,
@@ -46,7 +48,33 @@ export class App {
   private readonly destroyRef = inject(DestroyRef);
   private generation = 0;
   protected readonly restoring = signal(true);
-  protected readonly identity = signal<{ name: string; host: string } | null>(null);
+  protected readonly identity = signal<Client | null>(null);
+  protected readonly path = signal(location.pathname);
+  protected readonly status = signal('Connected');
+  protected readonly checked = signal(0);
+
+  protected navigate(event: MouseEvent, path: string) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (this.path() !== path) history.pushState(null, '', path);
+    this.path.set(path);
+  }
+
+  protected async recheck() {
+    if (!this.identity() || this.busy() || this.status() === 'Checking') return;
+    const generation = this.generation;
+    this.status.set('Checking');
+    try {
+      const record = await this.store.read();
+      if (record.generation !== generation || !record.pair || !this.identity()) return;
+      await this.check(record.pair.origin, record.pair.token, record.pair);
+    } finally {
+      if (generation === this.generation) {
+        this.checked.set(Date.now());
+        if (this.status() === 'Checking') this.status.set('Unreachable');
+      }
+    }
+  }
   protected readonly confirmed = signal(false);
 
   protected readonly rejected = signal(false);
@@ -71,6 +99,7 @@ export class App {
   }
 
   protected onBack() {
+    this.path.set(location.pathname);
     if (!this.identity() && !this.restoring()) history.replaceState(null, '', '/connect');
   }
 
@@ -103,9 +132,7 @@ export class App {
   protected resume() {
     if (!navigator.onLine || document.querySelector('app-sign-out dialog[open]')) return;
     if (this.signingOut() || !this.identity() || this.busy() || this.restoring()) return;
-    this.identity.set(null);
-    this.restoring.set(true);
-    void this.restore();
+    void this.recheck();
   }
 
   private cooldown(header: string | null) {
@@ -177,6 +204,7 @@ export class App {
         if (response.status === 401) {
           if (saved) {
             this.identity.set(null);
+            history.replaceState(null, '', '/connect');
             this.accessError.set('Your token was revoked. Ask the owner for a new token.');
             await this.forget();
           } else {
@@ -202,6 +230,8 @@ export class App {
         return;
       }
       if (saved && saved.id !== client.id) {
+        this.identity.set(null);
+        history.replaceState(null, '', '/connect');
         await this.forget();
         this.message.set('Client identity changed. Sign in again.');
         return;
@@ -233,10 +263,17 @@ export class App {
         this.message.set('Enable site storage to connect on this device.');
         return;
       }
-      history.replaceState(null, '', '/new');
-      this.identity.set({ name: client.name, host: url.host });
+      if (!this.identity()) {
+        const destination = saved && location.pathname === '/connection' ? '/connection' : '/new';
+        history.replaceState(null, '', destination);
+        this.path.set(destination);
+      }
+      this.status.set('Connected');
+      this.checked.set(Date.now());
+      this.identity.set({ id: client.id, name: client.name, host: url.host, origin: url.origin });
     } catch {
       if (signal.aborted) return;
+      if (saved && this.identity()) return;
       if (saved) {
         this.accessError.set(
           'Could not verify access to ' + url.host + '. Check your network or sign in again.',

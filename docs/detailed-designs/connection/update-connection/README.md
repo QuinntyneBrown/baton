@@ -67,3 +67,5 @@ The editor checks the same client at the confirmed origin.
 Successful replacement clears the old client before loading new jobs.
 
 ![Behaviour — Replace token — Update the connection](diagrams/sequence-replace-token.png)
+
+The settings view accepts a public identity projection without credentials and emits a check action. Resolve the saved pair for the current generation only. A single check updates a shared status and timestamp without dismantling the page. A transport failure retains the last verified identity. A different ID or explicit 401 invalidates the session. Notifications stay disabled until issue 032.

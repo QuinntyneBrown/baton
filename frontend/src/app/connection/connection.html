@@ -1,0 +1,61 @@
+<main id="main" class="page page--form">
+  <h1 class="page-title">Connection</h1>
+  <section class="who" aria-label="Signed in as">
+    <span class="avatar avatar--lg" aria-hidden="true">{{ client().name.slice(0, 1) }}</span>
+    <div class="who__body">
+      <p class="text-caption text-muted">Signed in as</p>
+      <p class="who__name">{{ client().name }}</p>
+      <p class="who__id">{{ client().id }}</p>
+    </div>
+    <span
+      role="status"
+      class="status"
+      [class.status--connected]="status() === 'Connected'"
+      [class.status--unreachable]="status() === 'Unreachable'"
+    >
+      <span class="status__dot" aria-hidden="true"></span>{{ status() }}
+    </span>
+  </section>
+  <dl class="settings">
+    <div>
+      <dt>Address</dt>
+      <dd class="mono">{{ client().origin }}</dd>
+    </div>
+    <div>
+      <dt>Client token</dt>
+      <dd class="mono" aria-label="Masked token">tutti_••••••••••••</dd>
+    </div>
+    <div>
+      <dt>Last checked</dt>
+      <dd>{{ checked() | date: 'medium' }}</dd>
+      <button
+        class="btn btn--sm btn--ghost"
+        [disabled]="status() === 'Checking'"
+        (click)="check.emit()"
+      >
+        Check
+      </button>
+    </div>
+  </dl>
+  <section class="section" aria-labelledby="device">
+    <h2 class="section__title" id="device">On this device</h2>
+    <div class="pref">
+      <p class="pref__label" id="notify">Notify me when a job finishes</p>
+      <button
+        type="button"
+        class="switch"
+        role="switch"
+        aria-checked="false"
+        aria-labelledby="notify"
+        disabled
+      ></button>
+    </div>
+  </section>
+  <ng-content />
+  <p class="signout-help">
+    Your jobs stay in Tutti. Sign back in with the same token to see them again.
+  </p>
+  <footer class="appfoot">
+    <span class="lockup"><baton-brand-mark />Baton {{ version }}</span>
+  </footer>
+</main>

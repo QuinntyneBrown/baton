@@ -79,17 +79,23 @@ test('L2-001.3 L2-036.3 L2-035.4 checks two distinct identities from Baton', asy
         });
         expect(denied.status()).toBe(403);
         if (label === 'A') {
+          await page.getByRole('link', { name: /Connection/ }).click();
+          await expect(page.locator('main')).toContainText(id);
+          const recheck = page.waitForResponse(endpoint);
+          await page.getByRole('button', { name: 'Check', exact: true }).click();
+          expect((await recheck).status()).toBe(200);
+          await expect(page.locator('main .status')).toHaveText('Connected');
           await page.getByRole('button', { name: 'Sign out and forget token' }).click();
           await context.setOffline(true);
           await page
             .getByRole('dialog')
             .getByRole('button', { name: 'Sign out', exact: true })
             .click();
-          await expect(page.getByRole('status')).toContainText('Signed out');
+          await expect(page.locator('#result')).toContainText('Signed out');
           await context.setOffline(false);
           await page.reload();
           await expect(field).toHaveValue('');
-          expect(calls).toBe(2);
+          expect(calls).toBe(3);
         }
         if (label === 'B') {
           const removed = await owner.delete('/api/client-tokens/' + id, { headers });

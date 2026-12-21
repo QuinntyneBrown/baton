@@ -1,0 +1,18 @@
+.who__body {
+  overflow-wrap: anywhere;
+}
+.settings dd {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 36rem) {
+  .who {
+    flex-wrap: wrap;
+  }
+  .who__body {
+    flex-basis: 60%;
+  }
+  .settings dt {
+    width: 100%;
+  }
+}
