@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-024, L2-036, L2-037, L2-008, L2-025, L2-030, L2-014
+// Traces to: L2-024, L2-036, L2-037, L2-008, L2-025, L2-030, L2-014, L2-023, L2-015
 // Description: Follow authenticated execution updates.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -194,4 +194,64 @@ test('L2-014.3 L2-014.4 reassigns in place and stops on failure', async ({ page 
   await expect(page.locator('main')).toContainText('Second · Attempt 2');
   await expect(page.locator('.log__text')).toHaveText(['Running', 'Running', 'Failed']);
   expect(posts).toBe(0);
+});
+
+test('L2-023.1 L2-023.2 L2-023.3 L2-015.4 explains waiting and preserves the log on start', async ({
+  page,
+}) => {
+  await page.waitForURL('/new');
+  const parent = 'facade00' + jobId.slice(8);
+  let status = 'Blocked';
+  await page.route('https://tutti.local/api/jobs?*', (r) =>
+    r.fulfill({
+      json: {
+        items: [
+          {
+            jobId: parent,
+            status: 'Failed',
+            title: 'Build first',
+            node: 'Mac',
+            createdAt: job.startedAt,
+          },
+        ],
+      },
+    }),
+  );
+  await page.route(api, (r) =>
+    r.fulfill({
+      json: {
+        ...job,
+        status,
+        waiting: { message: 'All computers busy' },
+        draft: { ...job.draft, dependsOn: [parent] },
+      },
+    }),
+  );
+  const gate = Promise.withResolvers<void>();
+  await page.route(api + '/events', async (r) => {
+    await gate.promise;
+    const body = ['Queued', 'Running']
+      .map(
+        (status, i) =>
+          'id: ' + i + '-0-0\nevent: status\ndata: ' + JSON.stringify({ jobId, status }) + '\n\n',
+      )
+      .join('');
+    await r.fulfill({ contentType: 'text/event-stream', body });
+  });
+  await page.goto('/jobs/' + jobId);
+  const main = page.locator('main');
+  const link = main.getByRole('link', { name: /Build first/ });
+  await expect(link).toHaveAttribute('href', '/jobs/' + parent, { timeout: 2000 });
+  await expect(link).toContainText('facade00');
+  await expect(link).toContainText('Mac');
+  await expect(main).toContainText('cannot start');
+  status = 'Queued';
+  await page.reload();
+  await expect(main).toContainText('Waiting for a computer');
+  await expect(main).toContainText('All computers busy');
+  await expect(page.getByRole('progressbar')).toHaveCount(0);
+  status = 'Running';
+  gate.resolve();
+  await expect(main.locator('.log__text')).toHaveText(['Queued', 'Running']);
+  await expect(main).not.toContainText('Waiting for a computer');
 });

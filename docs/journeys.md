@@ -23,8 +23,8 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 13 | Choose where work runs | Set title, kind, repository URL, optional ref, required capabilities and branch pushing. | 100% | 0 | 012–013 |
 | 14 | Navigate the workspace | Open recent jobs, history, settings or direct links and recover invalid links. | 100% | 0 | 007–008, 041 |
 | 15 | Find past work | Browse counts, search titles or full IDs by status, or retry loading history. | 100% | 0 | 019–021, 041 |
-| 16 | Explain a delay | Identify queue conditions and dependencies blocking execution. | 0% | 1 | 023 |
-| 17 | Chain jobs | Choose up to 32 prerequisites or submit a follow-up from a thread. | 80% | 0.4 | 015 |
+| 16 | Explain a delay | Identify queue conditions and linked prerequisites blocking execution. | 100% | 0 | 023 |
+| 17 | Chain jobs | Choose up to 32 prerequisites or submit a follow-up from a thread. | 100% | 0 | 015 |
 | 18 | Control scheduling | Set priority, time limits and total attempts after computer loss. | 100% | 0 | 014 |
 | 19 | Specify output and deduplication | Choose text or schema-checked JSON and reuse unfinished jobs of the same kind by key. | 100% | 0 | 016, 018 |
 | 20 | Sign out locally | Clear device access while keeping jobs available in Tutti. | 100% | 0 | 006, 035 |

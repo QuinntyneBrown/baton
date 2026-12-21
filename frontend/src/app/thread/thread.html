@@ -51,11 +51,45 @@
         </div>
       </dl>
     </section>
+    @if (item.status === 'Queued') {
+      <section class="notice">
+        <h2>Waiting for a computer</h2>
+        @if (item.waiting?.message) {
+          <p>{{ item.waiting?.message }}</p>
+        }
+      </section>
+    }
+    @if (item.status === 'Blocked' || item.reason?.startsWith('dependency-failed:')) {
+      <section class="notice">
+        <h2>Prerequisites</h2>
+        @if (unmet()) {
+          <p>This job cannot start because a prerequisite failed or was cancelled.</p>
+        } @else {
+          <p>All prerequisites must succeed before execution starts.</p>
+        }
+        <ul>
+          @for (row of prerequisites(); track $index) {
+            <li>
+              @if (row) {
+                <a [href]="'/jobs/' + row.jobId"
+                  >{{ row.title }} · {{ row.jobId.slice(0, 8) }} · {{ row.status }}
+                  {{ row.node || '' }}</a
+                >
+              } @else {
+                {{ jobs.state() === 'ready' ? 'Job unavailable' : 'Checking prerequisite…' }}
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
     <section aria-label="Execution">
-      <p>
-        {{ item.nodeName || 'Awaiting computer' }} · Attempt
-        {{ item.attempt ?? (item.attemptCount ?? 0) + 1 }}
-      </p>
+      @if (item.status !== 'Queued' && item.status !== 'Blocked') {
+        <p>
+          {{ item.nodeName || 'Awaiting computer' }} · Attempt
+          {{ item.attempt ?? (item.attemptCount ?? 0) + 1 }}
+        </p>
+      }
       @if (clock(); as usage) {
         <p>
           {{ usage.label }}

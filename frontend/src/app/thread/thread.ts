@@ -6,6 +6,8 @@ export interface Job {
   jobId: string;
   client?: { id: string };
   status: string;
+  waiting?: { message: string };
+  reason?: string;
   nodeName?: string;
   attempt?: number;
   attemptCount?: number;
@@ -20,6 +22,7 @@ export interface Job {
     priority: string;
     timeLimitSeconds?: number;
     requiredCapabilities?: string[];
+    dependsOn?: string[];
     pushBranch?: boolean;
     repository?: { url: string; ref?: string };
   };
@@ -38,6 +41,17 @@ export class Thread {
     const job = this.job();
     return job && active(job) ? job.jobId.toLowerCase() : '';
   });
+  protected readonly prerequisites = computed(() => {
+    const ids = this.job()?.draft.dependsOn ?? [];
+    return ids.map((id) =>
+      this.jobs.rows().find((row) => row.jobId.toLowerCase() === id.toLowerCase()),
+    );
+  });
+  protected readonly unmet = computed(
+    () =>
+      this.job()?.reason?.startsWith('dependency-failed:') ||
+      this.prerequisites().some((row) => row && ['Failed', 'Cancelled'].includes(row.status)),
+  );
   protected readonly state = signal<'loading' | 'unavailable' | 'error' | 'ready'>('loading');
   protected readonly copyStatus = signal('');
   protected readonly retry = signal(0);
@@ -210,6 +224,8 @@ export class Thread {
             const next = {
               ...previous,
               status: text,
+              waiting: event.waiting,
+              reason: event.reason,
               startedAt:
                 text === 'Running' &&
                 (previous.status !== 'Running' ||

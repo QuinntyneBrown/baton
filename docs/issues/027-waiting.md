@@ -1,6 +1,6 @@
 # 027 — Explain queued and blocked work
 
-**Status:** Open · **Type:** Slice · **Journey:** J16 · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** J16 · **Effort:** 2 days
 
 ## Goal
 
@@ -24,15 +24,17 @@ Exercise busy worker and blocked fixtures. Show linked titles, short IDs, comput
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. [Baton design system](../design-system/README.md) reviewed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and passing
-- [ ] 8. Requirement statuses, journeys and this issue's status updated
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. [Baton design system](../design-system/README.md) reviewed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. N/A — Reuse the existing design system styles and tokens.
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and passing
+- [x] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [026](026-dependencies.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
+
+Chrome 0.1.28. Missing prerequisite link failed first. npm test, production build and three waiting, clock and reassignment cases passed. Verified permitted links, failed dependency explanation and preserved queue events. Restore prior wwwroot to roll back.

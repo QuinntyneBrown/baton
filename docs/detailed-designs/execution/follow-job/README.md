@@ -71,3 +71,7 @@ The log updates independently of the one-second running clock.
 ## Snapshot handoff
 
 After verifying ownership, subscribe with the same session and route abort signal. Tutti sends its current state on subscription. Use stream IDs to reject repeats and refresh authoritative timing on transitions. Clock calculations use the current attempt start. Cancel the reader after terminal status or route teardown.
+
+## Waiting for prerequisites
+
+Resolve dependsOn against authorized summaries. Keep unknown IDs unavailable. Detect dependency-failed from the final reason as well as failed and cancelled indexed prerequisites. Prefer the waiting message from a status event and preserve the event log across transitions.
