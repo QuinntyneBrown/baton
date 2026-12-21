@@ -36,7 +36,7 @@ export function review(spec, files, gaps) {
 
 if (resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const read = p => readFileSync(p,'utf8');
-  const tests = globSync(['frontend/src/**/*.spec.ts','tools/**/*.test.mjs','frontend/e2e/**/*.spec.ts']);
+  const tests = globSync(['frontend/src/**/*.spec.ts','tools/**/*.test.mjs','frontend/e2e/**/*.spec.ts','frontend/benchmarks/**/*.spec.ts']);
   const gaps = process.argv.includes('--release') ? [] : JSON.parse(read('tools/uncovered.json'));
   const cases = review(read('docs/specs/L2.md'), Object.fromEntries(tests.map(p => [p,read(p)])), gaps);
   const states = JSON.parse(read('docs/mocks/manifest.json')).screens.filter(s => s.id !== 'brand')

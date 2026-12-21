@@ -68,3 +68,7 @@ Full-list totals remain independent of the visible subset.
 ## Filter state
 
 Keep the selected status and search query on the history view across list updates. Use the selected status total as the denominator. Left, Right, Home and End move focus and selection together.
+
+## Interaction measurement
+
+Warm a production Chromium tab with five pages of 200 jobs. Alternate narrow and broad searches and navigate from a populated workspace between New job and Connection. Use a second animation frame after the input to include rendering, check the resulting content, and take sorted sample 95 of 100. Search and counts must always use the complete collection even when only a prefix of matches is displayed.
