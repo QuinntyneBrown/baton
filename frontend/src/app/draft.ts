@@ -62,10 +62,21 @@ export class Draft {
     this.capability.set('');
     return true;
   }
+  readonly json = signal(false);
+  readonly schema = signal('');
+  readonly parsedSchema = computed(() => {
+    try {
+      const value = JSON.parse(this.schema());
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
+    } catch {
+      return null;
+    }
+  });
   payload() {
     const url = this.url().trim();
     return {
       prompt: this.prompt(),
+      output: this.json() ? { format: 'json', schema: this.parsedSchema() } : { format: 'text' },
       priority: this.priority(),
       maxAttempts: Number(this.attempts()),
       timeLimitSeconds: Number(this.minutes()) * 60,
@@ -85,6 +96,8 @@ export class Draft {
   reset() {
     this.edit();
     this.prompt.set('');
+    this.json.set(false);
+    this.schema.set('');
     this.repository('');
     this.priority.set('normal');
     this.minutes.set('45');

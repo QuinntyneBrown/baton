@@ -200,6 +200,39 @@
               Enter 1 to 5 whole attempts, including the first. Retries apply after computer loss.
             </p>
           </div>
+          <div class="field span-2">
+            <span class="field__label">Output</span>
+            <div class="segmented" role="group" aria-label="Output format">
+              <button
+                [attr.aria-pressed]="!draft.json()"
+                (click)="draft.edit(); draft.json.set(false)"
+              >
+                Text
+              </button>
+              <button
+                [attr.aria-pressed]="draft.json()"
+                (click)="draft.edit(); draft.json.set(true)"
+              >
+                JSON with schema
+              </button>
+            </div>
+            @if (draft.json()) {
+              <label for="schema">JSON schema</label>
+              <textarea
+                class="input input--mono"
+                rows="6"
+                id="schema"
+                #schema
+                [value]="draft.schema()"
+                (input)="draft.schema.set(schema.value)"
+                [attr.aria-invalid]="attempted() && !draft.parsedSchema()"
+                aria-describedby="schema-hint"
+              ></textarea>
+              <p id="schema-hint" [class.composer__error]="attempted() && !draft.parsedSchema()">
+                Enter a valid JSON Schema object.
+              </p>
+            }
+          </div>
         </div>
       </section>
     }

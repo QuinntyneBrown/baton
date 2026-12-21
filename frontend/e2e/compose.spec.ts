@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-009, L2-012, L2-017, L2-041, L2-018, L2-013, L2-014
+// Traces to: L2-009, L2-012, L2-017, L2-041, L2-018, L2-013, L2-014, L2-016, L2-025, L2-037
 // Description: Compose a job using keyboard or starters.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -252,7 +252,63 @@ test('L2-014.1 L2-014.2 L2-017.3 L2-017.4 validates limits and maps scheduling',
     await minutes.fill(n === 1 ? '1' : '240');
     await page.getByLabel('Priority').selectOption(['low', 'normal', 'high'][n % 3]);
     await prompt.press('Enter');
-    await expect(page.getByText('Try again.', {exact:true})).toBeVisible();
+    await expect(page.getByText('Try again.', { exact: true })).toBeVisible();
   }
   expect(posted).toBe(5);
+});
+
+test('L2-016.1 L2-016.2 L2-016.3 L2-025.2 L2-037.3 validates schemas and copies confirmed JSON', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const prompt = page.locator('.composer__text');
+  await prompt.fill('Return JSON');
+  await page.getByRole('button', { name: 'Options' }).click();
+  const json = page.getByRole('button', { name: 'JSON with schema' });
+  await json.click({ timeout: 2000 });
+  const schema = page.getByLabel('JSON schema', { exact: true });
+  const output = { answer: 42, nested: ['<img>'] };
+  const bodies: any[] = [];
+  let invalid = false;
+  await page.route('https://tutti.local/api/jobs', async (r) => {
+    bodies.push(r.request().postDataJSON());
+    if (bodies.length === 1)
+      return r.fulfill({ status: 400, json: { errors: { prompt: ['Pick JSON.'] } } });
+    return r.fulfill({ status: 202, json: { jobId } });
+  });
+  await page.route('https://tutti.local/api/jobs/' + jobId, (r) =>
+    r.fulfill({
+      json: {
+        jobId,
+        draft: bodies[1],
+        status: 'Succeeded',
+        result: { summary: 'Kept summary', output: invalid ? '{broken' : output },
+      },
+    }),
+  );
+  for (const value of ['', '{', '[]']) {
+    await schema.fill(value);
+    await prompt.press('Enter');
+    await expect(schema).toHaveAttribute('aria-invalid', 'true');
+  }
+  expect(bodies).toHaveLength(0);
+  await schema.fill('{"type":"object"}');
+  await page.getByRole('button', { name: 'Text', exact: true }).click();
+  await prompt.press('Enter');
+  await expect(page.getByText('Pick JSON.')).toBeVisible();
+  expect(bodies[0].output).toEqual({ format: 'text' });
+  await json.click();
+  await prompt.press('Enter');
+  await expect(page.locator('.output')).toContainText('matched the schema');
+  expect(bodies[1].output).toEqual({ format: 'json', schema: { type: 'object' } });
+  await page.getByText('Copy JSON').click();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe(JSON.stringify(output, null, 2));
+  invalid = true;
+  await page.reload();
+  await expect(page.locator('.output')).toContainText('Kept summary');
+  await expect(page.locator('.output')).not.toContainText('matched the schema');
+  await expect(page.locator('.output [role=alert]')).toBeVisible();
 });

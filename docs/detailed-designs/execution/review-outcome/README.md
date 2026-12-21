@@ -72,3 +72,7 @@ Send again stages an independent draft for review.
 ## Completed text jobs
 
 Read result.summary and result.output independently from the terminal snapshot or stream. Use preformatted text and native clipboard writes. Calculate duration from completedAt and startedAt. Retain the original string even if copying is denied.
+
+## Structured results
+
+Tutti JobWorker fails schema mismatches. Treat a successful job with a JSON schema and an output value without output errors as confirmation. Preserve the summary on absent output or contradictory shape. The output is a JSON value already decoded by the HTTP client. Format it once for both display and copying.

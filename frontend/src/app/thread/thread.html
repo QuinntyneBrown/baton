@@ -102,7 +102,17 @@
           <p class="output__summary">{{ summary }}</p>
           <button class="btn btn--sm" (click)="copy(summary)">Copy summary</button>
         }
-        @if (text() !== null) {
+        @if (structured(); as json) {
+          @if (json.valid) {
+            <p>Output matched the schema you sent.</p>
+          } @else {
+            <p role="alert">Couldn’t confirm the JSON result. Check the output and schema.</p>
+          }
+          @if (json.data) {
+            <pre [textContent]="json.data"></pre>
+            <button class="btn btn--sm" (click)="copy(json.data)">Copy JSON</button>
+          }
+        } @else if (text() !== null) {
           <pre [textContent]="text()"></pre>
           <button class="btn btn--sm" (click)="copy(text()!)">Copy output</button>
         }

@@ -40,6 +40,8 @@ export class Composer {
     if (!this.draft.validMinutes()) errors.push({ id: 'minutes', label: 'Time limit' });
     if (!this.draft.validAttempts()) errors.push({ id: 'attempts', label: 'Attempts' });
     if (!this.draft.validRepo()) errors.push({ id: 'repo', label: 'Repository' });
+    if (this.draft.json() && !this.draft.parsedSchema())
+      errors.push({ id: 'schema', label: 'JSON schema' });
     return errors;
   });
   focus(id: string) {

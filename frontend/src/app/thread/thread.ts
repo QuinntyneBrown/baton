@@ -11,8 +11,9 @@ export interface Job {
   attemptCount?: number;
   startedAt?: string;
   completedAt?: string;
-  result?: { summary?: string; output?: unknown };
+  result?: { summary?: string; output?: unknown; outputErrors?: unknown[] };
   draft: {
+    output?: { format: string; schema?: { type?: string } };
     title: string;
     prompt: string;
     kind: string;
@@ -95,6 +96,23 @@ export class Thread {
     }
   }
 
+  protected readonly structured = computed(() => {
+    const job = this.job();
+    const spec = job?.draft.output;
+    if (spec?.format?.toLowerCase() !== 'json') return null;
+    const value = job?.result?.output;
+    const type = value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
+    const required = spec.schema?.type;
+    const matches =
+      !required ||
+      required === type ||
+      (Array.isArray(required) && required.includes(type)) ||
+      (required === 'integer' && Number.isInteger(value));
+    return {
+      valid: value !== undefined && !!spec.schema && matches && !job?.result?.outputErrors?.length,
+      data: JSON.stringify(value, null, 2),
+    };
+  });
   protected readonly text = computed(() => {
     const value = this.job()?.result?.output;
     return typeof value === 'string' ? value : null;

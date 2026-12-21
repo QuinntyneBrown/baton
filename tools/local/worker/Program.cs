@@ -26,9 +26,11 @@ try
     node.Services.GetRequiredService<FakeEnvironment>().Variables["PATH"] = root;
     await node.StartAsync();
     await node.Services.GetRequiredService<AgentRegistry>().ProbeAllAsync(CancellationToken.None);
-    node.Services.GetRequiredService<FakeAgentRunner>().Streaming = async (_, write, ct) => {
+    node.Services.GetRequiredService<FakeAgentRunner>().Streaming = async (request, write, ct) => {
         await write("Working");
         await Task.Delay(1500, ct);
+        if (request.Arguments.Any(arg => arg.Contains("Write exactly one JSON value")))
+            await File.WriteAllTextAsync(request.Environment!["TUTTI_OUTPUT_FILE"]!, """{"answer":42}""", ct);
         await write("done");
         return new AgentRunResult(0, false);
     };

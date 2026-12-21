@@ -12,7 +12,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 2 | Write a prompt | Start from a suggestion or edit multiline instructions and check the destination. | 100% | 0 | 009, 041 |
 | 3 | Submit a job | Correct draft errors, send once, preserve later edits and open the accepted job. | 100% | 0 | 017–018, 041 |
 | 4 | Follow live progress | See the request, settings, computer, attempts, elapsed time and ordered events. | 70% | 1.8 | 022, 024, 037, 042 |
-| 5 | Use a result | Read and copy multiline text, JSON or individual result fields. | 60% | 0.8 | 025, 037 |
+| 5 | Use a result | Read and copy multiline text, JSON or individual result fields. | 100% | 0 | 025, 037 |
 | 6 | Resume a private session | Restore access while keeping other clients’ jobs and credentials private. | 50% | 1.5 | 035–037 |
 | 7 | Recover access | Resolve rejected credentials, rate limits or an unreachable host. | 100% | 0 | 002 |
 | 8 | Resume interrupted updates | Reconnect the event stream and replay missed events by cursor without duplicates. | 100% | 0 | 030, 042 |
@@ -26,7 +26,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 16 | Explain a delay | Identify queue conditions and dependencies blocking execution. | 0% | 1 | 023 |
 | 17 | Chain jobs | Choose prerequisite jobs or submit a follow-up from a thread. | 0% | 2 | 015 |
 | 18 | Control scheduling | Set priority, time limits and total attempts after computer loss. | 100% | 0 | 014 |
-| 19 | Specify output and deduplication | Choose a result format and reuse matching jobs by key. | 0% | 1 | 016, 018 |
+| 19 | Specify output and deduplication | Choose text or schema-checked JSON and reuse matching jobs by key. | 60% | 0.4 | 016, 018 |
 | 20 | Sign out locally | Clear device access while keeping jobs available in Tutti. | 100% | 0 | 006, 035 |
 | 21 | Use accessible controls | Navigate by keyboard and hear status changes through assistive technology. | 10% | 1.8 | 040 |
 | 22 | Work across screen sizes | Use the workspace on phones, tablets and desktops. | 10% | 1.8 | 038 |

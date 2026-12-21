@@ -50,7 +50,9 @@ try {
     (request, response) => {
       if (request.method === "GET" && request.url.endsWith("/events")) {
         stream = response;
-        response.on("pipe",source=>response.on("close",()=>source.destroy()));
+        response.on("pipe", (source) =>
+          response.on("close", () => source.destroy()),
+        );
         if (request.headers["last-event-id"]) resumed = true;
       }
       gateway.handleRequest(request, response);
@@ -115,9 +117,25 @@ try {
   await expect(other.locator("main")).toContainText("Job unavailable");
   await other.getByRole("navigation").getByText("All jobs").click();
   await expect(other.locator("main")).toContainText("No jobs yet");
+  await first.getByRole("link", { name: "New job" }).click();
+  await first.locator(".composer__text").fill("Return a JSON answer.");
+  await first.getByRole("button", { name: "Options" }).click();
+  await first.getByRole("button", { name: "JSON with schema" }).click();
+  await first
+    .locator("#schema")
+    .fill('{"type":"object","required":["answer"]}');
+  await first.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(first.locator(".output")).toContainText("matched the schema", {
+    timeout: 15000,
+  });
+  await expect(first.locator(".output pre")).toContainText("42");
   for (const push of [false, true]) {
     await first.getByRole("link", { name: "New job" }).click();
-    await first.locator(".composer__text").fill("Disposable repository check " + (push ? "with push" : "without push"));
+    await first
+      .locator(".composer__text")
+      .fill(
+        "Disposable repository check " + (push ? "with push" : "without push"),
+      );
     await first.getByRole("button", { name: "Options" }).click();
     await first
       .getByLabel("Repository", { exact: true })
