@@ -16,6 +16,7 @@
       <h1>This page isn’t part of Baton</h1>
       <p>The link may be from an older version. Your jobs are where they were.</p>
       <div class="empty__actions">
+        <a class="btn" href="/jobs" (click)="navigate($event, '/jobs')">All jobs</a>
         <a href="/new" class="btn btn--primary" (click)="navigate($event, '/new')">New job</a>
       </div>
     </div>
@@ -53,7 +54,15 @@
           >New job</a
         >
       </div>
-      <div class="sidebar__scroll"></div>
+      <div class="sidebar__scroll">
+        <a
+          class="btn sidebar__all"
+          href="/jobs"
+          (click)="navigate($event, '/jobs')"
+          [attr.aria-current]="path() === '/jobs' ? 'page' : null"
+          >All jobs</a
+        >
+      </div>
       <a
         href="/connection"
         class="sidebar__account"
@@ -69,7 +78,9 @@
       </a>
     </nav>
     <div class="app__main">
-      @if (path() === '/connection') {
+      @if (path() === '/jobs') {
+        <app-history />
+      } @else if (path() === '/connection') {
         <app-connection
           [client]="client"
           [checked]="checked()"

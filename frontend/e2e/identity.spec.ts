@@ -73,6 +73,9 @@ test('L2-001.3 L2-036.3 L2-035.4 checks two distinct identities from Baton', asy
         await expect(page.locator('.newjob')).toContainText(name);
         expect(calls).toBe(2);
         expect(unsafe).toBe(false);
+        await page.getByRole('link', { name: 'All jobs' }).click();
+        await expect(page.locator('main')).toContainText('No jobs yet');
+        await page.getByRole('navigation').getByRole('link', { name: 'New job' }).click();
         const denied = await context.request.get(tutti + '/api/client', {
           headers: { Origin: 'https://unlisted.invalid', Authorization: 'Bearer ' + token },
           maxRedirects: 0,

@@ -1,6 +1,6 @@
 # 010 — Browse private job history
 
-**Status:** Open · **Type:** Slice · **Journey:** J15 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J15 · **Effort:** 3 days
 
 ## Goal
 
@@ -30,15 +30,17 @@ Verify GET /api/jobs paging and nextCursor with isolated fixtures. Index by full
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. [Baton design system](../design-system/README.md) reviewed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and passing
-- [ ] 8. Requirement statuses, journeys and this issue's status updated
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. [Baton design system](../design-system/README.md) reviewed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. N/A — Reuse the existing design system styles and tokens.
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and passing
+- [x] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [009](009-navigation.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
+
+2026-12-20, Chrome 0.1.11. Missing All jobs link failed first. Overlapping cursor pages yielded seven distinct rows with correct totals. Controlled errors and empty retry passed. Both live disposable identities opened independent empty histories. Tutti ClientJobsTests confirmed paging and isolation with populated fixtures. All 11 Chrome cases, build and npm test passed. Restore prior wwwroot to roll back.

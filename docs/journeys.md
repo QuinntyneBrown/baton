@@ -22,7 +22,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 12 | Cancel unfinished work | Review consequences, confirm or dismiss cancellation, and handle rejection. | 0% | 2 | 028–029 |
 | 13 | Choose where work runs | Set title, kind, repository, ref, required capabilities and branch pushing. | 0% | 2.5 | 012–013 |
 | 14 | Navigate the workspace | Open recent jobs, history, settings or direct links and recover invalid links. | 40% | 2 | 007–008, 041 |
-| 15 | Find past work | Browse counts, search and filter jobs, or retry loading history. | 0% | 3 | 019–021, 041 |
+| 15 | Find past work | Browse counts, search and filter jobs, or retry loading history. | 60% | 2 | 019–021, 041 |
 | 16 | Explain a delay | Identify queue conditions and dependencies blocking execution. | 0% | 1 | 023 |
 | 17 | Chain jobs | Choose prerequisite jobs or submit a follow-up from a thread. | 0% | 2 | 015 |
 | 18 | Control scheduling | Set priority, time limits and retries after computer loss. | 0% | 1 | 014 |

@@ -12,7 +12,7 @@ History lists jobs sent by the active client. A status filter narrows the list t
 - **`HistoryQuery`** — combines status and substring predicates. Its entry point is `select(index: JobIndex): Row[]`.
 - **`JobIndex`** — maintains the current client summaries. Its entry point is `merge(row: JobSummary): void`.
 
-The page at `/jobs` distinguishes loading, failure, first use and zero matches. Retry preserves the query. Check connection opens settings. A verified empty response offers New job. The Tutti list operation, pagination and ordering fields remain `<TO SUPPLY>`.
+The page at `/jobs` distinguishes loading, failure, first use and zero matches. Retry preserves the query. Check connection opens settings. A verified empty response offers New job. Fetch GET /api/jobs?limit=200 with the active Bearer header, following nextCursor via the cursor parameter until absent. Reject cyclic cursors. Sort by createdAt, use completedAt or startedAt for relative updates and show the node ID when no computer name is available. Clear the index on invalidation and reject stale pages.
 
 The index replaces a row by full ID and computes counts from all authorized rows. Running, Queued and Blocked form In progress. The seven-job fixture yields three active, two succeeded, one failed and one cancelled. Rows include title, short ID, kind, computer or dash, update time and available reason.
 

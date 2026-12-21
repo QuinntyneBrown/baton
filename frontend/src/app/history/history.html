@@ -1,0 +1,57 @@
+<main id="main" tabindex="-1" class="page page--list">
+  <h1 class="page-title">Jobs</h1>
+  @if (jobs.state() === 'error') {
+    <div class="empty">
+      <h2>Couldn’t load jobs</h2>
+      <div class="empty__actions">
+        <button class="btn" (click)="jobs.refresh()">Try again</button>
+        <a class="btn" href="/connection">Check connection</a>
+      </div>
+    </div>
+  } @else if (jobs.state() !== 'ready') {
+    <p role="status">Loading jobs…</p>
+    @for (n of [1, 2, 3]; track n) {
+      <div class="skeleton skeleton--block"></div>
+    }
+  } @else if (!jobs.rows().length) {
+    <div class="empty">
+      <h2>No jobs yet</h2>
+      <a class="btn btn--primary" href="/new">New job</a>
+    </div>
+  } @else {
+    <p class="page-sub">{{ jobs.rows().length }} jobs · {{ jobs.counts()[1] }} in progress</p>
+    <div class="tabs">
+      @for (label of labels; track label) {
+        <span class="tab"
+          >{{ label }} <span class="tab__count">{{ jobs.counts()[$index] }}</span></span
+        >
+      }
+    </div>
+    <div class="joblist__head" aria-hidden="true">
+      <span>Status</span><span>Job</span><span>Kind</span><span>Computer</span><span>Updated</span>
+    </div>
+    <ul class="joblist">
+      @for (row of jobs.rows(); track row.jobId) {
+        <li>
+          <div class="joblist__row">
+            <span class="joblist__status"
+              ><span class="status" [class]="'status--' + row.status.toLowerCase()">{{
+                row.status
+              }}</span></span
+            >
+            <span class="joblist__job"
+              ><span class="joblist__title truncate">{{ row.title }}</span>
+              <span class="joblist__id"
+                >{{ row.jobId.slice(0, 8) }}
+                <span class="joblist__why">{{ row.waiting?.message || row.reason }}</span></span
+              ></span
+            >
+            <span class="joblist__kind">{{ row.kind }}</span>
+            <span class="joblist__computer truncate">{{ row.node || '—' }}</span>
+            <span class="joblist__when">{{ relative(row) }}</span>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</main>

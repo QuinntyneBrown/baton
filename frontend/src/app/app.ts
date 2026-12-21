@@ -11,12 +11,15 @@ import {
 } from '../../projects/components/directives';
 import { ThemeToggle } from '../../projects/components/theme-toggle/theme-toggle';
 import { Connection, Client } from './connection/connection';
+import { Jobs } from './jobs';
+import { HistoryPage } from './history/history';
 import { SignOut } from './sign-out/sign-out';
 import { SessionStore, Pair } from './session-store';
 
 @Component({
   selector: 'app-root',
   imports: [
+    HistoryPage,
     Connection,
     SignOut,
     ThemeToggle,
@@ -45,6 +48,7 @@ export class App {
   protected readonly addressError = signal(false);
   protected readonly tokenError = signal(false);
 
+  private readonly jobs = inject(Jobs);
   private readonly store = inject(SessionStore);
   private readonly destroyRef = inject(DestroyRef);
   private generation = 0;
@@ -53,7 +57,7 @@ export class App {
   protected readonly path = signal(location.pathname);
   protected readonly menuOpen = signal(false);
   protected readonly notFound = computed(
-    () => !['/', '/connect', '/new', '/connection'].includes(this.path()),
+    () => !['/', '/connect', '/new', '/jobs', '/connection'].includes(this.path()),
   );
 
   protected closeMenu() {
@@ -113,6 +117,7 @@ export class App {
   protected suspend() {
     this.activity.abort();
     this.identity.set(null);
+    this.jobs.clear();
     this.restoring.set(true);
   }
 
@@ -130,6 +135,7 @@ export class App {
     this.activity = new AbortController();
     this.generation = generation;
     this.identity.set(null);
+    this.jobs.clear();
     this.visible.set(false);
     this.confirmed.set(false);
     this.accessError.set('');
@@ -226,6 +232,7 @@ export class App {
         if (response.status === 401) {
           if (saved) {
             this.identity.set(null);
+            this.jobs.clear();
             this.connect();
             this.accessError.set('Your token was revoked. Ask the owner for a new token.');
             await this.forget();
@@ -253,6 +260,7 @@ export class App {
       }
       if (saved && saved.id !== client.id) {
         this.identity.set(null);
+        this.jobs.clear();
         this.connect();
         await this.forget();
         this.message.set('Client identity changed. Sign in again.');
@@ -293,6 +301,13 @@ export class App {
       }
       this.status.set('Connected');
       this.checked.set(Date.now());
+      this.jobs.bind(this.generation, client.id, () => {
+        this.jobs.clear();
+        this.identity.set(null);
+        this.connect();
+        this.accessError.set('Your token was revoked. Ask the owner for a new token.');
+        void this.forget();
+      });
       this.identity.set({ id: client.id, name: client.name, host: url.host, origin: url.origin });
     } catch {
       if (signal.aborted) return;
