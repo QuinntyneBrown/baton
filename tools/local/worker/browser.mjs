@@ -79,6 +79,7 @@ try {
   await first.locator(".joblist__row").first().click();
   await expect(first.locator("main")).toContainText(jobId);
   await first.reload();
+  await expect(first.locator(".output pre")).toContainText("done");
   await expect(first.locator("main")).toContainText("Return the word done.");
   await other.goto(first.url());
   await expect(other.locator("main")).toContainText("Job unavailable");

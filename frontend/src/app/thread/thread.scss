@@ -8,3 +8,8 @@
 .prompt__bubble {
   white-space: pre-wrap;
 }
+.output__summary,
+.output pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

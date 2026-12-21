@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-024, L2-036, L2-037, L2-008
+// Traces to: L2-024, L2-036, L2-037, L2-008, L2-025
 // Description: Follow authenticated execution updates.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -84,4 +84,38 @@ test('L2-024.1 L2-024.2 L2-024.3 L2-024.4 L2-036.3 L2-037.1 L2-037.3 L2-008.3 st
   await expect(main).toContainText('unreadable');
   await expect(main).toContainText('4:13');
   await expect(page.getByRole('list', { name: 'Earlier' })).toContainText('Compile');
+});
+
+test('L2-025.1 L2-025.3 L2-037.1 copies separate text results and handles denial', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.waitForURL('/new');
+  const result = { summary: 'Run complete', output: 'First line\n<img src=x>\nLast line' };
+  await page.route(api, (r) =>
+    r.fulfill({
+      json: { ...job, status: 'Succeeded', completedAt: '2026-01-01T00:04:12Z', result },
+    }),
+  );
+  await page.goto('/jobs/' + jobId);
+  await page.reload();
+  const output = page.locator('.output');
+  await expect(output.locator('pre')).toHaveJSProperty('textContent', result.output);
+  await expect(output.locator('img')).toHaveCount(0);
+  await expect(output).toContainText('4:12');
+  await expect(output.locator('time')).toHaveAttribute('datetime', '2026-01-01T00:04:12Z');
+  for (const field of ['summary', 'output'] as const) {
+    await output.getByText('Copy ' + field).click();
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .toBe(result[field]);
+  }
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async () => {
+      throw Error();
+    };
+  });
+  await output.getByText('Copy output').click();
+  await expect(page.getByText(/copy it manually/)).toBeVisible();
 });

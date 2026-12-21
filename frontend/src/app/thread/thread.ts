@@ -93,6 +93,14 @@ export class Thread {
     }
   }
 
+  protected readonly text = computed(() => {
+    const value = this.job()?.result?.output;
+    return typeof value === 'string' ? value : null;
+  });
+  protected finish(value: string) {
+    return new Date(value).toLocaleString();
+  }
+
   protected async copy(value: string) {
     try {
       await navigator.clipboard.writeText(value);

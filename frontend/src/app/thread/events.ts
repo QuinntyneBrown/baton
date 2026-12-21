@@ -6,7 +6,7 @@ export async function* frames(body: ReadableStream<Uint8Array>) {
     while (true) {
       const { done, value } = await reader.read();
       if (done) return;
-      buffer += decoder.decode(value, {stream:true});
+      buffer += decoder.decode(value, { stream: true });
       let end;
       while ((end = /\r?\n\r?\n/.exec(buffer))) {
         const lines = buffer.slice(0, end.index).split(/\r?\n/);

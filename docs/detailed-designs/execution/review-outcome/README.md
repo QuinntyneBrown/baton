@@ -68,3 +68,7 @@ Clipboard failure leaves the selected content available.
 Send again stages an independent draft for review.
 
 ![Behaviour — Reuse a request — Review an outcome](diagrams/sequence-reuse-a-request.png)
+
+## Completed text jobs
+
+Read result.summary and result.output independently from the terminal snapshot or stream. Use preformatted text and native clipboard writes. Calculate duration from completedAt and startedAt. Retain the original string even if copying is denied.

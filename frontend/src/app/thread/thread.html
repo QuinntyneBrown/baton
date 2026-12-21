@@ -75,12 +75,34 @@
         <ol>
           @for (entry of entries(); track entry) {
             <li>
-              <time>{{ entry.time }}</time
-              ><span class="log__text">{{ entry.text }}</span>
+              <time>{{ entry.time }}</time><span class="log__text">{{ entry.text }}</span>
             </li>
           }
         </ol>
       </details>
+    }
+    @if (item.status === 'Succeeded') {
+      <section class="output" aria-label="Result">
+        <h2>Result</h2>
+        <p class="output__note">
+          {{ item.nodeName }}
+          @if (clock(); as usage) {
+            · {{ usage.label.split(' ')[0] }}
+          }
+          @if (item.completedAt) {
+            · Finished
+            <time [attr.datetime]="item.completedAt">{{ finish(item.completedAt) }}</time>
+          }
+        </p>
+        @if (item.result?.summary; as summary) {
+          <p class="output__summary">{{ summary }}</p>
+          <button class="btn btn--sm" (click)="copy(summary)">Copy summary</button>
+        }
+        @if (text() !== null) {
+          <pre [textContent]="text()"></pre>
+          <button class="btn btn--sm" (click)="copy(text()!)">Copy output</button>
+        }
+      </section>
     }
     <ng-content />
   } @else if (state() === 'loading') {
