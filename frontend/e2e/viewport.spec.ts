@@ -1,8 +1,9 @@
 // Acceptance Test
-// Traces to: L2-038, L2-039
+// Traces to: L2-038, L2-039, L2-040
 // Description: Check production state geometry across the manifest in both palettes.
 import { test, expect, Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import AxeBuilder from '@axe-core/playwright';
 const screens = JSON.parse(readFileSync('../docs/mocks/manifest.json', 'utf8')).screens;
 const widths = [320, 575, 576, 767, 768, 991, 992, 1199, 1200, 1440];
 const long = '0123456789'.repeat(16);
@@ -50,7 +51,7 @@ test('L2-038.4 L2-039.1 stresses the narrow composer and dialog', async ({ page 
   expect(await measure(page)).toEqual([]);
 });
 
-test('L2-038.1 L2-038.2 L2-038.3 L2-038.4 L2-039.1 L2-039.2 renders the production manifest', async ({
+test('L2-038.1 L2-038.2 L2-038.3 L2-038.4 L2-039.1 L2-039.2 L2-040.1 L2-040.4 renders the production manifest', async ({
   browser,
 }) => {
   test.setTimeout(420000);
@@ -301,6 +302,41 @@ test('L2-038.1 L2-038.2 L2-038.3 L2-038.4 L2-039.1 L2-039.2 renders the producti
         for (const theme of ['light', 'dark']) {
           await page.evaluate((theme) => (document.documentElement.dataset.theme = theme), theme);
           const problems = await measure(page);
+          if (width === 1440) {
+            const audit = await new AxeBuilder({ page })
+              .withRules([
+                'color-contrast',
+                'button-name',
+                'link-name',
+                'label',
+                'tabindex',
+                'aria-dialog-name',
+              ])
+              .analyze();
+            for (const rule of audit.violations)
+              for (const node of rule.nodes) {
+                const issue = rule.id + ' ' + node.target.join(' ') + ' ' + node.failureSummary;
+                console.log(key, theme, issue);
+                problems.push(issue);
+              }
+            if (
+              await page.evaluate(() =>
+                document.getAnimations().some((a) => a.playState === 'running'),
+              )
+            )
+              problems.push('motion');
+            await page.keyboard.press('Tab');
+            if (await page.evaluate(() => document.activeElement === document.body))
+              await page.keyboard.press('Tab');
+            if (
+              await page.evaluate(
+                () =>
+                  document.activeElement === document.body &&
+                  !document.querySelector('dialog[open]'),
+              )
+            )
+              problems.push('keyboard');
+          }
           if (await page.locator('#workspace').count()) {
             if ((await page.locator('#menu-toggle').isVisible()) !== width < 992)
               problems.push('menu');

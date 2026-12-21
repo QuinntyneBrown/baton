@@ -1,3 +1,4 @@
+import { ModalFocus } from '../modal-focus';
 import { Voice } from './voice';
 import { guid, Jobs } from '../jobs';
 import { Component, inject, output, computed, input, signal } from '@angular/core';
@@ -7,7 +8,7 @@ import { Client } from '../connection/connection';
 @Component({
   selector: 'app-composer',
   host: { '(window:keydown.escape)': 'voice.stop()', '(window:pagehide)': 'voice.stop()' },
-  imports: [BatonComposer, BatonStarter],
+  imports: [ModalFocus, BatonComposer, BatonStarter],
   templateUrl: './composer.html',
   styleUrl: './composer.scss',
 })

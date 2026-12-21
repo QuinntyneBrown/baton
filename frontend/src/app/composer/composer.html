@@ -78,6 +78,8 @@
             <label for="repo">Repository</label>
             <input
               id="repo"
+              [attr.aria-invalid]="attempted() && !draft.validRepo()"
+              [attr.aria-describedby]="attempted() && !draft.validRepo() ? 'repo-error' : null"
               class="input input--mono"
               placeholder="https://…"
               #repo
@@ -85,7 +87,7 @@
               (input)="draft.repository(repo.value)"
             />
             @if (attempted() && !draft.validRepo()) {
-              <p class="composer__error" role="alert">
+              <p id="repo-error" class="composer__error" role="alert">
                 Use an HTTPS, SSH or git@ repository URL of up to 2,048 characters and a ref up to
                 255 characters.
               </p>
@@ -95,6 +97,8 @@
             <label for="ref">Ref</label>
             <input
               id="ref"
+              [attr.aria-invalid]="attempted() && !draft.validRepo()"
+              [attr.aria-describedby]="attempted() && !draft.validRepo() ? 'repo-error' : null"
               class="input input--mono"
               #ref
               [disabled]="!draft.url().trim()"
@@ -118,6 +122,8 @@
             <div class="cluster">
               <input
                 id="caps"
+                [attr.aria-invalid]="!!draft.capError()"
+                [attr.aria-describedby]="!!draft.capError() ? 'caps-error' : null"
                 class="input"
                 #caps
                 [value]="draft.capability()"
@@ -129,7 +135,7 @@
             </div>
             <p class="field__hint">Only computers with all of these can run the job.</p>
             @if (draft.capError()) {
-              <p class="composer__error" role="alert">{{ draft.capError() }}</p>
+              <p id="caps-error" class="composer__error" role="alert">{{ draft.capError() }}</p>
             }
           </div>
           <div class="field">
@@ -271,6 +277,8 @@
             <div class="cluster">
               <input
                 id="depends"
+                [attr.aria-invalid]="!!dependencyError()"
+                [attr.aria-describedby]="!!dependencyError() ? 'depends-error' : 'depends-hint'"
                 list="owned"
                 class="input"
                 #depends
@@ -278,7 +286,6 @@
                 (input)="draft.dependency.set(depends.value); dependencyError.set('')"
                 (keydown.enter)="$event.preventDefault(); addDependency()"
                 placeholder="Job ID"
-                aria-describedby="depends-hint"
               />
               <datalist id="owned">
                 @for (row of jobs.rows(); track row.jobId) {
@@ -291,7 +298,7 @@
               All prerequisites must succeed first. {{ dependencies().length }} of 32 selected.
             </p>
             @if (dependencyError()) {
-              <p class="composer__error" role="alert">{{ dependencyError() }}</p>
+              <p id="depends-error" class="composer__error" role="alert">{{ dependencyError() }}</p>
             }
           </div>
         </div>

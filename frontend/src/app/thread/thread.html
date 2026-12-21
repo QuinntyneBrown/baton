@@ -7,7 +7,9 @@
       </p>
     }
     <header>
-      <span class="status" [class]="'status--' + item.status.toLowerCase()">{{ item.status }}</span>
+      <span role="status" class="status" [class]="'status--' + item.status.toLowerCase()">{{
+        item.status
+      }}</span>
       <h1 class="page-title">{{ item.draft.title }}</h1>
       <div class="jobhead__id">
         {{ item.jobId }} <button class="btn btn--sm" (click)="copy(item.jobId)">Copy ID</button>

@@ -1,3 +1,4 @@
+import { ModalFocus } from '../modal-focus';
 import { Device } from '../device';
 import { Component, signal, inject, input, output } from '@angular/core';
 import { DatePipe } from '@angular/common';
@@ -16,7 +17,7 @@ export interface Client {
 
 @Component({
   selector: 'app-connection',
-  imports: [DatePipe, BrandMark],
+  imports: [ModalFocus, DatePipe, BrandMark],
   templateUrl: './connection.html',
   styleUrl: './connection.scss',
 })

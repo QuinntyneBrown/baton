@@ -1,8 +1,14 @@
+import { ModalFocus } from '../modal-focus';
 import { Component, computed, inject, input, output, signal, DestroyRef } from '@angular/core';
 import type { Job } from '../thread/thread';
 import { Jobs, active } from '../jobs';
 
-@Component({ selector: 'app-cancel', templateUrl: './cancel.html', styleUrl: './cancel.scss' })
+@Component({
+  imports: [ModalFocus],
+  selector: 'app-cancel',
+  templateUrl: './cancel.html',
+  styleUrl: './cancel.scss',
+})
 export class Cancel {
   readonly job = input.required<Job>();
   readonly finished = output<Job>();

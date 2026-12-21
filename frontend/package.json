@@ -1,6 +1,6 @@
 {
   "name": "baton",
-  "version": "0.1.40",
+  "version": "0.1.41",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -27,6 +27,7 @@
     "@angular/build": "^21.2.7",
     "@angular/cli": "^21.2.7",
     "@angular/compiler-cli": "^21.2.0",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "fake-indexeddb": "^6.2.9",
     "jsdom": "^28.0.0",

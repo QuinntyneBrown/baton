@@ -4,8 +4,8 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-test.beforeEach(async({context})=>{
-  await context.route('https://tutti.local/api/jobs**', r=>r.fulfill({json:{items:[]}}));
+test.beforeEach(async ({ context }) => {
+  await context.route('https://tutti.local/api/jobs**', (r) => r.fulfill({ json: { items: [] } }));
 });
 test.use({ channel: 'chrome', baseURL: 'https://baton.local' });
 
@@ -62,4 +62,45 @@ test('L2-039.1 L2-039.2 L2-040.1 toggles accessible palettes from Connect and Ne
   await expect(page.locator('.newjob')).toContainText('Studio');
   await toggle.press('Enter');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('L2-040.2 L2-040.3 exposes validation, modal focus and live regions to keyboard users', async ({
+  page,
+}) => {
+  await page.route('https://tutti.local/api/client', (r) =>
+    r.fulfill({ json: { name: 'Studio', id: 'sample' } }),
+  );
+  await page.goto('/connect');
+  await page.locator('#tok').fill('tutti_' + 'x'.repeat(43));
+  await page.locator('[type=submit]').press('Enter');
+  const editor = page.locator('.composer__text');
+  await expect(editor).toBeVisible();
+  await page.getByRole('link', { name: /Connection for/ }).press('Enter');
+  await expect(page.locator('app-connection main')).toBeFocused();
+  for (const name of ['Change address', 'Replace token', 'Sign out and forget token']) {
+    const trigger = page.getByRole('button', { name, exact: true });
+    await trigger.press('Enter');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toHaveAccessibleName(name.startsWith('Sign') ? /Sign out/ : name);
+    for (const key of ['Tab', 'Tab', 'Tab', 'Tab', 'Tab', 'Shift+Tab']) {
+      await page.keyboard.press(key);
+
+      await expect(dialog.locator(':focus')).toHaveCount(1);
+    }
+    if (!name.startsWith('Sign')) {
+      const input = dialog.locator('input');
+      await input.fill('bad');
+      await dialog
+        .getByRole('button', { name: name === 'Change address' ? 'Check and save' : name })
+        .press('Enter');
+      await expect(input).toHaveAccessibleDescription(/Enter/, { timeout: 1000 });
+      await expect(input).toHaveAttribute('aria-invalid', 'true');
+    }
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+  }
+  await page.getByRole('link', { name: 'New job' }).press('Enter');
+  await editor.fill('Writing');
+  await expect(page.locator('.toast-region')).toHaveAttribute('aria-live', 'polite');
+  await expect(editor).toBeFocused();
 });

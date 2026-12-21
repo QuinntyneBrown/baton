@@ -1,6 +1,6 @@
 # 039 — Verify keyboard and screen reader paths
 
-**Status:** Open · **Type:** Slice · **Journey:** J21 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J21 · **Effort:** 3 days
 
 ## Goal
 
@@ -23,15 +23,17 @@ Run keyboard, contrast and reduced-motion checks across the state inventory. Man
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. [Baton design system](../design-system/README.md) reviewed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and passing
-- [ ] 8. Requirement statuses, journeys and this issue's status updated
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. [Baton design system](../design-system/README.md) reviewed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. N/A — Reuse the existing design system styles and tokens.
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and passing
+- [x] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [038](038-viewport-matrix.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
+
+Chrome 0.1.40. Red for missing address description and Escape suppressed on idle dialogs. After linking descriptions and fixing Tab and Escape, npm test, build, modal test and manifest keyboard, axe contrast and reduced-motion checks passed. Manually inspected Guidepup virtual screen reader 0.33.0 output on the production UI for address validation, focus cycling and return on connection and cancel dialogs, a quiet running clock and completion announcements while typing. Controlled data. Virtual reader output can repeat live-region fragments. Native VoiceOver was not exercised. Restore prior assets for rollback.

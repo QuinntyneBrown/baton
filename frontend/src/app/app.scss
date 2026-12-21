@@ -72,3 +72,6 @@
 app-toast {
   max-width: var(--size-24rem);
 }
+.toast-region:empty {
+  padding: 0;
+}

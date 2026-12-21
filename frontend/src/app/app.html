@@ -79,13 +79,11 @@
       </a>
     </nav>
     <div class="workspace">
-      @if (jobs.alerts().length) {
-        <div class="toast-region" aria-live="polite">
-          @for (alert of jobs.alerts(); track alert) {
-            <app-toast [row]="alert" />
-          }
-        </div>
-      }
+      <div class="toast-region" aria-live="polite">
+        @for (alert of jobs.alerts(); track alert) {
+          <app-toast [row]="alert" />
+        }
+      </div>
       <div class="app__main">
         @if (jobs.offline()) {
           <div class="banner banner--danger" role="alert">

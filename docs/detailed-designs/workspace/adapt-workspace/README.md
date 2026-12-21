@@ -69,3 +69,7 @@ A native toggle after the main region exposes Light theme and its pressed state.
 ## Layout audit
 
 Render each manifest state at every boundary width with long text. Test scroll width, dialog action reachability, fixed notices and keyboard focus in the deployed application. Capture both palettes for comparison with the corresponding HTML references.
+
+## Keyboard and announcements
+
+Use modal dialog focus containment and native Escape return. Expose validation through aria-invalid with descriptions resolving to visible messages, including errors inside dialogs. Keep a mounted polite region for new alerts, separate from the elapsed time. Inspect each manifest state with reduced motion and both palettes and test keyboard traversal against the accessible names. Verify announcements separately with a screen reader.

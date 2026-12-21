@@ -28,7 +28,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 18 | Control scheduling | Set priority, time limits and total attempts after computer loss. | 100% | 0 | 014 |
 | 19 | Specify output and deduplication | Choose text or schema-checked JSON and reuse unfinished jobs of the same kind by key. | 100% | 0 | 016, 018 |
 | 20 | Sign out locally | Clear device access while keeping jobs available in Tutti. | 100% | 0 | 006, 035 |
-| 21 | Use accessible controls | Navigate by keyboard and hear status changes through assistive technology. | 10% | 1.8 | 040 |
+| 21 | Use accessible controls | Navigate by keyboard and hear status changes through assistive technology. | 100% | 0 | 040 |
 | 22 | Work across screen sizes | Use the workspace on phones, tablets and desktops in both palettes. | 100% | 0 | 038 |
 | 23 | Monitor other jobs | Refresh history and act on concurrent alerts without repeating alerts for the open job. | 100% | 0 | 032–033, 037 |
 | 24 | Check connectivity | Confirm the active client and whether Tutti is reachable. | 100% | 0 | 003 |

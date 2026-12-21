@@ -30,7 +30,7 @@
         #alias
         class="kit-dialog dialog__panel"
         aria-labelledby="change-title"
-        (cancel)="pending() && $event.preventDefault()"
+        (cancel)="!pending()"
       >
         <div class="dialog__header"><h2 id="change-title">Change address</h2></div>
         <div class="dialog__body">
@@ -39,6 +39,8 @@
             class="input input--mono"
             type="url"
             id="alias"
+            [attr.aria-invalid]="!!failure()"
+            [attr.aria-describedby]="failure() ? 'alias-error' : null"
             #address
             [readonly]="pending()"
             [value]="destination()"
@@ -51,7 +53,7 @@
             </p>
           }
           @if (failure()) {
-            <p role="alert">{{ failure() }}</p>
+            <p role="alert" id="alias-error">{{ failure() }}</p>
           }
         </div>
         <div class="dialog__footer">
@@ -76,7 +78,7 @@
         class="kit-dialog dialog__panel"
         #edit
         aria-labelledby="replace-title"
-        (cancel)="pending() && $event.preventDefault()"
+        (cancel)="!pending()"
         (close)="reset(candidate)"
       >
         <div class="dialog__header"><h2 id="replace-title">Replace token</h2></div>
@@ -89,6 +91,8 @@
           <input
             class="input input--mono"
             id="replacement"
+            [attr.aria-invalid]="!!failure()"
+            [attr.aria-describedby]="failure() ? 'replacement-error' : null"
             #candidate
             [type]="reveal() ? 'text' : 'password'"
             [readonly]="pending()"
@@ -99,7 +103,7 @@
             {{ reveal() ? 'Hide token' : 'Show token' }}
           </button>
           @if (failure()) {
-            <p role="alert">{{ failure() }}</p>
+            <p role="alert" id="replacement-error">{{ failure() }}</p>
           }
         </div>
         <div class="dialog__footer">
