@@ -248,11 +248,14 @@ export class Thread {
     let reset = false;
     let failures = 0;
     while (!signal.aborted) {
+      const connection = new AbortController();
+      const interrupt = () => connection.abort();
+      window.addEventListener('offline', interrupt, { once: true });
       try {
         const response = await this.jobs.request(
           '/' + id + '/events',
           {
-            signal,
+            signal: AbortSignal.any([signal, connection.signal]),
             headers: {
               Accept: 'text/event-stream',
               ...(cursor ? { 'Last-Event-ID': cursor } : {}),
@@ -346,6 +349,8 @@ export class Thread {
         }
       } catch {
         if (signal.aborted) return;
+      } finally {
+        window.removeEventListener('offline', interrupt);
       }
       if (signal.aborted) return;
       this.disconnected.set(true);

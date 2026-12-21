@@ -1,0 +1,8 @@
+{
+  "id": "L2-030.1",
+  "outcome": "failed",
+  "build": "0.1.42",
+  "date": "2026-12-20",
+  "case": "live.mjs offline",
+  "observation": "The real idle stream remained open. No request with Last-Event-ID arrived within 15 seconds after network recovery."
+}

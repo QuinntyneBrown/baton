@@ -1,6 +1,6 @@
 # 042 — Prove the complete workflow on local Tutti
 
-**Status:** Open · **Type:** Slice · **Journey:** J31 · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** J31 · **Effort:** 2 days
 
 ## Goal
 
@@ -30,15 +30,17 @@ Run the live matrix in the plan against both exact HTTPS origins with real test 
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. N/A — Verification and release tooling only.
-- [ ] 4. N/A — Verification and release tooling only.
-- [ ] 5. N/A — Verification and release tooling only.
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and passing
-- [ ] 8. Requirement statuses, journeys and this issue's status updated
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. N/A — Verification and release tooling only.
+- [x] 4. N/A — Verification and release tooling only.
+- [x] 5. N/A — Verification and release tooling only.
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and passing
+- [x] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [041](041-stream-budgets.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
+
+2026-12-20, production 0.1.42, Chrome 159, Tutti 0.1.74. Live https://baton.local to https://tutti.local using a local Codex worker. A real stream did not reconnect on browser offline. After aborting that read, the same test resumed by cursor with no duplicated event, retained edits and sent only on explicit activation. Verified fresh login, reload, version, replacement, two tabs, second profile, revocation, cleared storage, text and schema output, copy, scheduling, temporary Git checkout without push, capability matching, blocked dependencies, deduplication, failed checkout, cancellation, editable reuse, foreground alerts, native background notification, denied microphone and typing fallback, both themes, keyboard, mobile and Guidepup virtual reader. No HTTP substitution. Temporary clients revoked. Ledger retains test jobs. Missing evidence checker failed before implementation. npm test, build, 51 browser tests, release trace and complete live matrix passed. Restore the preceding web root for rollback.

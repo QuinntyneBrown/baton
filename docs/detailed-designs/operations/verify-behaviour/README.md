@@ -59,3 +59,7 @@ The report distinguishes missing cases from invalid references.
 The same scenario provides evidence before and after implementation.
 
 ![Behaviour — Prove behaviour — Verify behaviour](diagrams/sequence-prove-behaviour.png)
+
+## Release evidence
+
+A new browser context connects to the two installed HTTPS origins. Owner access issues short-lived clients in a separate request context. Client actions go through Baton. Check response identity, route and version, reject redirects, worker interception and unexpected origins, and never log bodies or credentials. Run harmless local worker requests with no push, including a private temporary Git repository. Always cancel unfinished test jobs and revoke disposable tokens. A missing case, cleanup failure or device check prevents a passing report. Keep controlled fixtures separate.

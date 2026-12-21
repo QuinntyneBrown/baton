@@ -43,7 +43,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | Rank | Journey | Description | Complete | Effort (days) | L2 requirements |
 |---:|---|---|---:|---:|---|
 | 30 | Diagnose failures | Identify versions and inspect operation timings without exposing private data. | 100% | 0 | 043, 037 |
-| 31 | Verify coverage | Trace criteria to cases, run the local matrix and verify release evidence. | 33% | 4 | 044 |
+| 31 | Verify coverage | Trace criteria to cases, run the local matrix and verify release evidence. | 75% | 2 | 044 |
 
 [Acceptance criteria](specs/L2.md) · [Detailed designs and open API questions](detailed-designs/README.md)
 

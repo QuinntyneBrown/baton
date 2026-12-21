@@ -67,3 +67,7 @@ Only a successful identity check and reconciliation restore sending.
 ## Confirmed outages
 
 Verify identity after browser connectivity changes or a failed list transport. A failed stream alone leaves submission enabled. While unreachable, retain the current draft and prior summaries. Compare the refreshed job IDs, statuses and attempts after a successful check. Display the number changed for five seconds.
+
+## Offline transport
+
+A browser can report offline while keeping an idle event socket open. Abort only the current read on the offline event, preserving the thread, draft, event IDs and last accepted cursor for the ordinary retry loop. Remove the listener when the request ends.

@@ -45,3 +45,12 @@ if (resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--list')) console.table(Object.fromEntries(cases));
   console.log(cases.size + ' criteria, ' + gaps.length + ' gaps, ' + states.length + ' mock states');
 }
+
+export function verifyEvidence(runs, checks) {
+  if (!runs.length || runs[0].outcome !== 'failed') throw Error('Missing initial red run');
+  const last = runs.at(-1);
+  if (last.id !== runs[0].id || last.outcome !== 'passed') throw Error('Missing matching green run');
+  for (const name of ['access','work','control','recovery','device','cleanup']) {
+    if (!checks.includes(name)) throw Error('Missing live check: ' + name);
+  }
+}
