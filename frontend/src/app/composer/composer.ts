@@ -21,6 +21,38 @@ export class Composer {
   readonly open = output<string>();
   protected readonly jobs = inject(Jobs);
   readonly draft = this.jobs.draft;
+  readonly after = input('');
+  readonly dependencyError = signal('');
+  readonly dependencies = computed(() => [
+    ...new Set([...this.draft.dependencies(), this.after()].filter(Boolean)),
+  ]);
+  addDependency() {
+    const id = this.draft.dependency().trim().toLowerCase();
+    this.dependencyError.set('');
+    if (
+      id &&
+      !this.jobs.rows().some((row) => row.jobId.toLowerCase() === id) &&
+      this.after() !== id
+    ) {
+      this.dependencyError.set('Job unavailable. Choose a job from your history.');
+      return false;
+    }
+    if (new Set([...this.dependencies(), id].filter(Boolean)).size > 32) {
+      this.dependencyError.set('At most 32 prerequisites, including this thread.');
+      return false;
+    }
+    if (id) {
+      this.draft.edit();
+      this.draft.dependencies.update((ids) => [...new Set([...ids, id])]);
+      this.draft.dependency.set('');
+    }
+    return true;
+  }
+  removeDependency(id: string) {
+    this.draft.edit();
+    this.draft.dependencies.update((ids) => ids.filter((value) => value !== id));
+    this.dependencyError.set('');
+  }
   readonly prompt = this.draft.prompt;
   readonly kind = this.draft.kind;
   readonly override = this.draft.override;
@@ -58,13 +90,16 @@ export class Composer {
     const draft = this.draft;
     if (draft.pending() || this.jobs.offline()) return;
     this.attempted.set(true);
-    const invalid = !draft.add() || this.errors().length > 0;
+    const invalid = !this.addDependency() || !draft.add() || this.errors().length > 0;
     if (this.badTitle() || invalid) this.expanded.set(true);
     if (invalid) return;
     if (this.badTitle() || this.badPrompt()) return;
 
     const revision = draft.revision;
-    const body = JSON.stringify(draft.payload());
+    const body = JSON.stringify({
+      ...draft.payload(),
+      dependsOn: this.dependencies().length ? this.dependencies() : undefined,
+    });
     draft.pending.set(true);
     draft.uncertain.set(false);
     draft.problem.set('');
@@ -98,7 +133,7 @@ export class Composer {
       this.jobs.reused.set(deduplicated === true ? jobId : null);
       this.jobs.accepted = { jobId, status: status || 'Queued' };
       void this.jobs.refresh();
-      this.open.emit('/jobs/' + jobId);
+      this.jobs.openJob?.(jobId);
     } catch {
       draft.uncertain.set(true);
       if (draft === this.jobs.draft) this.jobs.check?.();

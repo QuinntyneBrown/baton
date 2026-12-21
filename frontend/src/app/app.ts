@@ -208,6 +208,7 @@ export class App {
 
   constructor() {
     this.jobs.check = () => void this.recheck();
+    this.jobs.openJob = (id) => this.go('/jobs/' + id);
     this.channel.onmessage = ({ data }) => {
       if (Number.isSafeInteger(data) && data > this.generation) this.lock(data);
     };

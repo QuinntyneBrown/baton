@@ -35,6 +35,7 @@ export class Jobs {
   readonly restored = signal<number | null>(null);
   private dismiss?: number;
   check?: () => void;
+  openJob?: (id: string) => void;
   async reconcile() {
     const session = this.session;
     const before = new Map(this.rows().map((row) => [row.jobId, row]));

@@ -62,6 +62,8 @@ export class Draft {
     this.capability.set('');
     return true;
   }
+  readonly dependency = signal('');
+  readonly dependencies = signal<string[]>([]);
   readonly key = signal('');
   readonly validKey = computed(
     () => !this.key() || (!!this.key().trim() && this.key().length <= 128),
@@ -101,6 +103,8 @@ export class Draft {
   reset() {
     this.edit();
     this.prompt.set('');
+    this.dependency.set('');
+    this.dependencies.set([]);
     this.key.set('');
     this.json.set(false);
     this.schema.set('');

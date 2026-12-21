@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-019, L2-021, L2-037, L2-007, L2-022, L2-035, L2-008, L2-020, L2-031
+// Traces to: L2-019, L2-021, L2-037, L2-007, L2-022, L2-035, L2-008, L2-020, L2-031, L2-015, L2-017
 // Description: Inspect paged job history without rendering untrusted markup.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -291,4 +291,54 @@ test('L2-031.1 L2-031.2 L2-031.3 protects edits and reports three missed updates
   await expect(page.locator('.banner')).toHaveCount(0);
   await expect(prompt).toHaveValue('after');
   expect(posts).toBe(0);
+});
+
+test('L2-015.1 L2-015.2 L2-015.3 L2-017.3 L2-035.3 merges owned prerequisites and active thread IDs', async ({
+  page,
+}) => {
+  const items = Array.from({ length: 34 }, (_, i) => ({
+    ...rows[i % 6],
+    jobId: 'a1234567-1111-1111-1111-' + String(i).padStart(12, '0'),
+  }));
+  await page.route('https://tutti.local/api/jobs?*', (r) => r.fulfill({ json: { items } }));
+  await page.route('https://tutti.local/api/jobs/*-*', (r) => {
+    const row = items.find((x) => r.request().url().endsWith(x.jobId))!;
+    return r.fulfill({ json: { ...row, draft: { ...row, prompt: 'First' } } });
+  });
+  let body: any;
+  await page.route('https://tutti.local/api/jobs', (r) => {
+    body = r.request().postDataJSON();
+    return r.fulfill({ status: 400, json: { errors: { prompt: ['Check draft.'] } } });
+  });
+  await page.waitForURL('/new');
+  for (const [i, item] of items.slice(0, 6).entries()) {
+    await page.goto('/jobs/' + item.jobId);
+    const editor = page.locator('.composer__text');
+    await editor.fill('Next');
+    if (i < 3)
+      await expect(page.getByText(/Runs after/)).toContainText('a1234567', { timeout: 2000 });
+    else await expect(page.getByText(/Runs after/)).toHaveCount(0);
+    await editor.press('Enter');
+    await expect(page.getByText('Check draft.')).toBeVisible();
+    expect(body.dependsOn ?? []).toEqual(i < 3 ? [item.jobId] : []);
+  }
+  await page.goto('/jobs/' + items[0].jobId);
+  await page.locator('.composer__text').fill('Next');
+  await page.getByRole('button', { name: 'Options' }).click();
+  const field = page.getByLabel('Depends on', { exact: true });
+  const add = async (id: string) => {
+    await field.fill(id);
+    await field.press('Enter');
+  };
+  await add(rows[0].jobId);
+  await expect(page.locator('main')).toContainText('Job unavailable');
+  for (const item of items.slice(0, 32)) await add(item.jobId);
+  await add(items[1].jobId.toUpperCase());
+  await add(items[32].jobId);
+  await expect(page.locator('main')).toContainText('At most 32');
+  await field.fill('');
+  await page.locator('.composer__text').press('Enter');
+  await expect(page.getByText('Check draft.')).toBeVisible();
+  expect(new Set(body.dependsOn)).toEqual(new Set(items.slice(0, 32).map((item) => item.jobId)));
+  expect(body.dependsOn).toHaveLength(32);
 });

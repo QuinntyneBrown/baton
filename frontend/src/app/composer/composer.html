@@ -1,5 +1,10 @@
 <section (input)="draft.edit()" batonComposer aria-label="Compose a job">
   <div class="composer__box" [attr.data-invalid]="badPrompt() || badTitle() ? '' : null">
+    @if (after()) {
+      <p class="composer__after">
+        Runs after <code>{{ after().slice(0, 8) }}</code>
+      </p>
+    }
     <textarea
       #editor
       class="composer__text"
@@ -252,6 +257,42 @@
               Optional. Enter 1–128 characters to reuse an unfinished job of this kind with the same
               key.
             </p>
+          </div>
+          <div class="field span-2">
+            <label for="depends">Depends on</label>
+            @for (id of draft.dependencies(); track id) {
+              <span class="tag" [title]="id"
+                >{{ id.slice(0, 8)
+                }}<button [attr.aria-label]="'Remove ' + id" (click)="removeDependency(id)">
+                  ×
+                </button></span
+              >
+            }
+            <div class="cluster">
+              <input
+                id="depends"
+                list="owned"
+                class="input"
+                #depends
+                [value]="draft.dependency()"
+                (input)="draft.dependency.set(depends.value); dependencyError.set('')"
+                (keydown.enter)="$event.preventDefault(); addDependency()"
+                placeholder="Job ID"
+                aria-describedby="depends-hint"
+              />
+              <datalist id="owned">
+                @for (row of jobs.rows(); track row.jobId) {
+                  <option [value]="row.jobId">{{ row.title }}</option>
+                }
+              </datalist>
+              <button class="btn" (click)="addDependency()">Add job</button>
+            </div>
+            <p id="depends-hint" class="field__hint">
+              All prerequisites must succeed first. {{ dependencies().length }} of 32 selected.
+            </p>
+            @if (dependencyError()) {
+              <p class="composer__error" role="alert">{{ dependencyError() }}</p>
+            }
           </div>
         </div>
       </section>

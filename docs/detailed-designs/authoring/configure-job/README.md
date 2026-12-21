@@ -83,3 +83,7 @@ Tutti ClientRoutes has no repository picker API. Accept HTTPS, SSH and git@ URLs
 ## Scheduling validation
 
 Keep numeric input as draft text so an empty or fractional value stays editable. Check all limits together and link the summary to invalid controls. Compute elapsed time only for an executing or completed attempt. A reassignment refreshes execution metadata without another submission.
+
+## Prerequisite selection
+
+Normalize full IDs to lowercase before set union. Check manual entries against the current authenticated index. The active thread ID comes from the verified detail, independently of list refresh. Recompute the union when the thread finishes and omit empty dependencies.

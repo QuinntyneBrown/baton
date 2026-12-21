@@ -145,6 +145,43 @@ try {
     await expect(first.locator(".settings")).toContainText("fixture.git");
     await expect(first.locator(".settings")).toContainText(push ? "Yes" : "No");
   }
+  await first.getByRole("link", { name: "New job" }).click();
+  await expect(first.locator(".newjob")).toBeVisible();
+  await first.locator(".composer__text").fill("Parent job");
+  const submission = first.waitForResponse(
+    (r) => r.url() === origin + "/api/jobs" && r.request().method() === "POST",
+  );
+  await first.locator(".composer__text").press("Enter");
+  await expect(first.locator(".composer__after")).toBeVisible();
+  const parent = (await (await submission).json()).jobId;
+  await expect(first.locator(".jobhead__id")).toContainText(parent);
+  await first.locator(".composer__text").fill("Child job");
+  const child = first.waitForResponse(
+    (r) => r.url() === origin + "/api/jobs" && r.request().method() === "POST",
+  );
+  await first.locator(".composer__text").press("Enter");
+  const accepted = await child;
+  expect(accepted.request().postDataJSON().dependsOn).toEqual([parent]);
+  await expect(first.locator(".jobhead__id")).toContainText(
+    (await accepted.json()).jobId,
+  );
+  await expect(first.locator("main .status")).toHaveText("Succeeded", {
+    timeout: 20000,
+  });
+  const denied = await other.request.post(origin + "/api/jobs", {
+    headers: {
+      Authorization: "Bearer " + config.b,
+      Origin: "https://baton.local",
+    },
+    maxRedirects: 0,
+    data: {
+      title: "Denied",
+      kind: "test",
+      prompt: "Denied",
+      dependsOn: [parent],
+    },
+  });
+  expect(denied.status()).toBe(400);
   const ids = [];
   for (const kind of ["implement", "implement", "review"]) {
     await first.getByRole("link", { name: "New job" }).click();

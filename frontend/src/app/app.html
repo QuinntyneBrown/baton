@@ -99,8 +99,12 @@
         </div>
       }
       @if (path().startsWith('/jobs/')) {
-        <app-thread [id]="path().slice(6)"
-          ><app-composer (open)="go($event)" [client]="client" [starters]="false"
+        <app-thread #thread [id]="path().slice(6)"
+          ><app-composer
+            (open)="go($event)"
+            [client]="client"
+            [after]="thread.after()"
+            [starters]="false"
         /></app-thread>
       } @else if (path() === '/jobs') {
         <app-history />

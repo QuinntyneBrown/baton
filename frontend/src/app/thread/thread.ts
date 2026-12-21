@@ -34,6 +34,10 @@ export class Thread {
   readonly id = input.required<string>();
   protected readonly jobs = inject(Jobs);
   protected readonly job = signal<Job | null>(null);
+  readonly after = computed(() => {
+    const job = this.job();
+    return job && active(job) ? job.jobId.toLowerCase() : '';
+  });
   protected readonly state = signal<'loading' | 'unavailable' | 'error' | 'ready'>('loading');
   protected readonly copyStatus = signal('');
   protected readonly retry = signal(0);
