@@ -8,27 +8,33 @@ test.use({ channel: 'chrome', trace: 'off', video: 'off', screenshot: 'off' });
 const tutti = 'https://tutti.local';
 const baton = 'https://baton.local';
 
-test('L2-001.3 L2-036.3 L2-035.4 checks two distinct identities from Baton', async ({ browser, playwright }) => {
-  const owner = await playwright.request.newContext({baseURL:tutti, maxRedirects:0});
+test('L2-001.3 L2-036.3 L2-035.4 checks two distinct identities from Baton', async ({
+  browser,
+  playwright,
+}) => {
+  const owner = await playwright.request.newContext({ baseURL: tutti, maxRedirects: 0 });
   const revoked = new Set<string>();
   const ids = new Set<string>();
   await owner.get('/');
-  const csrf = (await owner.storageState()).cookies.find(c => c.name === '__Host-Tutti-CSRF');
+  const csrf = (await owner.storageState()).cookies.find((c) => c.name === '__Host-Tutti-CSRF');
   if (!csrf) throw Error('Local owner context unavailable');
-  const headers = {Origin:tutti, 'X-CSRF-Token':csrf.value};
+  const headers = { Origin: tutti, 'X-CSRF-Token': csrf.value };
   try {
-    for (const label of ['A','B']) {
-      const name = 'Baton ' + label + ' ' + randomUUID().slice(0,8);
-      const response = await owner.post('/api/client-tokens', {headers,data:{name,allowedOrigins:[baton]}});
+    for (const label of ['A', 'B']) {
+      const name = 'Baton ' + label + ' ' + randomUUID().slice(0, 8);
+      const response = await owner.post('/api/client-tokens', {
+        headers,
+        data: { name, allowedOrigins: [baton] },
+      });
       expect(response.status()).toBe(201);
-      const {id,token} = await response.json();
+      const { id, token } = await response.json();
       ids.add(id);
       const context = await browser.newContext();
       try {
         const page = await context.newPage();
         let calls = 0;
         let unsafe = false;
-        page.on('request', req => {
+        page.on('request', (req) => {
           if (req.url().includes(token) || req.redirectedFrom()) unsafe = true;
           if (req.url() === tutti + '/api/client') {
             calls++;
@@ -50,10 +56,10 @@ test('L2-001.3 L2-036.3 L2-035.4 checks two distinct identities from Baton', asy
         expect(preflight.headers()['access-control-allow-headers']).toMatch(/\bauthorization\b/i);
         await page.goto(baton + '/connect');
         const check = page.waitForResponse(endpoint);
-        const field = page.getByLabel('Client token', {exact:true});
-        await expect(field).toHaveAttribute('type','password');
+        const field = page.getByLabel('Client token', { exact: true });
+        await expect(field).toHaveAttribute('type', 'password');
         await field.fill(token);
-        await page.getByRole('button',{name:'Check connection'}).click();
+        await page.getByRole('button', { name: 'Check connection' }).click();
         await expect(page.getByRole('status')).toHaveText('Connected as ' + name);
         const identity = await check;
         expect(identity.status()).toBe(200);
@@ -68,29 +74,49 @@ test('L2-001.3 L2-036.3 L2-035.4 checks two distinct identities from Baton', asy
         expect(calls).toBe(2);
         expect(unsafe).toBe(false);
         const denied = await context.request.get(tutti + '/api/client', {
-          headers:{Origin:'https://unlisted.invalid',Authorization:'Bearer ' + token}, maxRedirects:0
+          headers: { Origin: 'https://unlisted.invalid', Authorization: 'Bearer ' + token },
+          maxRedirects: 0,
         });
         expect(denied.status()).toBe(403);
+        if (label === 'A') {
+          await page.getByRole('button', { name: 'Sign out and forget token' }).click();
+          await context.setOffline(true);
+          await page
+            .getByRole('dialog')
+            .getByRole('button', { name: 'Sign out', exact: true })
+            .click();
+          await expect(page.getByRole('status')).toContainText('Signed out');
+          await context.setOffline(false);
+          await page.reload();
+          await expect(field).toHaveValue('');
+          expect(calls).toBe(2);
+        }
         if (label === 'B') {
-          const removed = await owner.delete('/api/client-tokens/' + id, {headers});
+          const removed = await owner.delete('/api/client-tokens/' + id, { headers });
           expect(removed.ok()).toBe(true);
           revoked.add(id);
           await page.evaluate(() => window.dispatchEvent(new Event('focus')));
           await expect(page.locator('.newjob')).toHaveCount(0);
-          await page.getByRole('button',{name:'Sign in again'}).click({timeout:3000});
+          await page.getByRole('button', { name: 'Sign in again' }).click({ timeout: 3000 });
           await expect(field).toHaveValue('');
           expect(calls).toBe(3);
         }
         expect(denied.headers()['access-control-allow-origin']).toBeUndefined();
-      } finally { await context.close(); }
+      } finally {
+        await context.close();
+      }
     }
     expect(ids.size).toBe(2);
   } finally {
-    const cleanup = await Promise.allSettled([...ids].filter(id => !revoked.has(id)).map(async id => {
-      const r = await owner.delete('/api/client-tokens/' + id,{headers});
-      if (!r.ok()) throw Error('Failed to revoke test client');
-    }));
+    const cleanup = await Promise.allSettled(
+      [...ids]
+        .filter((id) => !revoked.has(id))
+        .map(async (id) => {
+          const r = await owner.delete('/api/client-tokens/' + id, { headers });
+          if (!r.ok()) throw Error('Failed to revoke test client');
+        }),
+    );
     await owner.dispose();
-    if (cleanup.some(r => r.status === 'rejected')) throw Error('Check temporary client cleanup');
+    if (cleanup.some((r) => r.status === 'rejected')) throw Error('Check temporary client cleanup');
   }
 });

@@ -13,7 +13,7 @@ Completion measures working, tested Angular functionality. The identity-check pr
 | 3 | Submit a job | Correct draft errors, send once and open the accepted job. | 0% | 3 | 017–018, 041 |
 | 4 | Follow live progress | See the request, settings, computer, attempts, elapsed time and events. | 0% | 5 | 022, 024, 037, 042 |
 | 5 | Use a result | Read and copy text, JSON or individual result fields. | 0% | 2 | 025, 037 |
-| 6 | Resume a private session | Restore access while keeping other clients’ jobs and credentials private. | 33% | 2 | 035–037 |
+| 6 | Resume a private session | Restore access while keeping other clients’ jobs and credentials private. | 50% | 1.5 | 035–037 |
 | 7 | Recover access | Resolve rejected credentials, rate limits or an unreachable host. | 75% | 0.5 | 002 |
 | 8 | Resume interrupted updates | Reconnect the event stream and recover missed events without duplicates. | 0% | 3 | 030, 042 |
 | 9 | Keep working offline | Edit drafts offline and choose when to send after reconnection. | 0% | 2 | 031 |
@@ -27,7 +27,7 @@ Completion measures working, tested Angular functionality. The identity-check pr
 | 17 | Chain jobs | Choose prerequisite jobs or submit a follow-up from a thread. | 0% | 2 | 015 |
 | 18 | Control scheduling | Set priority, time limits and retries after computer loss. | 0% | 1 | 014 |
 | 19 | Specify output and deduplication | Choose a result format and reuse matching jobs by key. | 0% | 1 | 016, 018 |
-| 20 | Sign out locally | Clear device access while keeping jobs available in Tutti. | 0% | 1 | 006, 035 |
+| 20 | Sign out locally | Clear device access while keeping jobs available in Tutti. | 100% | 0 | 006, 035 |
 | 21 | Use accessible controls | Navigate by keyboard and hear status changes through assistive technology. | 0% | 2 | 040 |
 | 22 | Work across screen sizes | Use the workspace on phones, tablets and desktops. | 0% | 2 | 038 |
 | 23 | Monitor other jobs | Receive and dismiss updates without repeating alerts for the open job. | 0% | 2 | 032–033, 037 |

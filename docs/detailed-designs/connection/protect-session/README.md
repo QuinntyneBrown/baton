@@ -71,3 +71,7 @@ The response guard checks both ownership and generation before rendering.
 ### Workspace entry
 
 Start behind a neutral status while reading IndexedDB. Without a pair, replace the URL with /connect. A manual check commits origin, token and client ID together only after a valid response. Keep the form locked for the 600 ms confirmation. On reload, require the same ID and current generation before mounting /new. A failed check keeps the workspace closed. A 401 or mismatched identity removes the pair. Network failures leave the saved record available for a later explicit restart. Never use history state for credentials.
+
+### Forget this device
+
+A native modal names the host and defaults focus to Stay signed in. Confirm once, advance the generation and remove the pair atomically. Broadcast the generation alone. Receiving tabs abort pending work and clear the private view before showing Connect. Do not send a logout request. Hide private content on pagehide and check the record on a persisted pageshow. A storage failure keeps cleanup available for retry.

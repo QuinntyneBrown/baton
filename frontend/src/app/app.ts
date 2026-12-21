@@ -1,11 +1,18 @@
 import { version } from '../../package.json';
 import { Component, signal, inject, PendingTasks, DestroyRef } from '@angular/core';
 
+import { SignOut } from './sign-out/sign-out';
 import { SessionStore, Pair } from './session-store';
 
 @Component({
   selector: 'app-root',
-  host: { '(window:focus)': 'resume()' },
+  imports: [SignOut],
+  host: {
+    '(window:focus)': 'resume()',
+    '(window:pagehide)': 'suspend()',
+    '(window:pageshow)': 'onShow($event)',
+    '(window:popstate)': 'onBack()',
+  },
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -30,8 +37,53 @@ export class App {
   private deadline = 0;
   private timer?: number;
 
+  protected readonly signingOut = signal(false);
+  protected readonly cleanupError = signal('');
+  private readonly channel = new BroadcastChannel('baton-session');
+  private activity = new AbortController();
+
+  protected suspend() {
+    this.activity.abort();
+    this.identity.set(null);
+    this.restoring.set(true);
+  }
+
+  protected onShow(event: PageTransitionEvent) {
+    if (event.persisted) location.reload();
+  }
+
+  protected onBack() {
+    if (!this.identity() && !this.restoring()) history.replaceState(null, '', '/connect');
+  }
+
+  private lock(generation: number) {
+    this.activity.abort();
+    this.activity = new AbortController();
+    this.generation = generation;
+    this.identity.set(null);
+    this.visible.set(false);
+    this.confirmed.set(false);
+    this.accessError.set('');
+    this.message.set('Signed out. Your token was removed from this device.');
+    history.replaceState(null, '', '/connect');
+  }
+
+  protected async signOut() {
+    if (this.signingOut()) return;
+    this.signingOut.set(true);
+    this.cleanupError.set('');
+    try {
+      await this.forget();
+      this.lock(this.generation);
+    } catch {
+      this.cleanupError.set('Could not remove access. Check site storage and try again.');
+    } finally {
+      this.signingOut.set(false);
+    }
+  }
+
   protected resume() {
-    if (!this.identity() || this.busy() || this.restoring()) return;
+    if (this.signingOut() || !this.identity() || this.busy() || this.restoring()) return;
     this.identity.set(null);
     this.restoring.set(true);
     void this.restore();
@@ -46,20 +98,30 @@ export class App {
       const seconds = Math.max(0, Math.ceil((this.deadline - Date.now()) / 1000));
       this.remaining.set(seconds);
       const clock = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
-      this.message.set(seconds ? 'Too many tries. Try again in ' + clock : '0:00 — Ready to retry.');
+      this.message.set(
+        seconds ? 'Too many tries. Try again in ' + clock : '0:00 — Ready to retry.',
+      );
       if (seconds) this.timer = window.setTimeout(tick, 250);
     };
     tick();
   }
 
   constructor() {
-    this.destroyRef.onDestroy(() => clearTimeout(this.timer));
+    this.channel.onmessage = ({ data }) => {
+      if (Number.isSafeInteger(data) && data > this.generation) this.lock(data);
+    };
+    this.destroyRef.onDestroy(() => {
+      clearTimeout(this.timer);
+      this.activity.abort();
+      this.channel.close();
+    });
     inject(PendingTasks).run(() => this.restore());
   }
 
   private async restore() {
     try {
       const snapshot = await this.store.read();
+      if (snapshot.generation < this.generation) return;
       this.generation = snapshot.generation;
       if (snapshot.pair) await this.check(snapshot.pair.origin, snapshot.pair.token, snapshot.pair);
     } catch {
@@ -75,6 +137,7 @@ export class App {
     clearTimeout(this.timer);
     this.remaining.set(0);
     this.rejected.set(false);
+    const { signal } = this.activity;
     const url = URL.parse(address);
     this.addressError.set(!url || !/^https:\/\/[^/@?#\\\s]+\/?$/i.test(address));
     this.tokenError.set(!/^tutti_\S{43}$/.test(token));
@@ -88,8 +151,9 @@ export class App {
         credentials: 'omit',
         redirect: 'error',
         cache: 'no-store',
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
       });
+      if (signal.aborted) return;
       if (!response.ok) {
         if (response.status === 401) {
           if (saved) {
@@ -108,6 +172,7 @@ export class App {
         return;
       }
       const client = await response.json();
+      if (signal.aborted) return;
       if (
         typeof client?.name !== 'string' ||
         !client.name.trim() ||
@@ -129,6 +194,7 @@ export class App {
             token,
             id: client.id,
           });
+          if (signal.aborted) return;
           if (!stored) {
             this.message.set('Session changed. Reload to continue.');
             return;
@@ -138,7 +204,11 @@ export class App {
           this.message.set('Connected as ' + client.name);
           await new Promise((resolve) => setTimeout(resolve, 600));
         }
-        if (this.destroyRef.destroyed || (await this.store.read()).generation !== this.generation)
+        if (
+          this.destroyRef.destroyed ||
+          (await this.store.read()).generation !== this.generation ||
+          signal.aborted
+        )
           return;
       } catch {
         this.message.set('Enable site storage to connect on this device.');
@@ -147,8 +217,11 @@ export class App {
       history.replaceState(null, '', '/new');
       this.identity.set({ name: client.name, host: url.host });
     } catch {
+      if (signal.aborted) return;
       if (saved) {
-        this.accessError.set('Could not verify access to ' + url.host + '. Check your network or sign in again.');
+        this.accessError.set(
+          'Could not verify access to ' + url.host + '. Check your network or sign in again.',
+        );
         return;
       }
       this.message.set(
@@ -176,6 +249,14 @@ export class App {
   }
 
   private async forget() {
-    if (await this.store.replace(this.generation)) this.generation++;
+    const expected = this.generation;
+    if (await this.store.replace(expected)) {
+      this.generation = expected + 1;
+      this.channel.postMessage(this.generation);
+    } else {
+      const current = await this.store.read();
+      if (current.pair) throw Error('Session changed');
+      this.generation = current.generation;
+    }
   }
 }

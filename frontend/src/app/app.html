@@ -41,6 +41,12 @@
         <p class="hero__sub">
           Connected to <span class="mono text-strong">{{ client.host }}</span> as {{ client.name }}.
         </p>
+        <app-sign-out
+          [host]="client.host"
+          [pending]="signingOut()"
+          [error]="cleanupError()"
+          (confirmed)="signOut()"
+        />
       </div>
     </div>
   </main>
@@ -194,7 +200,9 @@
                 autocomplete="current-password"
                 (input)="tokenError.set(false); rejected.set(false)"
                 [attr.aria-invalid]="tokenError() || rejected()"
-                [attr.aria-describedby]="rejected() ? 'result' : tokenError() ? 'tok-err' : 'tok-help'"
+                [attr.aria-describedby]="
+                  rejected() ? 'result' : tokenError() ? 'tok-err' : 'tok-help'
+                "
               />
               <button
                 class="btn btn--icon input-wrap__btn"
@@ -230,7 +238,14 @@
           >
             {{ confirmed() ? message() : busy() ? 'Checking token…' : 'Check connection' }}
           </button>
-          <p [attr.aria-live]="remaining() ? 'off' : 'polite'" id="result" role="status" [class.visually-hidden]="confirmed()">{{ message() }}</p>
+          <p
+            [attr.aria-live]="remaining() ? 'off' : 'polite'"
+            id="result"
+            role="status"
+            [class.visually-hidden]="confirmed()"
+          >
+            {{ message() }}
+          </p>
         </form>
         <p class="auth__foot">
           Baton keeps your token on this device and sends it only to the Tutti address you choose.
