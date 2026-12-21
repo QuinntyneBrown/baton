@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect · signed-out — Baton mocks</title>
+<meta name="mock:kind" content="page">
+<meta name="mock:screen" content="connect">
+<meta name="mock:state" content="signed-out">
+<meta name="description" content="Just signed out: the token field is empty and a note says the jobs stay in Tutti.">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/mock.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="auth">
+  <section class="auth__brand" aria-label="About Baton">
+    <span class="lockup "><svg class="mark " viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mark__arc" d="M52 27 A24 24 0 0 1 29 51" stroke-width="4" stroke-linecap="round"/><line class="mark__stick" x1="22" y1="42" x2="47" y2="17" stroke-width="3.5" stroke-linecap="round"/><ellipse class="mark__grip" cx="18" cy="46" rx="7.5" ry="4.6" transform="rotate(-45 18 46)"/></svg><span class="wordmark">baton</span></span>
+    <svg class="mark mark--paper auth__watermark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mark__arc" d="M52 27 A24 24 0 0 1 29 51" stroke-width="4" stroke-linecap="round"/><line class="mark__stick" x1="22" y1="42" x2="47" y2="17" stroke-width="3.5" stroke-linecap="round"/><ellipse class="mark__grip" cx="18" cy="46" rx="7.5" ry="4.6" transform="rotate(-45 18 46)"/></svg>
+    <div class="auth__pitch">
+      <h2>Say what you want built. The computers on your network play it.</h2>
+      <p>Baton is a chat client for Tutti. Every message you send becomes a job, and the reply is the job running live.</p>
+    </div>
+  </section>
+  <section class="auth__form">
+    <div class="auth__mobile-brand"><span class="lockup "><svg class="mark " viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mark__arc" d="M52 27 A24 24 0 0 1 29 51" stroke-width="4" stroke-linecap="round"/><line class="mark__stick" x1="22" y1="42" x2="47" y2="17" stroke-width="3.5" stroke-linecap="round"/><ellipse class="mark__grip" cx="18" cy="46" rx="7.5" ry="4.6" transform="rotate(-45 18 46)"/></svg><span class="wordmark">baton</span></span></div>
+    <div class="auth__inner">
+      <h1 class="auth__title">Connect to Tutti</h1>
+      <p class="auth__lead">Use the address of any computer running Tutti and a client token from its owner.</p>
+      <div class="notice auth__alert" role="status"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><p>Signed out. Baton forgot the token on this device. Your jobs stay in Tutti; sign in with the same token to see them again.</p></div>
+      <form class="auth__fields" onsubmit="return false" aria-label="Connect to Tutti">
+        <div class="field">
+          <label class="field__label" for="addr">Tutti address</label>
+          <input class="input input--lg input--mono" id="addr" type="url" value="https://tutti.local" autocomplete="url" aria-describedby="addr-help">
+          <p class="field__help" id="addr-help">On this computer it’s https://tutti.local. From another device, the computer’s name, like https://studio-mac.local:7443.</p>
+        </div>
+        <div class="field">
+          <div class="field__row"><label class="field__label" for="tok">Client token</label><span class="text-caption text-subtle">Starts with tutti_</span></div>
+          <div class="input-wrap">
+            <input class="input input--lg input--mono" id="tok" type="password" value="" autocomplete="current-password" aria-describedby="tok-help" autofocus>
+            <button class="btn btn--icon input-wrap__btn" type="button" aria-label="Show token" aria-pressed="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <p class="field__help" id="tok-help">The owner creates one in Tutti under Clients &amp; network.</p>
+        </div>
+        <button class="btn btn--primary btn--xl btn--block" type="submit">Connect</button>
+      </form>
+      <p class="auth__foot">Baton keeps your token on this device only and sends it to Tutti on every request. You only see the jobs this token sent.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="mock-bar" aria-label="Mock navigation">
+  <a class="mock-bar__home" href="../../index.html" aria-label="All mocks">⌂</a>
+  <span class="mock-bar__screen">Connect</span>
+  <ul class="mock-bar__states"><li><a href="default.html">default</a></li><li><a href="submitting.html">submitting</a></li><li><a href="success.html">success</a></li><li><a href="invalid.html">invalid</a></li><li><a href="error.html">error</a></li><li><a href="rate-limited.html">rate-limited</a></li><li><a href="signed-out.html" aria-current="page">signed-out</a></li></ul>
+  <button type="button" data-theme-toggle aria-pressed="true">☀ Light</button>
+  <button type="button" data-chrome-toggle aria-label="Hide mock chrome">×</button>
+</nav>
+<script src="../../assets/mock.js"></script>
+</body>
+</html>

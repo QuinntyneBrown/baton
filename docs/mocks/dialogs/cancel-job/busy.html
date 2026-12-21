@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancel job · busy — Baton mocks</title>
+<meta name="mock:kind" content="dialog">
+<meta name="mock:screen" content="cancel-job">
+<meta name="mock:state" content="busy">
+<meta name="description" content="Cancel in flight; both buttons disabled so it can’t be sent twice.">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/mock.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div inert aria-hidden="true"><div class="app">
+  <header class="appbar">
+    <a class="appbar__home" href="../../pages/new-job/default.html" aria-label="Baton, new job"><svg class="mark " viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mark__arc" d="M52 27 A24 24 0 0 1 29 51" stroke-width="4" stroke-linecap="round"/><line class="mark__stick" x1="22" y1="42" x2="47" y2="17" stroke-width="3.5" stroke-linecap="round"/><ellipse class="mark__grip" cx="18" cy="46" rx="7.5" ry="4.6" transform="rotate(-45 18 46)"/></svg></a>
+    <nav class="appbar__nav" aria-label="Primary">
+      <a class="btn btn--icon" href="../../pages/jobs/default.html" aria-label="Jobs"><svg class="icon icon--lg" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></a>
+      <a class="btn btn--icon" href="../../pages/connection/default.html" aria-label="Connection"><svg class="icon icon--lg" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></a>
+      <a class="btn btn--primary btn--sm" href="../../pages/new-job/default.html" style="min-height: var(--control-height-md);"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New</a>
+    </nav>
+  </header>
+  <nav class="sidebar" aria-label="Jobs and connection">
+    <div class="sidebar__brand"><a class="lockup " href="../../pages/new-job/default.html" aria-label="Baton, new job"><svg class="mark " viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mark__arc" d="M52 27 A24 24 0 0 1 29 51" stroke-width="4" stroke-linecap="round"/><line class="mark__stick" x1="22" y1="42" x2="47" y2="17" stroke-width="3.5" stroke-linecap="round"/><ellipse class="mark__grip" cx="18" cy="46" rx="7.5" ry="4.6" transform="rotate(-45 18 46)"/></svg><span class="wordmark">baton</span></a></div>
+    <div class="sidebar__new"><a class="btn btn--secondary" href="../../pages/new-job/default.html"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New job</a></div>
+    <div class="sidebar__scroll">
+      <div class="sidebar__group"><p class="sidebar__label" id="g-live">In progress</p><ul class="sidebar__list" aria-labelledby="g-live"><li><a class="joblink" href="../../pages/job/default.html" aria-current="page" title="Add rate limiting to client token sign-in"><span class="dot dot--running live" aria-hidden="true"></span><span class="joblink__title truncate">Add rate limiting to client token sign-in</span><span class="joblink__when">4m</span><span class="visually-hidden">, Running</span></a></li><li><a class="joblink" href="../../pages/job/queued.html" title="Review the SSE reconnection logic"><span class="dot dot--queued" aria-hidden="true"></span><span class="joblink__title truncate">Review the SSE reconnection logic</span><span class="joblink__when">6m</span><span class="visually-hidden">, Queued</span></a></li><li><a class="joblink" href="../../pages/job/blocked.html" title="Write tests for the job draft validator"><span class="dot dot--blocked" aria-hidden="true"></span><span class="joblink__title truncate">Write tests for the job draft validator</span><span class="joblink__when">9m</span><span class="visually-hidden">, Blocked</span></a></li></ul></div><div class="sidebar__group"><p class="sidebar__label" id="g-earlier">Earlier</p><ul class="sidebar__list" aria-labelledby="g-earlier"><li><a class="joblink" href="../../pages/job/succeeded.html" title="Spec the offline outbox for Baton"><span class="dot dot--succeeded" aria-hidden="true"></span><span class="joblink__title truncate">Spec the offline outbox for Baton</span><span class="joblink__when">38m</span><span class="visually-hidden">, Succeeded</span></a></li><li><a class="joblink" href="../../pages/job/failed.html" title="Upgrade the Angular workspace to v20"><span class="dot dot--failed" aria-hidden="true"></span><span class="joblink__title truncate">Upgrade the Angular workspace to v20</span><span class="joblink__when">1h</span><span class="visually-hidden">, Failed</span></a></li><li><a class="joblink" href="../../pages/job/cancelled.html" title="Design the empty state for the jobs list"><span class="dot dot--cancelled" aria-hidden="true"></span><span class="joblink__title truncate">Design the empty state for the jobs list</span><span class="joblink__when">Yesterday</span><span class="visually-hidden">, Cancelled</span></a></li><li><a class="joblink" href="../../pages/job/succeeded-json.html" title="Summarise last week’s failed jobs"><span class="dot dot--succeeded" aria-hidden="true"></span><span class="joblink__title truncate">Summarise last week’s failed jobs</span><span class="joblink__when">Yesterday</span><span class="visually-hidden">, Succeeded</span></a></li></ul></div>
+      <a class="btn sidebar__all" href="../../pages/jobs/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>All jobs</a>
+    </div>
+    <a class="sidebar__account" href="../../pages/connection/default.html">
+      <span class="avatar" aria-hidden="true">M</span>
+      <span class="sidebar__who"><span class="sidebar__name truncate">Maya’s iPad</span>
+        <span class="sidebar__addr"><span class="dot dot--ok" aria-hidden="true" style="width: 0.375rem; height: 0.375rem;"></span>tutti.local<span class="visually-hidden">, connected</span></span></span>
+      <svg class="icon text-muted" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+    </a>
+  </nav>
+  <div class="app__main">
+<div class="jobhead">
+    <a class="btn btn--icon-sm jobhead__back" href="../../pages/jobs/default.html" aria-label="All jobs"><svg class="icon icon--lg" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg></a>
+    <div class="jobhead__titles"><h1 class="jobhead__title" title="Add rate limiting to client token sign-in">Add rate limiting to client token sign-in</h1>
+      <p class="jobhead__id"><span>3f2b9c41-7d0e-4a6b-9c15-8e2f4d7a1b03</span><button class="btn btn--icon-sm" type="button" aria-label="Copy job ID"><svg class="icon icon--xs" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></p></div>
+    <span class="status status--running"><span class="status__dot live" aria-hidden="true"></span>Running <span class="status__where">on studio-mac</span></span>
+    <a class="btn btn--sm btn--danger-outline" href="../../pages/../dialogs/cancel-job/default.html"><svg class="icon icon--xs icon--fill" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>Cancel job</a>
+  </div>
+  <div class="scroll"><main id="main" class="thread"><div class="prompt"><p class="prompt__bubble">GET /api/client should return 429 with a Retry-After header after 5 failed token attempts from the same address within a minute. Keep the window in memory, add tests for the boundary, and push to a branch.</p><p class="prompt__meta"><span class="visually-hidden">Sent as </span><span>implement</span><span><svg class="icon icon--xs" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>maya/tutti @ main</span><span>agent:claude</span><span>45 min</span><span>high priority</span></p></div>
+    <div class="reply"><div class="reply__avatar"><svg class="mark " viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mark__arc" d="M52 27 A24 24 0 0 1 29 51" stroke-width="4" stroke-linecap="round"/><line class="mark__stick" x1="22" y1="42" x2="47" y2="17" stroke-width="3.5" stroke-linecap="round"/><ellipse class="mark__grip" cx="18" cy="46" rx="7.5" ry="4.6" transform="rotate(-45 18 46)"/></svg></div><div class="reply__body"><details class="log" open><summary><span class="log__live"><span class="dot live" aria-hidden="true"></span>Following live</span><span class="log__count">· 9 events</span><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ol aria-live="polite"><li><time>14:02:11</time><span class="log__text">Queued · high priority</span></li><li><time>14:02:12</time><span class="log__text">Picked up by studio-mac (agent:claude)</span></li><li><time>14:02:15</time><span class="log__text">Cloned github.com/maya/tutti @ main (a41c9e2)</span></li><li><time>14:02:31</time><span class="log__text">Read src/api/client.ts, src/auth/token.ts</span></li><li><time>14:03:40</time><span class="log__text">Edited src/auth/token.ts  +48 −6</span></li><li><time>14:04:52</time><span class="log__text">Added test/auth/rate-limit.test.ts  +112</span></li><li><time>14:05:20</time><span class="log__text">Ran npm test: 12 passed, 2 failed</span></li><li><time>14:05:44</time><span class="log__text">Fixed window reset in src/auth/token.ts  +3 −1</span></li><li><time>14:06:13</time><span class="log__text log__text--now">Running npm test<span class="caret live" aria-hidden="true"></span></span></li></ol></details></div></div></main></div>
+  <div class="followup"><form class="composer" aria-label="New job" onsubmit="return false">
+  
+  <div class="composer__box">
+    <div class="composer__after"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 1 1 0 10h-2M8 12h8"/></svg>Runs after <code class="mono">3f2b9c41</code> succeeds</div>
+    <label class="visually-hidden" for="prompt">Prompt</label>
+    <textarea class="composer__text" id="prompt" rows="3" maxlength="65536" placeholder="Queue a follow-up. It runs after this job succeeds."></textarea>
+    <div class="composer__bar">
+      <label class="composer__kind"><span class="visually-hidden">Kind</span>
+        <select><option value="implement" selected>Implement</option><option value="spec">Spec</option><option value="design">Design</option><option value="test">Test</option><option value="review">Review</option><option value="custom">Custom</option></select><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label>
+      <button class="chip" type="button" aria-label="Repository: maya/tutti @ main"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg><span>maya/tutti @ main</span></button>
+      <button class="chip chip--wide" type="button" aria-label="Required capability: agent:claude"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg><span>agent:claude</span></button>
+      <button class="chip chip--wide" type="button" aria-label="Time limit: 30 minutes"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>30 min</span></button>
+      <button class="chip chip--opt" type="button" aria-expanded="false"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg><span>Options</span></button>
+      <div class="composer__send"><span class="composer__count" aria-hidden="true">0 / 65,536</span><button class="mic" type="button" aria-pressed="false" aria-label="Dictate prompt" title="Dictate"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></button><button class="send" type="submit" aria-label="Send job"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button></div>
+    </div>
+  </div>
+  <p class="composer__hint"><kbd>Enter</kbd> to send · <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line</p>
+</form></div>
+  </div>
+</div></div>
+<div class="backdrop"></div>
+<div class="dialog"><section class="dialog__panel" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-describedby="d-desc">
+  <div class="dialog__grabber" aria-hidden="true"></div>
+  <div class="dialog__header"><h2 class="dialog__title" id="d-title">Cancel “Add rate limiting to client token sign-in”?</h2>
+    <button class="btn btn--icon-sm dialog__close" type="button" aria-label="Close"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="dialog__body"><p id="d-desc">The agent on studio-mac stops now, and work it hasn’t pushed is lost. <strong class="text-strong">Write tests for the job draft validator</strong> depends on this job, so it won’t run.</p></div>
+  <div class="dialog__footer"><button class="btn" type="button" disabled>Keep running</button><button class="btn btn--danger" type="button" aria-busy="true" disabled><svg class="icon spin" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg>Cancelling…</button></div>
+</section></div>
+
+<nav class="mock-bar" aria-label="Mock navigation">
+  <a class="mock-bar__home" href="../../index.html" aria-label="All mocks">⌂</a>
+  <span class="mock-bar__screen">Cancel job</span>
+  <ul class="mock-bar__states"><li><a href="default.html">default</a></li><li><a href="busy.html" aria-current="page">busy</a></li><li><a href="failed.html">failed</a></li></ul>
+  <button type="button" data-theme-toggle aria-pressed="true">☀ Light</button>
+  <button type="button" data-chrome-toggle aria-label="Hide mock chrome">×</button>
+</nav>
+<script src="../../assets/mock.js"></script>
+</body>
+</html>

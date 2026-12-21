@@ -1,0 +1,222 @@
+{
+  "project": "Baton",
+  "required_states": {
+    "page": [
+      "default",
+      "loading",
+      "empty",
+      "error"
+    ],
+    "dialog": [
+      "default",
+      "busy",
+      "invalid"
+    ],
+    "notification": [
+      "info",
+      "success",
+      "warning",
+      "danger"
+    ]
+  },
+  "screens": [
+    {
+      "id": "brand",
+      "kind": "page",
+      "title": "Brand: logo & wordmark",
+      "states": [
+        "default"
+      ],
+      "route": "(design reference)",
+      "not_applicable": {
+        "loading": "A static brand sheet; nothing loads.",
+        "empty": "No collection on this page.",
+        "error": "No data to fail; the sheet is static."
+      }
+    },
+    {
+      "id": "connect",
+      "kind": "page",
+      "title": "Connect",
+      "states": [
+        "default",
+        "submitting",
+        "success",
+        "invalid",
+        "error",
+        "rate-limited",
+        "signed-out"
+      ],
+      "route": "/connect",
+      "not_applicable": {
+        "loading": "The form shows at once; nothing loads before it.",
+        "empty": "A sign-in form has no collection."
+      }
+    },
+    {
+      "id": "new-job",
+      "kind": "page",
+      "title": "New job",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "options",
+        "submitting",
+        "invalid",
+        "dictating",
+        "mic-blocked",
+        "no-dictation"
+      ],
+      "route": "/new",
+      "not_applicable": {}
+    },
+    {
+      "id": "jobs",
+      "kind": "page",
+      "title": "Jobs",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "no-results",
+        "filtered"
+      ],
+      "route": "/jobs",
+      "not_applicable": {}
+    },
+    {
+      "id": "job",
+      "kind": "page",
+      "title": "Job thread",
+      "states": [
+        "default",
+        "queued",
+        "blocked",
+        "succeeded",
+        "succeeded-json",
+        "failed",
+        "cancelled",
+        "reconnecting",
+        "loading",
+        "error"
+      ],
+      "route": "/jobs/:id",
+      "not_applicable": {
+        "empty": "A job always has its prompt and at least one event."
+      }
+    },
+    {
+      "id": "connection",
+      "kind": "page",
+      "title": "Connection",
+      "states": [
+        "default",
+        "loading",
+        "error"
+      ],
+      "route": "/connection",
+      "not_applicable": {
+        "empty": "There is always one connection: the address and token Baton signed in with."
+      }
+    },
+    {
+      "id": "not-found",
+      "kind": "page",
+      "title": "Not found",
+      "states": [
+        "default"
+      ],
+      "route": "/*",
+      "not_applicable": {
+        "loading": "A static page; nothing loads.",
+        "empty": "No collection.",
+        "error": "This page is itself the error."
+      }
+    },
+    {
+      "id": "cancel-job",
+      "kind": "dialog",
+      "title": "Cancel job",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "opens_from": "job",
+      "not_applicable": {
+        "invalid": "No inputs: the dialog only confirms."
+      }
+    },
+    {
+      "id": "sign-out",
+      "kind": "dialog",
+      "title": "Sign out",
+      "states": [
+        "default",
+        "busy"
+      ],
+      "opens_from": "connection",
+      "not_applicable": {
+        "invalid": "No inputs: the dialog only confirms.",
+        "failed": "Signing out only clears this device; it can’t fail on the network."
+      }
+    },
+    {
+      "id": "change-address",
+      "kind": "dialog",
+      "title": "Change address",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "opens_from": "connection",
+      "not_applicable": {}
+    },
+    {
+      "id": "replace-token",
+      "kind": "dialog",
+      "title": "Replace token",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "opens_from": "connection",
+      "not_applicable": {}
+    },
+    {
+      "id": "job-toast",
+      "kind": "notification",
+      "title": "Job update toast",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "stacked"
+      ],
+      "opens_from": "jobs",
+      "not_applicable": {}
+    },
+    {
+      "id": "connection-banner",
+      "kind": "notification",
+      "title": "Connection banner",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "persistent"
+      ],
+      "opens_from": "new-job",
+      "not_applicable": {}
+    }
+  ]
+}

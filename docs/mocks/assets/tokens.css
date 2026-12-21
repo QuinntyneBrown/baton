@@ -1,0 +1,280 @@
+/* ==========================================================================
+   Baton design tokens — the only place colours, sizes and durations live.
+
+   Taken from the Magic Patterns file "baton" (design "Baton", theme in its
+   index.css, and the "Baton Brand" sheet). Night, Paper and Ink are shared
+   with Tutti; Brass is Baton's own accent.
+
+   Tiers: primitives (--palette-*, --font-*) → semantic (--color-*, --space-*,
+   --radius-*, --shadow-*, --duration-*, --z-*) → components in ui.css.
+
+   Themes: Baton is dark first. :root is dark. Light applies with
+   [data-theme="light"], or when the OS prefers light and the page has not
+   forced [data-theme="dark"].
+
+   Accessibility adjustments from the Magic Patterns values (both noted in
+   docs/mocks/README.md): subtle text is #8f897f instead of #7d786f so it
+   reaches 4.5:1 on surfaces, and form controls get their own border
+   (--color-border-control) that reaches 3:1.
+   ========================================================================== */
+
+:root {
+  /* ---------- Primitives: brand colour ---------------------------------- */
+  --palette-night: #0e0d12;
+  --palette-ink: #16151a;
+  --palette-paper: #f6f3ee;
+  --palette-stone: #6f6a62;
+  --palette-ink-raised: #1d1c22;
+  --palette-brass: #e6b450;
+  --palette-brass-hover: #f0c46a;
+  --palette-brass-ink: #1a1408;
+  --palette-brass-deep: #7a560c;
+
+  /* ---------- Primitives: typography ------------------------------------ */
+  --font-family-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --font-size-2xs: 0.6875rem; /* 11px  prompt meta, counters (mono only) */
+  --font-size-xs: 0.75rem;    /* 12px  captions, pills, logs */
+  --font-size-sm: 0.875rem;   /* 14px  secondary text, lists */
+  --font-size-md: 0.9375rem;  /* 15px  prompts and replies */
+  --font-size-base: 1rem;     /* 16px  body */
+  --font-size-lg: 1.125rem;   /* 18px  lead */
+  --font-size-xl: 1.5rem;     /* 24px  page titles */
+  --font-size-2xl: 1.875rem;  /* 30px  connect headline */
+  --font-size-3xl: 2.25rem;   /* 36px  new job headline */
+  --font-size-4xl: 3rem;      /* 48px  brand type sample */
+  --font-size-display: 7rem;  /* 112px brand hero lockup */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.15;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.65;
+  --line-height-log: 1.5rem;
+
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-wordmark: -0.045em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.04em;
+
+  /* ---------- Semantic: typography roles -------------------------------- */
+  --text-caption: var(--font-weight-regular) var(--font-size-xs) / var(--line-height-normal) var(--font-family-sans);
+  --text-body-sm: var(--font-weight-regular) var(--font-size-sm) / var(--line-height-normal) var(--font-family-sans);
+  --text-body: var(--font-weight-regular) var(--font-size-base) / var(--line-height-relaxed) var(--font-family-sans);
+  --text-prompt: var(--font-weight-regular) var(--font-size-md) / var(--line-height-relaxed) var(--font-family-sans);
+  --text-label: var(--font-weight-medium) var(--font-size-sm) / var(--line-height-normal) var(--font-family-sans);
+  --text-title: var(--font-weight-semibold) var(--font-size-xl) / var(--line-height-snug) var(--font-family-sans);
+  --text-code: var(--font-weight-regular) var(--font-size-xs) / var(--line-height-log) var(--font-family-mono);
+
+  /* ---------- Semantic: spacing (4px base) ------------------------------ */
+  --space-0: 0;
+  --space-0-5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-2-5: 0.625rem;
+  --space-3: 0.75rem;
+  --space-3-5: 0.875rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* ---------- Semantic: layout ------------------------------------------ */
+  --layout-sidebar-width: 18rem;   /* 288px */
+  --layout-appbar-height: 3.5rem;  /* 56px mobile top bar */
+  --layout-header-height: 4rem;    /* 64px sidebar brand row, job header */
+  --layout-thread-max: 48rem;      /* conversation column */
+  --layout-list-max: 64rem;        /* jobs list */
+  --layout-form-max: 42rem;        /* connection settings */
+  --layout-auth-max: 28rem;        /* connect form */
+  --layout-brand-max: 72rem;
+  --layout-measure: 65ch;
+
+  /* ---------- Semantic: shape ------------------------------------------- */
+  --radius-xs: 0.25rem;  /* 4px  inline code */
+  --radius-sm: 0.375rem; /* 6px  segmented items, tags */
+  --radius-md: 0.5rem;   /* 8px  buttons, inputs */
+  --radius-lg: 0.75rem;  /* 12px notices, event log, send button */
+  --radius-xl: 1rem;     /* 16px composer, cards, dialogs */
+  --radius-full: 9999px;
+
+  /* ---------- Semantic: controls and targets ---------------------------- */
+  --control-height-xs: 1.75rem; /* 28px tags */
+  --control-height-sm: 2rem;    /* 32px chips, small buttons */
+  --control-height-md: 2.25rem; /* 36px icon buttons, send */
+  --control-height-lg: 2.5rem;  /* 40px inputs, nav buttons */
+  --control-height-xl: 2.75rem; /* 44px connect form */
+  --target-min: 1.5rem;
+  --target-comfortable: 2.75rem;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* ---------- Semantic: motion ------------------------------------------ */
+  --duration-fast: 150ms;      /* hover, colour */
+  --duration-base: 200ms;      /* reveal, options panel, chevrons */
+  --duration-slow: 220ms;      /* dialogs, sheets */
+  --duration-pulse: 1600ms;    /* live dot */
+  --duration-spin: 900ms;      /* busy spinner */
+  --ease-standard: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: ease-in-out;
+
+  /* ---------- Semantic: z-order ----------------------------------------- */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-overlay: 1200;
+  --z-modal: 1300;
+  --z-toast: 1500;
+  --z-tooltip: 1600;
+
+  /* ---------- Semantic: colour (dark, the default) ---------------------- */
+  --color-bg-canvas: var(--palette-night);
+  --color-bg-surface: var(--palette-ink);
+  --color-bg-raised: var(--palette-ink-raised);
+  --color-bg-hover: #24232a;
+  --color-bg-inverse: var(--palette-paper);
+  --color-bg-backdrop: rgb(5 4 8 / 0.72);
+
+  --color-fg-default: var(--palette-paper);
+  --color-fg-muted: #a8a298;
+  --color-fg-subtle: #8f897f;
+  --color-fg-inverse: var(--palette-ink);
+  --color-fg-link: var(--palette-brass);
+
+  --color-border-default: #2a2930;
+  --color-border-strong: #3a3841;
+  --color-border-control: #67626b;
+
+  --color-accent: var(--palette-brass);
+  --color-accent-hover: var(--palette-brass-hover);
+  --color-accent-subtle: #2a2315;
+  --color-fg-on-accent: var(--palette-brass-ink);
+  --color-fg-accent: var(--palette-brass);
+  --color-focus-ring: var(--palette-brass);
+
+  --color-mark-stick: var(--palette-paper);
+  --color-mark-arc: var(--palette-brass);
+  --color-mark-tile: var(--palette-ink);
+
+  /* Job statuses */
+  --color-running-fg: var(--palette-brass);
+  --color-running-bg: #2a2315;
+  --color-queued-fg: #a9b4c4;
+  --color-queued-bg: #1c1f25;
+  --color-queued-border: #3a4250;
+  --color-blocked-fg: #b49cff;
+  --color-blocked-bg: #211b33;
+  --color-success-fg: #5cc98d;
+  --color-success-bg: #14271c;
+  --color-success-border: #2c5a3f;
+  --color-fg-on-success: #0b1a12;
+  --color-danger-fg: #f2674f;
+  --color-danger-bg: #2c1512;
+  --color-danger-border: #6e2e23;
+  --color-cancelled-fg: #a8a298;
+  --color-cancelled-dot: #8f897f;
+  --color-cancelled-bg: #1d1c22;
+
+  /* Aliases the mock chrome (mock.css) expects */
+  --color-info-bg: var(--color-queued-bg);
+  --color-info-fg: var(--color-queued-fg);
+  --color-info-border: var(--color-queued-border);
+  --color-warning-bg: #2a2315;
+  --color-warning-fg: var(--palette-brass-hover);
+  --color-warning-border: var(--palette-brass-deep);
+
+  /* ---------- Semantic: elevation --------------------------------------- */
+  --shadow-color: 0 0 0;
+  --shadow-1: 0 1px 2px rgb(var(--shadow-color) / 0.4);
+  --shadow-2: 0 2px 6px rgb(var(--shadow-color) / 0.45), 0 1px 2px rgb(var(--shadow-color) / 0.3);
+  --shadow-3: 0 8px 24px rgb(var(--shadow-color) / 0.5), 0 2px 6px rgb(var(--shadow-color) / 0.35);
+  --shadow-4: 0 20px 48px rgb(var(--shadow-color) / 0.6), 0 4px 12px rgb(var(--shadow-color) / 0.4);
+
+  color-scheme: dark;
+}
+
+/* ---------- Light theme: Paper canvas, Ink text, deep brass for text ----- */
+[data-theme="light"] {
+  --color-bg-canvas: var(--palette-paper);
+  --color-bg-surface: #fbf9f5;
+  --color-bg-raised: #eeeae3;
+  --color-bg-hover: #e7e2da;
+  --color-bg-inverse: var(--palette-ink);
+  --color-bg-backdrop: rgb(22 21 26 / 0.45);
+  --color-fg-default: var(--palette-ink);
+  --color-fg-muted: #57524a;
+  --color-fg-subtle: var(--palette-stone);
+  --color-fg-inverse: var(--palette-paper);
+  --color-fg-link: var(--palette-brass-deep);
+  --color-border-default: #ddd7cd;
+  --color-border-strong: #c3bcb0;
+  --color-border-control: #8f897f;
+  --color-accent: var(--palette-brass);
+  --color-accent-hover: var(--palette-brass-hover);
+  --color-accent-subtle: #f6eacd;
+  --color-fg-on-accent: var(--palette-brass-ink);
+  --color-fg-accent: var(--palette-brass-deep);
+  --color-focus-ring: var(--palette-brass-deep);
+  --color-mark-stick: var(--palette-night);
+  --color-mark-arc: var(--palette-brass);
+  --color-mark-tile: var(--palette-ink);
+  --color-running-fg: var(--palette-brass-deep);
+  --color-running-bg: #f6eacd;
+  --color-queued-fg: #46536a;
+  --color-queued-bg: #e6eaf0;
+  --color-queued-border: #b8c2d1;
+  --color-blocked-fg: #5b3fc4;
+  --color-blocked-bg: #ece6fb;
+  --color-success-fg: #1c6e42;
+  --color-success-bg: #e1f1e7;
+  --color-success-border: #9fcfb2;
+  --color-fg-on-success: #ffffff;
+  --color-danger-fg: #b3321c;
+  --color-danger-bg: #fbe7e2;
+  --color-danger-border: #eba796;
+  --color-cancelled-fg: #57524a;
+  --color-cancelled-dot: var(--palette-stone);
+  --color-cancelled-bg: #eeeae3;
+  --color-warning-bg: #f6eacd;
+  --color-warning-fg: #5c4108;
+  --color-warning-border: #c9952e;
+  --shadow-color: 40 32 20;
+  --shadow-1: 0 1px 2px rgb(var(--shadow-color) / 0.08);
+  --shadow-2: 0 2px 6px rgb(var(--shadow-color) / 0.10), 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  --shadow-3: 0 8px 24px rgb(var(--shadow-color) / 0.14), 0 2px 6px rgb(var(--shadow-color) / 0.08);
+  --shadow-4: 0 20px 48px rgb(var(--shadow-color) / 0.22), 0 4px 12px rgb(var(--shadow-color) / 0.10);
+  color-scheme: light;
+}
+
+/* ---------- Preference overrides ---------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-border-default: var(--color-border-control);
+    --color-fg-subtle: var(--color-fg-muted);
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --color-focus-ring: Highlight;
+    --color-border-default: CanvasText;
+    --color-border-control: CanvasText;
+  }
+}
