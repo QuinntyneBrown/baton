@@ -22,10 +22,7 @@ then open the completed thread to read the review. The Angular client
 connects directly to Tutti, which handles authentication, scheduling, execution,
 and job history.
 
-**Project status** — The Angular build verifies a Tutti identity, restores access on reload, supports both themes and signs out offline. Job submission is still in development.
-The [local deployment instructions](docs/implementation-plan.md#local-deployment)
-cover [Baton](https://baton.local). The [implementation backlog](docs/issues/README.md#implementation-backlog)
-tracks the remaining workspace, job flows and release verification.
+[Baton 0.1.45](docs/release-0.1.45.md) supports text and schema jobs, live execution updates, history search, cancellation, dependency chains and device alerts. [Run the local checks](docs/local-release.md) or browse the [implementation backlog](docs/issues/README.md#implementation-backlog).
 The separate HTML previews use sample data and need no Tutti server or credentials.
 
 ## Quickstart
@@ -36,6 +33,12 @@ Clone the repository or download and extract a copy.
 git clone https://github.com/QuinntyneBrown/baton.git
 cd baton
 ```
+
+### Use the application
+
+Open [Baton](https://baton.local) on a machine with the [local gateway](docs/local-release.md). In Tutti, create a dedicated client that allows exactly `https://baton.local`. Enter the Tutti HTTPS address and token in Baton. Use **Check connection** to verify the client. The browser remembers this connection until you sign out or the token is revoked.
+
+Type a prompt in **New job**. Use **Options** to choose a repository, target capabilities, execution limits or a JSON schema. Press Enter to send, or Shift+Enter for another line. Open **All jobs** to find a result by title or ID. If the connection drops, keep editing and check the job history before sending again.
 
 ### Explore the screens
 

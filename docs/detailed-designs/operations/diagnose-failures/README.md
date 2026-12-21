@@ -60,3 +60,7 @@ Only approved fields reach local inspection.
 An outage ends after reconciliation completes.
 
 ![Behaviour — Measure recovery — Diagnose failures](diagrams/sequence-measure-recovery.png)
+
+## macOS release rehearsal
+
+On an existing Mac installation, publish hashed assets before replacing index.html by rename on the same volume. Preserve the active index in a separate directory. The gateway reads wwwroot on each request. Keep both sets of hashed files for in-flight requests and rollback. Check the local version, asset paths and stylesheet policy before publishing, verify the bytes returned by the trusted HTTPS origin, and restore the previous index on a mismatch. Rehearse rollback and restart the shared gateway only while no work is running. Repeat fresh browser checks after restart.

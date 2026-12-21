@@ -1,6 +1,6 @@
 # 043 — Deploy and verify the final local release
 
-**Status:** Open · **Type:** Slice · **Journey:** J31 · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** J31 · **Effort:** 2 days
 
 ## Goal
 
@@ -26,15 +26,17 @@ Close every coverage gap, rerun all checks against the tagged build and update s
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. N/A — Verification and release tooling only.
-- [ ] 4. N/A — Verification and release tooling only.
-- [ ] 5. N/A — Verification and release tooling only.
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and passing
-- [ ] 8. Requirement statuses, journeys and this issue's status updated
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. N/A — Verification and release tooling only.
+- [x] 4. N/A — Verification and release tooling only.
+- [x] 5. N/A — Verification and release tooling only.
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and passing
+- [x] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [042](042-live-suite.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
+
+Release v0.1.45 passed on 2026-12-21. See [release evidence](../release-0.1.45.md) and [setup and recovery](../local-release.md). Verified an identical clean build, full coverage, browser and worker suites, all four benchmarks, rollback to 0.1.42, redeployment, gateway restart and a second complete live run. The local service remains active. Native VoiceOver, a cold boot and multi-node execution were outside this run.

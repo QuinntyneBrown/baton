@@ -133,7 +133,7 @@ test('L2-038.1 L2-038.2 L2-038.3 L2-038.4 L2-039.1 L2-039.2 L2-040.1 L2-040.4 re
         },
         { key },
       );
-      await page.route('https://tutti.local/api/**', (r) => {
+      await page.route(/^https:\/\/tutti\.local(:9443)?\/api\//, (r) => {
         const url = new URL(r.request().url());
         if (url.pathname === '/api/client') {
           if (mode === 'busy' || is('connect/submitting')) return;
@@ -289,6 +289,7 @@ test('L2-038.1 L2-038.2 L2-038.3 L2-038.4 L2-039.1 L2-039.2 L2-040.1 L2-040.4 re
         if (id === 'connection-banner' && !['warning', 'info'].includes(state)) {
           mode = state === 'danger' ? 'danger' : 'error';
           await page.evaluate(() => window.dispatchEvent(new Event('offline')));
+          if (state === 'danger') authenticated = false;
           if (state === 'success') {
             await page.locator('.banner--danger').waitFor();
             mode = 'normal';
@@ -296,7 +297,69 @@ test('L2-038.1 L2-038.2 L2-038.3 L2-038.4 L2-039.1 L2-039.2 L2-040.1 L2-040.4 re
           }
         }
       }
-      await page.waitForTimeout(80);
+      // Never count a transition placeholder as the requested manifest state.
+      const markers: Record<string, string> = {
+        'connect/default': '#tok',
+        'connect/submitting': 'text=Checking token…',
+        'connect/success': '[type=submit].btn--success',
+        'connect/invalid': '#tok-err',
+        'connect/error': 'text=Could not verify',
+        'connect/rate-limited': 'text=Too many tries',
+        'connect/signed-out': 'text=Signed out.',
+        'new-job/default': '.newjob',
+        'new-job/loading': '.skeleton--joblink',
+        'new-job/empty': 'text=Your first job',
+        'new-job/error': 'text=Couldn’t load recent jobs',
+        'new-job/options': '.options',
+        'new-job/submitting': '[aria-label=Sending]',
+        'new-job/invalid': '.errors',
+        'new-job/dictating': '.voicebar',
+        'new-job/mic-blocked': 'text=Check microphone permission',
+        'new-job/no-dictation': 'text=Speech recognition is unavailable',
+        'jobs/default': '.joblist__row',
+        'jobs/loading': 'text=Loading jobs',
+        'jobs/empty': 'text=No jobs yet',
+        'jobs/error': 'text=Couldn’t load jobs',
+        'jobs/no-results': 'text=No jobs matching',
+        'jobs/filtered': '#filter-3[aria-selected=true]',
+        'job/default': '.status--running',
+        'job/queued': '.status--queued',
+        'job/blocked': '.status--blocked',
+        'job/succeeded': '.output pre',
+        'job/succeeded-json': 'text=Copy JSON',
+        'job/failed': '.status--failed',
+        'job/cancelled': '.status--cancelled',
+        'job/reconnecting': 'text=Reconnecting',
+        'job/loading': 'text=Loading job…',
+        'job/error': 'text=Couldn’t load job',
+        'connection/default': '.status--connected',
+        'connection/loading': 'text=Checking',
+        'connection/error': '.status--unreachable',
+        'not-found/default': '.lost',
+        'cancel-job/default': 'dialog[open]',
+        'cancel-job/busy': 'text=Cancelling…',
+        'cancel-job/failed': 'text=Couldn’t confirm cancellation',
+        'sign-out/default': 'dialog[open]',
+        'sign-out/busy': 'text=Signing out…',
+        'connection-banner/info': '.banner--running',
+        'connection-banner/success': '.banner--success',
+        'connection-banner/warning': 'text=Reconnecting',
+        'connection-banner/danger': 'text=revoked',
+        'connection-banner/persistent': '.banner--danger',
+      };
+      if (id === 'job-toast') {
+        if (state === 'stacked') await expect(page.locator('.toast')).toHaveCount(3);
+        else await expect(page.locator('.toast--' + state)).toBeVisible();
+      } else if (['change-address', 'replace-token'].includes(id)) {
+        await expect(dialog).toBeVisible();
+        if (state === 'busy') await expect(dialog.locator('.btn--primary')).toBeDisabled();
+        if (['invalid', 'failed'].includes(state))
+          await expect(dialog.getByRole('alert')).toBeVisible();
+      } else {
+        expect(markers[key], key).toBeTruthy();
+        await expect(page.locator(markers[key]).first(), key).toBeVisible({ timeout: 2500 });
+      }
+
       for (const width of widths) {
         await page.setViewportSize({ width, height: 800 });
         for (const theme of ['light', 'dark']) {
