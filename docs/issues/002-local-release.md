@@ -1,6 +1,6 @@
 # 002 — Make the Angular deployment repeatable
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days
 
 ## Goal
 
@@ -32,11 +32,11 @@ Mark steps that don't apply as N/A, with the reason.
 - [x] 4. Updated all Connect mock states with the release footer.
 - [x] 5. N/A — Reused the existing footer typography and tokens.
 - [x] 6. Detailed design written
-- [ ] 7. Acceptance tests written and passing
-- [ ] 8. Requirement statuses, journeys and this issue's status updated
+- [x] 7. Acceptance tests written and passing
+- [x] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [001](001-coverage-harness.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
 
-The L2-043.3 test failed before the version footer and passed with 0.1.0. A temporary host passed tools/local/smoke.mjs with its public certificate supplied explicitly. Browser trust, restart, fallback and rollback verification are pending. Keep this slice open until those checks pass.
+The L2-043.3 test failed before the version footer and passed with 0.1.0. A temporary host passed tools/local/smoke.mjs with its public certificate supplied explicitly. After clean npm ci, npm test and production build, Chrome passed npm --prefix frontend run test:deployed with normal trust at / and /connect. Verified deep links, asset contents, source exclusions and host restarts through 0.1.1 → 0.1.0 → 0.1.1. The Windows login shortcut matches the running executable and arguments. A full Windows sign-out was not performed.

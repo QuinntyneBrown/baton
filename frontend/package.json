@@ -1,12 +1,13 @@
 {
   "name": "baton",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:deployed": "playwright test e2e/deployment.spec.ts --reporter=line"
   },
   "private": true,
   "packageManager": "npm@11.19.1",
@@ -24,6 +25,7 @@
     "@angular/build": "^21.2.7",
     "@angular/cli": "^21.2.7",
     "@angular/compiler-cli": "^21.2.0",
+    "@playwright/test": "^1.66.1",
     "jsdom": "^28.0.0",
     "prettier": "^3.8.1",
     "typescript": "~5.9.2",
