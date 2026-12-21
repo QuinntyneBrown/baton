@@ -118,3 +118,7 @@ python -B "$tools/check_contrast.py" docs/design-system/tokens/tokens.css
 python -B .agents/skills/writing-html-mocks/scripts/check_mocks.py docs/mocks
 ```
 
+
+## Angular bindings
+
+Use the [native host directives](../../frontend/projects/components/directives.ts) to apply base classes and semantics without extra wrapper elements. Import only the directives a template uses. Keep labels, state, event handling and child markup in the feature template. The [brand mark](../../frontend/projects/components/brand-mark/brand-mark.ts) and [theme control](../../frontend/projects/components/theme-toggle/theme-toggle.ts) own their markup. Run the deployed theme test from frontend with `npx playwright test e2e/themes.spec.ts`. It reads the same contrast matrix used by the token validator.

@@ -4,7 +4,7 @@ Issue codes J01 through J31 refer to the ranks below, zero-padded. See the [deli
 
 Ranked by expected user value. Completing a job and getting its result come first, followed by protecting work, managing jobs and improving convenience. Rank reflects user impact. Build shared security and accessibility into each journey from the start.
 
-Completion measures working, tested Angular functionality. The identity-check preview covers part of J01. Journey completion still requires live verification. Effort estimates are remaining working days for one intermediate developer, including integration and tests. They assume Tutti provides the required APIs. Shared setup is counted once under connection.
+Completion measures working, tested Angular functionality. The deployed client verifies and restores identities. Job execution remains open. Effort estimates are remaining working days for one intermediate developer, including integration and tests. They assume Tutti provides the required APIs. Shared setup is counted once under connection.
 
 | Rank | Journey | Description | Complete | Effort (days) | L2 requirements |
 |---:|---|---|---:|---:|---|
@@ -28,7 +28,7 @@ Completion measures working, tested Angular functionality. The identity-check pr
 | 18 | Control scheduling | Set priority, time limits and retries after computer loss. | 0% | 1 | 014 |
 | 19 | Specify output and deduplication | Choose a result format and reuse matching jobs by key. | 0% | 1 | 016, 018 |
 | 20 | Sign out locally | Clear device access while keeping jobs available in Tutti. | 100% | 0 | 006, 035 |
-| 21 | Use accessible controls | Navigate by keyboard and hear status changes through assistive technology. | 0% | 2 | 040 |
+| 21 | Use accessible controls | Navigate by keyboard and hear status changes through assistive technology. | 10% | 1.8 | 040 |
 | 22 | Work across screen sizes | Use the workspace on phones, tablets and desktops. | 0% | 2 | 038 |
 | 23 | Monitor other jobs | Receive and dismiss updates without repeating alerts for the open job. | 0% | 2 | 032–033, 037 |
 | 24 | Check connectivity | Confirm the active client and whether Tutti is reachable. | 0% | 1 | 003 |
@@ -36,7 +36,7 @@ Completion measures working, tested Angular functionality. The identity-check pr
 | 26 | Change servers | Test a new address while retaining previous settings on failure. | 0% | 1 | 004 |
 | 27 | Enable background alerts | Opt into device notifications when jobs finish with Baton backgrounded. | 0% | 1.5 | 034 |
 | 28 | Dictate a prompt | Dictate editable text, stop recording or continue typing if unavailable. | 0% | 2.5 | 010–011 |
-| 29 | Choose a theme | Switch between light and dark views. | 0% | 0.5 | 039 |
+| 29 | Choose a theme | Switch between light and dark views. | 100% | 0 | 039 |
 
 ## Maintainer journeys
 

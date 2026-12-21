@@ -18,11 +18,11 @@
 
 Baton turns each message into a job for a computer on your network. For example,
 you might ask Tutti to review a change, watch the job move from queued to running,
-then open the completed thread to read the review. The planned Angular client
+then open the completed thread to read the review. The Angular client
 connects directly to Tutti, which handles authentication, scheduling, execution,
 and job history.
 
-**Project status** — The first Angular build checks a Tutti client identity.
+**Project status** — The Angular build verifies a Tutti identity, restores access on reload, supports both themes and signs out offline. Job submission is still in development.
 The [local deployment instructions](docs/implementation-plan.md#local-deployment)
 cover [Baton](https://baton.local). The [implementation backlog](docs/issues/README.md#implementation-backlog)
 tracks the remaining workspace, job flows and release verification.

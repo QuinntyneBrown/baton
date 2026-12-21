@@ -1,12 +1,30 @@
 import { version } from '../../package.json';
 import { Component, signal, inject, PendingTasks, DestroyRef } from '@angular/core';
 
+import { BrandMark } from '../../projects/components/brand-mark/brand-mark';
+import {
+  BatonSkipLink,
+  BatonFormField,
+  BatonTextField,
+  BatonInlineMessage,
+  BatonFormLayout,
+} from '../../projects/components/directives';
+import { ThemeToggle } from '../../projects/components/theme-toggle/theme-toggle';
 import { SignOut } from './sign-out/sign-out';
 import { SessionStore, Pair } from './session-store';
 
 @Component({
   selector: 'app-root',
-  imports: [SignOut],
+  imports: [
+    SignOut,
+    ThemeToggle,
+    BrandMark,
+    BatonSkipLink,
+    BatonFormField,
+    BatonTextField,
+    BatonInlineMessage,
+    BatonFormLayout,
+  ],
   host: {
     '(window:focus)': 'resume()',
     '(window:pagehide)': 'suspend()',
