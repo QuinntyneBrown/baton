@@ -12,6 +12,7 @@ export interface Summary {
   startedAt?: string;
   completedAt?: string;
   node?: string;
+  dependsOn?: string[];
   attemptCount?: number;
   reason?: string;
   waiting?: { message: string };

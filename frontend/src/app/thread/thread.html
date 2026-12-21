@@ -13,6 +13,9 @@
         {{ item.jobId }} <button class="btn btn--sm" (click)="copy(item.jobId)">Copy ID</button>
       </div>
       <p role="status">{{ copyStatus() }}</p>
+      @if (after()) {
+        <app-cancel [job]="item" (finished)="finishCancellation($event)" />
+      }
     </header>
     <section aria-label="Original request">
       <p class="prompt__bubble">{{ item.draft.prompt }}</p>

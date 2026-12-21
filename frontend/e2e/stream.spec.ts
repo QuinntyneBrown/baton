@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-024, L2-036, L2-037, L2-008, L2-025, L2-030, L2-014, L2-023, L2-015, L2-026
+// Traces to: L2-024, L2-036, L2-037, L2-008, L2-025, L2-030, L2-014, L2-023, L2-015, L2-026, L2-028, L2-029
 // Description: Follow authenticated execution updates.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -307,4 +307,80 @@ test('L2-026.1 L2-026.2 L2-026.3 describes failure, loss history and cancellatio
   await expect(main.locator('.log')).toContainText('lost computer');
   await expect(main.getByText('Cancel job', { exact: true })).toHaveCount(0);
   await expect(main.locator('.composer__text')).toBeEditable();
+});
+
+test('L2-028.1 L2-028.2 L2-029.1 L2-029.2 confirms once and waits for the terminal event', async ({
+  page,
+}) => {
+  await page.waitForURL('/new');
+  let posts = 0;
+  const gate = Promise.withResolvers<void>();
+  await page.route(api, (r) => r.fulfill({ json: job }));
+  await page.route('https://tutti.local/api/jobs?*', (r) =>
+    r.fulfill({
+      json: {
+        items: [
+          {
+            jobId: 'abcde000' + jobId.slice(8),
+            title: 'Dependent',
+            createdAt: job.startedAt,
+            status: 'Blocked',
+            dependsOn: [jobId],
+          },
+        ],
+      },
+    }),
+  );
+  await page.route(api + '/cancel', (r) => {
+    posts++;
+    expect(r.request().method()).toBe('POST');
+    return r.fulfill({ status: 202, json: { jobId, status: 'Running', cancelRequested: true } });
+  });
+  await page.route(api + '/events', async (r) => {
+    await gate.promise;
+    await r.fulfill({
+      contentType: 'text/event-stream',
+      body: 'event: status\ndata: ' + JSON.stringify({ jobId, status: 'Cancelled' }) + '\n\n',
+    });
+  });
+  await page.goto('/jobs/' + jobId);
+  const button = page.getByRole('button', { name: 'Cancel job', exact: true });
+  const dialog = page.getByRole('dialog');
+  for (const action of ['Close', 'Keep running', 'Escape']) {
+    await button.click({ timeout: 2000 });
+    await expect(dialog).toContainText('Compile');
+    await expect(dialog).toContainText('unpushed');
+    await expect(dialog).toContainText('Dependent');
+    if (action === 'Escape') await page.keyboard.press(action);
+    else await dialog.getByRole('button', { name: action }).click();
+    await expect(button).toBeFocused();
+  }
+  expect(posts).toBe(0);
+  await button.click();
+  await dialog.getByText('Cancel job').click();
+  await expect(page.getByRole('button', { name: 'Cancelling' })).toBeDisabled();
+  await expect(page.locator('main .status')).toHaveText('Running');
+  gate.resolve();
+  await expect(page.locator('main .status')).toHaveText('Cancelled');
+  await expect(button).toHaveCount(0);
+  expect(posts).toBe(1);
+});
+test('L2-029.3 L2-029.4 retries an uncertain cancellation and reconciles conflict', async ({
+  page,
+}) => {
+  await page.waitForURL('/new');
+  let calls = 0;
+  await page.route(api, (r) =>
+    r.fulfill({ json: { ...job, status: calls === 2 ? 'Succeeded' : 'Running' } }),
+  );
+  await page.route(api + '/cancel', (r) =>
+    ++calls === 1 ? r.abort() : r.fulfill({ status: 409 }),
+  );
+  await page.goto('/jobs/' + jobId);
+  await page.getByRole('button', { name: 'Cancel job' }).click();
+  await page.getByRole('dialog').getByText('Cancel job').click();
+  await page.locator('main').getByText('Try again').click();
+  await expect(page.locator('main .status')).toHaveText('Succeeded');
+  await expect(page.getByText('Cancel job')).toHaveCount(0);
+  expect(calls).toBe(2);
 });

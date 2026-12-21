@@ -1,3 +1,4 @@
+import { Cancel } from '../cancel/cancel';
 import { frames } from './events';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { guid, Jobs, active } from '../jobs';
@@ -13,6 +14,7 @@ export interface Job {
   attemptCount?: number;
   startedAt?: string;
   completedAt?: string;
+  cancelRequested?: boolean;
   cancelledBy?: { name: string };
   result?: { branch?: string; summary?: string; output?: unknown; outputErrors?: unknown[] };
   draft: {
@@ -32,6 +34,7 @@ export interface Job {
 
 @Component({
   selector: 'app-thread',
+  imports: [Cancel],
   templateUrl: './thread.html',
   styleUrl: './thread.scss',
 })
@@ -57,6 +60,15 @@ export class Thread {
   protected readonly state = signal<'loading' | 'unavailable' | 'error' | 'ready'>('loading');
   protected readonly copyStatus = signal('');
   protected readonly retry = signal(0);
+  private stream?: AbortController;
+  protected finishCancellation(job: Job) {
+    if (job.jobId !== this.job()?.jobId || !this.after()) return;
+    this.stream?.abort();
+    this.job.set(job);
+    this.jobs.observe(job);
+    this.disconnected.set(false);
+    void this.jobs.refresh(true);
+  }
   constructor() {
     effect((onCleanup) => {
       const job = this.job();
@@ -110,8 +122,10 @@ export class Thread {
       this.jobs.observe(job);
       this.job.set(job);
       this.state.set('ready');
-      if (active(job)) void this.follow(id, signal);
-      else void this.ledger(id, signal);
+      if (active(job)) {
+        this.stream = new AbortController();
+        void this.follow(id, AbortSignal.any([signal, this.stream.signal]));
+      } else void this.ledger(id, signal);
     } catch {
       if (!signal.aborted) this.state.set('error');
     }

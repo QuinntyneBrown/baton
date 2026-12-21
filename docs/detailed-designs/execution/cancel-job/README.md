@@ -14,7 +14,7 @@ Cancellation asks Tutti to stop unfinished work. A dependent job waits for the t
 
 The dialog opens only for Running, Queued or Blocked work. It derives known dependants from authorized summaries and names the computer when running. Escape, Close and Keep running return focus to the trigger before confirmation. A terminal update removes the action immediately.
 
-Confirmation checks the latest state and sets a busy flag before transport. The cancellation method and response format remain `<TO SUPPLY>`. A response and a concurrent event update the same indexed job. A late acknowledgement cannot replace an observed terminal outcome. Conflicting outcomes trigger a fresh read. A timeout retains the last known status and offers retry after rechecking.
+Confirmation checks the latest state and sets a busy flag before transport. POST to /api/jobs/{id}/cancel without a body. Check the 202 jobId, status and cancelRequested. Refresh detail on 409 or uncertain delivery and leave the event stream active while pending. A response and a concurrent event update the same indexed job. A late acknowledgement cannot replace an observed terminal outcome. Conflicting outcomes trigger a fresh read. A timeout retains the last known status and offers retry after rechecking.
 
 ## Requirements
 

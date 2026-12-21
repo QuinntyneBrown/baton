@@ -19,7 +19,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 9 | Keep working offline | Edit drafts offline and choose when to send after checking missed updates. | 100% | 0 | 031 |
 | 10 | Investigate an unsuccessful job | Understand why a job failed or who cancelled it and inspect the attempt history. | 100% | 0 | 026 |
 | 11 | Send again | Edit and resubmit a previous request while preserving its history. | 0% | 1.5 | 027 |
-| 12 | Cancel unfinished work | Review consequences, confirm or dismiss cancellation, and handle rejection. | 0% | 2 | 028–029 |
+| 12 | Cancel unfinished work | Review consequences, confirm or dismiss cancellation, and reconcile rejection or concurrent completion. | 100% | 0 | 028–029 |
 | 13 | Choose where work runs | Set title, kind, repository URL, optional ref, required capabilities and branch pushing. | 100% | 0 | 012–013 |
 | 14 | Navigate the workspace | Open recent jobs, history, settings or direct links and recover invalid links. | 100% | 0 | 007–008, 041 |
 | 15 | Find past work | Browse counts, search titles or full IDs by status, or retry loading history. | 100% | 0 | 019–021, 041 |

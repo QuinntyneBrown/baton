@@ -1,0 +1,36 @@
+@if (failed()) {
+  <p class="notice" role="alert">
+    Couldn’t confirm cancellation. <button class="btn" (click)="cancel()">Try again</button>
+  </p>
+} @else if (pending() || job().cancelRequested) {
+  <button class="btn" disabled>Cancelling…</button>
+} @else {
+  <button class="btn" (click)="dialog.showModal()">Cancel job</button>
+  <dialog
+    class="kit-dialog dialog__panel"
+    #dialog
+    aria-labelledby="cancel-title"
+    aria-describedby="cancel-description"
+  >
+    <div class="dialog__header">
+      <h2 id="cancel-title" class="dialog__title">Cancel “{{ job().draft.title }}”?</h2>
+      <button class="btn dialog__close" aria-label="Close" (click)="dialog.close()">×</button>
+    </div>
+    <div class="dialog__body" id="cancel-description">
+      @if (job().status === 'Running') {
+        <p>
+          Stopping the agent on {{ job().nodeName || 'this computer' }} will lose unpushed work.
+        </p>
+      } @else {
+        <p>This job will no longer run.</p>
+      }
+      @for (row of dependants(); track row.jobId) {
+        <p>{{ row.title }} depends on this job and cannot run if you cancel.</p>
+      }
+    </div>
+    <div class="dialog__footer">
+      <button class="btn" autofocus (click)="dialog.close()">Keep running</button>
+      <button class="btn btn--danger" (click)="dialog.close(); cancel()">Cancel job</button>
+    </div>
+  </dialog>
+}

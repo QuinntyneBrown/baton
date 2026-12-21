@@ -205,6 +205,11 @@ try {
   }
   expect(ids[0]).toBe(ids[1]);
   expect(ids[0]).not.toBe(ids[2]);
+  await first.getByRole("button", { name: "Cancel job" }).click();
+  await first.getByRole("dialog").getByText("Cancel job").click();
+  await expect(first.locator("main .status")).toHaveText("Cancelled", {
+    timeout: 10000,
+  });
   console.log(
     "Isolated worker passed history, thread refresh and second-client denial.",
   );
