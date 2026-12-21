@@ -42,7 +42,33 @@
   .sidebar__brand {
     display: none;
   }
-  .app__main {
-    min-height: calc(100dvh - var(--layout-appbar-height));
+  .app {
+    height: 100dvh;
   }
+}
+.workspace {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.app__main,
+.banner,
+.restore,
+.auth,
+.lost {
+  overflow-wrap: anywhere;
+}
+.toast-region {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-height: 40dvh;
+  overflow: auto;
+  flex-shrink: 0;
+  padding: var(--space-2);
+}
+app-toast {
+  max-width: var(--size-24rem);
 }

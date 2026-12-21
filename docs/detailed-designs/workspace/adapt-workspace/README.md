@@ -65,3 +65,7 @@ The modal owns keyboard focus only while open.
 ![Behaviour — Manage focus — Adapt the workspace](diagrams/sequence-manage-focus.png)
 
 A native toggle after the main region exposes Light theme and its pressed state. Apply the theme to the document root so dialogs inherit the same palette. Save only the palette name in local storage, independently of the verified session. Fall back to dark when storage is unavailable and keep the toggle functional in memory.
+
+## Layout audit
+
+Render each manifest state at every boundary width with long text. Test scroll width, dialog action reachability, fixed notices and keyboard focus in the deployed application. Capture both palettes for comparison with the corresponding HTML references.

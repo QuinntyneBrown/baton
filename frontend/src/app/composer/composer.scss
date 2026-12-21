@@ -9,3 +9,35 @@
 .composer__text {
   resize: vertical;
 }
+.composer__hint,
+.composer__bar,
+.options,
+.tag,
+.chip {
+  overflow-wrap: anywhere;
+}
+.field,
+.cluster,
+.tag,
+.chip,
+.options__grid {
+  min-width: 0;
+  max-width: 100%;
+}
+.tag,
+.chip {
+  height: auto;
+  white-space: normal;
+  word-break: break-word;
+}
+.tag button {
+  flex-shrink: 0;
+}
+.options__grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 768px) {
+  .options__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
