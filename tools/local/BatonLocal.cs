@@ -5,11 +5,11 @@ using System.Security.Cryptography.X509Certificates;
 
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions {
     ContentRootPath = AppContext.BaseDirectory,
-    WebRootPath = "wwwroot"
+    WebRootPath = args.Length == 2 ? args[1] : "wwwroot"
 });
 using var store = new X509Store(StoreName.My, StoreLocation.CurrentUser);
 store.Open(OpenFlags.ReadOnly);
-var certificate = store.Certificates.Find(X509FindType.FindByThumbprint, args.Single(), false)
+var certificate = store.Certificates.Find(X509FindType.FindByThumbprint, args[0], false)
     .Single(c => c.HasPrivateKey && c.MatchesHostname("baton.local"));
 builder.WebHost.ConfigureKestrel(server =>
     server.Listen(IPAddress.Parse("127.0.0.3"), 443, endpoint => endpoint.UseHttps(certificate)));

@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-001, L2-002, L2-036
+// Traces to: L2-001, L2-002, L2-036, L2-043
 // Description: Verify the local connection form and restrict token transport.
 import { TestBed } from '@angular/core/testing';
 import { afterEach, expect, it, vi } from 'vitest';
@@ -54,4 +54,10 @@ it('L2-001.3 L2-036.3 checks once via HTTPS and displays the verified client', a
       credentials: 'omit',
     }),
   );
+});
+
+it('L2-043.3 shows the running semantic version before sign-in', () => {
+  const fixture = TestBed.createComponent(App);
+  fixture.detectChanges();
+  expect(fixture.nativeElement.textContent).toMatch(/Baton \d+\.\d+\.\d+/);
 });

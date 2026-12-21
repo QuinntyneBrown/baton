@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+node tools/local/version.mjs
+git add VERSION frontend/package.json frontend/package-lock.json

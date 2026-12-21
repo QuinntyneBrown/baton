@@ -1,11 +1,13 @@
+import { version } from '../../package.json';
 import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
-  styleUrl: './app.css',
+  styleUrl: './app.scss',
 })
 export class App {
+  protected readonly version = version;
   protected readonly busy = signal(false);
   protected readonly visible = signal(false);
   protected readonly message = signal('');

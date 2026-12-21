@@ -1,0 +1,4 @@
+#!/bin/sh
+if command -v pwsh >/dev/null && test -f "$LOCALAPPDATA/BatonLocal/active.txt"; then
+  pwsh -NoProfile -File tools/local/deploy.ps1 -Automatic
+fi

@@ -26,15 +26,17 @@ Build on the existing preview. From clean dependencies provision loopback DNS, t
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. N/A — Static hosting only.
-- [ ] 4. N/A — Static hosting only.
-- [ ] 5. N/A — Static hosting only.
-- [ ] 6. Detailed design written
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Reviewed the existing Connection version display and Connect design.
+- [x] 4. Updated all Connect mock states with the release footer.
+- [x] 5. N/A — Reused the existing footer typography and tokens.
+- [x] 6. Detailed design written
 - [ ] 7. Acceptance tests written and passing
 - [ ] 8. Requirement statuses, journeys and this issue's status updated
 
 ## Notes
 
 Depends on [001](001-coverage-harness.md). Follow the [increment cycle](../implementation-plan.md#increment-cycle) and record evidence for this slice before closing.
+
+The L2-043.3 test failed before the version footer and passed with 0.1.0. A temporary host passed tools/local/smoke.mjs with its public certificate supplied explicitly. Browser trust, restart, fallback and rollback verification are pending. Keep this slice open until those checks pass.
