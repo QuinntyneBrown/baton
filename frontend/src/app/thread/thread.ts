@@ -24,6 +24,8 @@ export interface Job {
     kind: string;
     priority: string;
     maxAttempts?: number;
+    dedupKey?: string;
+
     timeLimitSeconds?: number;
     requiredCapabilities?: string[];
     dependsOn?: string[];
@@ -131,6 +133,10 @@ export class Thread {
     }
   }
 
+  protected reuse(job: Job) {
+    this.jobs.draft.restore(job.draft);
+    this.jobs.editDraft?.();
+  }
   protected attempt(item: Job) {
     return (
       item.attempt ?? Math.max(1, (item.attemptCount ?? 0) + (item.status === 'Failed' ? 0 : 1))

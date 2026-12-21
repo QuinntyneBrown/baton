@@ -36,6 +36,7 @@ export class Jobs {
   readonly restored = signal<number | null>(null);
   private dismiss?: number;
   check?: () => void;
+  editDraft?: () => void;
   openJob?: (id: string) => void;
   async reconcile() {
     const session = this.session;

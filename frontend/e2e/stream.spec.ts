@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-024, L2-036, L2-037, L2-008, L2-025, L2-030, L2-014, L2-023, L2-015, L2-026, L2-028, L2-029
+// Traces to: L2-024, L2-036, L2-037, L2-008, L2-025, L2-030, L2-014, L2-023, L2-015, L2-026, L2-028, L2-029, L2-027
 // Description: Follow authenticated execution updates.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -383,4 +383,44 @@ test('L2-029.3 L2-029.4 retries an uncertain cancellation and reconciles conflic
   await expect(page.locator('main .status')).toHaveText('Succeeded');
   await expect(page.getByText('Cancel job')).toHaveCount(0);
   expect(calls).toBe(2);
+});
+
+test('L2-027.1 L2-027.2 reuses all options without modifying the original', async ({ page }) => {
+  await page.waitForURL('/new');
+  const draft = {
+    ...job.draft,
+    priority: 'high',
+    maxAttempts: 4,
+    requiredCapabilities: ['mac'],
+    pushBranch: true,
+    repository: { url: 'https://example.invalid/test', ref: 'dev' },
+    output: { format: 'json', schema: { type: 'object' } },
+    dedupKey: 'Keep',
+    dependsOn: ['bbbbbbbb' + jobId.slice(8)],
+  };
+  let posts = 0;
+  await page.route(api, (r) => r.fulfill({ json: { ...job, status: 'Cancelled', draft } }));
+  await page.route(api + '/events', (r) =>
+    r.fulfill({ json: [{ jobId, type: 'JobCancelled', at: job.startedAt }] }),
+  );
+  await page.route('https://tutti.local/api/jobs', (r) => {
+    posts++;
+    expect(r.request().postDataJSON()).toMatchObject({ ...draft, prompt: 'Edited' });
+    return r.fulfill({ status: 400, json: { errors: { prompt: ['Keep editing.'] } } });
+  });
+  await page.goto('/jobs/' + jobId);
+  await page.getByRole('button', { name: 'Send again' }).click({ timeout: 2000 });
+  await expect(page).toHaveURL('/new');
+  const editor = page.locator('.composer__text');
+  await expect(editor).toHaveValue('Run build');
+  await editor.fill('');
+  await editor.press('Enter');
+  expect(posts).toBe(0);
+  await editor.fill('Edited');
+  await editor.press('Enter');
+  await expect(page.getByText('Keep editing.')).toBeVisible();
+  expect(posts).toBe(1);
+  await page.goBack();
+  await expect(page.locator('.prompt__bubble')).toHaveText('Run build');
+  await expect(page.locator('.log')).toContainText('JobCancelled');
 });

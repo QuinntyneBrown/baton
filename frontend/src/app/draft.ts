@@ -1,3 +1,4 @@
+import type { Job } from './thread/thread';
 import { signal, computed } from '@angular/core';
 
 export class Draft {
@@ -99,6 +100,23 @@ export class Draft {
   edit() {
     this.revision++;
     this.problem.set('');
+  }
+  restore(source: Job['draft']) {
+    this.reset();
+    this.prompt.set(source.prompt);
+    this.override.set(source.title);
+    this.kind.set(source.kind.toLowerCase());
+    this.repository(source.repository?.url ?? '');
+    this.ref.set(source.repository?.ref ?? '');
+    this.push.set(!!source.repository && !!source.pushBranch);
+    this.capabilities.set([...(source.requiredCapabilities ?? [])]);
+    this.dependencies.set([...(source.dependsOn ?? [])]);
+    this.minutes.set(String((source.timeLimitSeconds ?? 2700) / 60));
+    this.priority.set(source.priority?.toLowerCase() ?? 'normal');
+    this.attempts.set(String(source.maxAttempts ?? 3));
+    this.json.set(source.output?.format?.toLowerCase() === 'json');
+    this.schema.set(source.output?.schema ? JSON.stringify(source.output.schema, null, 2) : '');
+    this.key.set(source.dedupKey ?? '');
   }
   reset() {
     this.edit();

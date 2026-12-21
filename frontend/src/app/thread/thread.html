@@ -188,6 +188,9 @@
         } @else {
           <p>No branch push requested</p>
         }
+        <button class="btn" [disabled]="jobs.draft.pending()" (click)="reuse(item)">
+          Send again
+        </button>
       </section>
     }
     <ng-content />

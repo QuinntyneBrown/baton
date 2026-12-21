@@ -80,3 +80,7 @@ Tutti JobWorker fails schema mismatches. Treat a successful job with a JSON sche
 ## Terminal history
 
 Use the authenticated JSON events response for reopened terminal jobs. Match each ledger entry to the current ID and display only its type, timestamp, node and reason. A failed job counts consumed attempts. Prefer the reported cancelling client over a generic actor. Do not infer a successful push from a request.
+
+## Send again
+
+Copy the accepted draft into local editor signals. Clone arrays and serialize any schema as editable text. Keep the original request and ledger unchanged. Both thread and alert use the same draft loader. Do not use the owner retry endpoint.
