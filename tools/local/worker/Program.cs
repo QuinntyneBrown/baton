@@ -1,3 +1,4 @@
+using Tutti.Node.Seams;
 using System.Net;
 using System.Net.Sockets;
 using System.Text.Json;
@@ -25,6 +26,12 @@ try
     node.Services.GetRequiredService<FakeEnvironment>().Variables["PATH"] = root;
     await node.StartAsync();
     await node.Services.GetRequiredService<AgentRegistry>().ProbeAllAsync(CancellationToken.None);
+    node.Services.GetRequiredService<FakeAgentRunner>().Streaming = async (_, write, ct) => {
+        await write("Working");
+        await Task.Delay(1500, ct);
+        await write("done");
+        return new AgentRunResult(0, false);
+    };
     var tokens = node.Services.GetRequiredService<ClientTokenStore>();
     var clock = node.Services.GetRequiredService<FakeTimeProvider>();
     var stop = Task.Run(Console.ReadLine);

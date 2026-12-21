@@ -41,6 +41,47 @@
         </div>
       </dl>
     </section>
+    <section aria-label="Execution">
+      <p>
+        {{ item.nodeName || 'Awaiting computer' }} · Attempt
+        {{ item.attempt ?? (item.attemptCount ?? 0) + 1 }}
+      </p>
+      @if (clock(); as usage) {
+        <p>
+          {{ usage.label }}
+          @if (usage.percent !== null) {
+            · {{ usage.percent }}%
+          }
+        </p>
+        @if (usage.percent !== null) {
+          <progress [attr.aria-label]="usage.label" max="100" [value]="usage.percent"></progress>
+        }
+      }
+    </section>
+    @if (unreadable()) {
+      <p role="alert">An unreadable event was skipped. Reload to check the job.</p>
+    }
+    @if (disconnected()) {
+      <p role="status">
+        Updates interrupted.
+        <button class="btn" (click)="retry.set(retry() + 1)">Reload job</button>
+      </p>
+    }
+    @if (entries().length) {
+      <details class="log" open>
+        <summary>
+          Events <span class="log__count">{{ entries().length }}</span>
+        </summary>
+        <ol>
+          @for (entry of entries(); track entry) {
+            <li>
+              <time>{{ entry.time }}</time
+              ><span class="log__text">{{ entry.text }}</span>
+            </li>
+          }
+        </ol>
+      </details>
+    }
     <ng-content />
   } @else if (state() === 'loading') {
     <p role="status">

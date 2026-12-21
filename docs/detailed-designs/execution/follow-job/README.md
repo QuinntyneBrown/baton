@@ -67,3 +67,7 @@ The requested identity determines which snapshot can enter the view.
 The log updates independently of the one-second running clock.
 
 ![Behaviour — Track execution — Follow a job](diagrams/sequence-track-execution.png)
+
+## Snapshot handoff
+
+After verifying ownership, subscribe with the same session and route abort signal. Tutti sends its current state on subscription. Use stream IDs to reject repeats and refresh authoritative timing on transitions. Clock calculations use the current attempt start. Cancel the reader after terminal status or route teardown.

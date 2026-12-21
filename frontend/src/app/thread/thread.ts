@@ -1,10 +1,17 @@
-import { Component, effect, inject, input, signal } from '@angular/core';
-import { guid, Jobs } from '../jobs';
+import { frames } from './events';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { guid, Jobs, active } from '../jobs';
 
 export interface Job {
   jobId: string;
   client?: { id: string };
   status: string;
+  nodeName?: string;
+  attempt?: number;
+  attemptCount?: number;
+  startedAt?: string;
+  completedAt?: string;
+  result?: { summary?: string; output?: unknown };
   draft: {
     title: string;
     prompt: string;
@@ -30,9 +37,19 @@ export class Thread {
   protected readonly retry = signal(0);
   constructor() {
     effect((onCleanup) => {
+      const job = this.job();
+      if (!job || job.status !== 'Running') return;
+      this.now.set(Date.now());
+      const timer = setInterval(() => this.now.set(Date.now()), 1000);
+      onCleanup(() => clearInterval(timer));
+    });
+    effect((onCleanup) => {
       const id = this.id();
       this.retry();
       this.job.set(null);
+      this.entries.set([]);
+      this.unreadable.set(false);
+      this.disconnected.set(false);
       this.copyStatus.set('');
       if (!guid.test(id)) {
         this.state.set('unavailable');
@@ -70,6 +87,7 @@ export class Thread {
       if (this.jobs.accepted?.jobId === id) this.jobs.accepted = undefined;
       this.job.set(job);
       this.state.set('ready');
+      if (active(job)) void this.follow(id, signal);
     } catch {
       if (!signal.aborted) this.state.set('error');
     }
@@ -81,6 +99,123 @@ export class Thread {
       this.copyStatus.set('Copied');
     } catch {
       this.copyStatus.set('Select the text and copy it manually.');
+    }
+  }
+  protected readonly entries = signal<{ text: string; time: string }[]>([]);
+  protected readonly unreadable = signal(false);
+  protected readonly disconnected = signal(false);
+  private readonly now = signal(Date.now());
+  protected readonly clock = computed(() => {
+    const job = this.job();
+    if (!job?.startedAt) return;
+    const start = Date.parse(job.startedAt);
+    const end = job.completedAt ? Date.parse(job.completedAt) : this.now();
+    if (!Number.isFinite(end - start)) return;
+    const elapsed = Math.max(0, Math.floor((end - start) / 1000));
+    const limit = job.draft.timeLimitSeconds;
+    const format = (seconds: number) =>
+      Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+    return {
+      label: format(elapsed) + (limit ? ' of ' + format(limit) : ''),
+      percent: limit ? Math.min(100, Math.round((100 * elapsed) / limit)) : null,
+    };
+  });
+
+  private async follow(id: string, signal: AbortSignal) {
+    const seen = new Set<string>();
+    try {
+      const response = await this.jobs.request('/' + id + '/events', {
+        signal,
+        headers: { Accept: 'text/event-stream' },
+      });
+      if (
+        !response.ok ||
+        !response.body ||
+        !response.headers.get('content-type')?.startsWith('text/event-stream')
+      )
+        throw Error();
+      for await (const frame of frames(response.body)) {
+        if (signal.aborted) return;
+        if (frame.type === 'end') break;
+        if (frame.id && seen.has(frame.id)) continue;
+        let event;
+        try {
+          event = JSON.parse(frame.data);
+        } catch {
+          this.unreadable.set(true);
+          continue;
+        }
+        let text: string;
+        let time = new Date();
+        let terminal = false;
+        if (
+          frame.type === 'output' &&
+          typeof event?.line === 'string' &&
+          Number.isFinite(Date.parse(event.at))
+        ) {
+          text = event.line;
+          time = new Date(event.at);
+        } else if (
+          frame.type === 'status' &&
+          event?.jobId?.toLowerCase() === id.toLowerCase() &&
+          ['Running', 'Blocked', 'Queued', 'Succeeded', 'Failed', 'Cancelled'].includes(
+            event.status,
+          )
+        ) {
+          text = event.status;
+          const previous = this.job()!;
+          terminal = !active(event);
+          const next = {
+            ...previous,
+            status: text,
+            nodeName: event.computer ?? previous.nodeName,
+            attempt: event.attempt ?? previous.attempt,
+            completedAt: terminal ? (previous.completedAt ?? time.toISOString()) : undefined,
+          };
+          if (event.result) next.result = event.result;
+          this.job.set(next);
+          if (previous.status !== text || previous.attempt !== next.attempt) {
+            void this.jobs.refresh();
+            await this.sync(id, signal, next);
+            if (signal.aborted) return;
+          }
+        } else {
+          this.unreadable.set(true);
+          continue;
+        }
+        if (frame.id) seen.add(frame.id);
+        this.entries.update((entries) => [...entries, { text, time: time.toLocaleTimeString() }]);
+        if (terminal) return;
+      }
+    } catch {
+      if (signal.aborted) return;
+    }
+    if (!signal.aborted) this.disconnected.set(true);
+  }
+
+  private async sync(id: string, signal: AbortSignal, current: Job) {
+    try {
+      const response = await this.jobs.request('/' + id, {
+        signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
+      });
+      if (!response.ok) return;
+      const latest: Job = await response.json();
+      if (
+        !signal.aborted &&
+        latest.jobId === current.jobId &&
+        latest.status === current.status &&
+        this.jobs.owns(latest)
+      ) {
+        this.job.set({
+          ...current,
+          startedAt: latest.startedAt ?? current.startedAt,
+          completedAt: latest.completedAt ?? current.completedAt,
+          nodeName: latest.nodeName ?? current.nodeName,
+          result: latest.result ?? current.result,
+        });
+      }
+    } catch {
+      /* The stream still owns the last verified state. */
     }
   }
 }

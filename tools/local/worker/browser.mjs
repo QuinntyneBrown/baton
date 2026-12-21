@@ -73,6 +73,8 @@ try {
   const { jobId } = await response.json();
   await expect(first).toHaveURL("https://baton.local/jobs/" + jobId);
   await expect(first.locator(".composer__text")).toHaveValue("");
+  await expect(first.locator("main .status")).toHaveText("Succeeded",{timeout:20000});
+  await expect(first.locator(".log")).toContainText("done");
   await first.getByRole("link", { name: "All jobs" }).click();
   await first.locator(".joblist__row").first().click();
   await expect(first.locator("main")).toContainText(jobId);

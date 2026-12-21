@@ -16,7 +16,7 @@ export interface Summary {
   waiting?: { message: string };
   client?: { id: string };
 }
-export function active(job: Summary) {
+export function active(job: { status: string }) {
   return ['running', 'queued', 'blocked'].includes(job.status.toLowerCase());
 }
 
