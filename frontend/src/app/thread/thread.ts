@@ -13,13 +13,15 @@ export interface Job {
   attemptCount?: number;
   startedAt?: string;
   completedAt?: string;
-  result?: { summary?: string; output?: unknown; outputErrors?: unknown[] };
+  cancelledBy?: { name: string };
+  result?: { branch?: string; summary?: string; output?: unknown; outputErrors?: unknown[] };
   draft: {
     output?: { format: string; schema?: { type?: string } };
     title: string;
     prompt: string;
     kind: string;
     priority: string;
+    maxAttempts?: number;
     timeLimitSeconds?: number;
     requiredCapabilities?: string[];
     dependsOn?: string[];
@@ -109,11 +111,45 @@ export class Thread {
       this.job.set(job);
       this.state.set('ready');
       if (active(job)) void this.follow(id, signal);
+      else void this.ledger(id, signal);
     } catch {
       if (!signal.aborted) this.state.set('error');
     }
   }
 
+  protected attempt(item: Job) {
+    return (
+      item.attempt ?? Math.max(1, (item.attemptCount ?? 0) + (item.status === 'Failed' ? 0 : 1))
+    );
+  }
+  private async ledger(id: string, signal: AbortSignal) {
+    try {
+      const response = await this.jobs.request('/' + id + '/events', {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
+      });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (signal.aborted || !Array.isArray(data)) return;
+      this.entries.set(
+        data
+          .filter(
+            (entry) =>
+              entry?.jobId === id &&
+              typeof entry.type === 'string' &&
+              Number.isFinite(Date.parse(entry.at)),
+          )
+          .map((entry) => ({
+            text: [entry.type, entry.node, entry.reason]
+              .filter((value) => typeof value === 'string')
+              .join(' · '),
+            time: new Date(entry.at).toLocaleTimeString(),
+          })),
+      );
+    } catch {
+      /* Keep the final result available even without ledger history. */
+    }
+  }
   protected readonly structured = computed(() => {
     const job = this.job();
     const spec = job?.draft.output;
@@ -298,6 +334,8 @@ export class Thread {
           completedAt: latest.completedAt ?? current.completedAt,
           nodeName: latest.nodeName ?? current.nodeName,
           result: latest.result ?? current.result,
+          reason: latest.reason ?? current.reason,
+          cancelledBy: latest.cancelledBy ?? current.cancelledBy,
         });
       }
     } catch {

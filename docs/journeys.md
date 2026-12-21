@@ -17,7 +17,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 7 | Recover access | Resolve rejected credentials, rate limits or an unreachable host. | 100% | 0 | 002 |
 | 8 | Resume interrupted updates | Reconnect the event stream and replay missed events by cursor without duplicates. | 100% | 0 | 030, 042 |
 | 9 | Keep working offline | Edit drafts offline and choose when to send after checking missed updates. | 100% | 0 | 031 |
-| 10 | Investigate an unsuccessful job | Understand why a job failed or who cancelled it. | 0% | 1 | 026 |
+| 10 | Investigate an unsuccessful job | Understand why a job failed or who cancelled it and inspect the attempt history. | 100% | 0 | 026 |
 | 11 | Send again | Edit and resubmit a previous request while preserving its history. | 0% | 1.5 | 027 |
 | 12 | Cancel unfinished work | Review consequences, confirm or dismiss cancellation, and handle rejection. | 0% | 2 | 028–029 |
 | 13 | Choose where work runs | Set title, kind, repository URL, optional ref, required capabilities and branch pushing. | 100% | 0 | 012–013 |

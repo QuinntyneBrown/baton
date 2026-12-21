@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-024, L2-036, L2-037, L2-008, L2-025, L2-030, L2-014, L2-023, L2-015
+// Traces to: L2-024, L2-036, L2-037, L2-008, L2-025, L2-030, L2-014, L2-023, L2-015, L2-026
 // Description: Follow authenticated execution updates.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -254,4 +254,57 @@ test('L2-023.1 L2-023.2 L2-023.3 L2-015.4 explains waiting and preserves the log
   gate.resolve();
   await expect(main.locator('.log__text')).toHaveText(['Queued', 'Running']);
   await expect(main).not.toContainText('Waiting for a computer');
+});
+
+test('L2-026.1 L2-026.2 L2-026.3 describes failure, loss history and cancellation facts', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.waitForURL('/new');
+  let status = 'Failed';
+  await page.route(api, (r) =>
+    r.fulfill({
+      json: {
+        ...job,
+        status,
+        attemptCount: 2,
+        draft: { ...job.draft, maxAttempts: 2, pushBranch: true },
+        reason: '<img> worker timeout',
+        result: { summary: 'Stopped early', branch: 'tutti/fixture' },
+        cancelledBy: { name: 'Studio A' },
+        completedAt: job.startedAt,
+      },
+    }),
+  );
+  await page.route(api + '/events', (r) =>
+    r.fulfill({
+      json: [
+        {
+          type: 'JobRequeued',
+          jobId,
+          node: 'Computer A',
+          reason: 'lost computer',
+          at: job.startedAt,
+        },
+      ],
+    }),
+  );
+  await page.goto('/jobs/' + jobId);
+  const main = page.locator('main');
+  await expect(main).toContainText('Attempt 2 of 2', { timeout: 2000 });
+  await expect(main).toContainText('<img> worker timeout');
+  await expect(main.locator('img')).toHaveCount(0);
+  await expect(main).toContainText('tutti/fixture');
+  await main.getByText('Copy summary').click();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe('Stopped early');
+  status = 'Cancelled';
+  await page.reload();
+  await expect(main).toContainText('Cancelled by Studio A');
+  await expect(main.locator('time[datetime]')).toHaveAttribute('datetime', job.startedAt);
+  await expect(main.locator('.log')).toContainText('lost computer');
+  await expect(main.getByText('Cancel job', { exact: true })).toHaveCount(0);
+  await expect(main.locator('.composer__text')).toBeEditable();
 });

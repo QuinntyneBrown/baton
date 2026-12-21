@@ -76,3 +76,7 @@ Read result.summary and result.output independently from the terminal snapshot o
 ## Structured results
 
 Tutti JobWorker fails schema mismatches. Treat a successful job with a JSON schema and an output value without output errors as confirmation. Preserve the summary on absent output or contradictory shape. The output is a JSON value already decoded by the HTTP client. Format it once for both display and copying.
+
+## Terminal history
+
+Use the authenticated JSON events response for reopened terminal jobs. Match each ledger entry to the current ID and display only its type, timestamp, node and reason. A failed job counts consumed attempts. Prefer the reported cancelling client over a generic actor. Do not infer a successful push from a request.

@@ -86,8 +86,10 @@
     <section aria-label="Execution">
       @if (item.status !== 'Queued' && item.status !== 'Blocked') {
         <p>
-          {{ item.nodeName || 'Awaiting computer' }} · Attempt
-          {{ item.attempt ?? (item.attemptCount ?? 0) + 1 }}
+          {{ item.nodeName || 'Awaiting computer' }} · Attempt {{ attempt(item) }}
+          @if (item.draft.maxAttempts) {
+            of {{ item.draft.maxAttempts }}
+          }
         </p>
       }
       @if (clock(); as usage) {
@@ -155,6 +157,33 @@
         } @else if (text() !== null) {
           <pre [textContent]="text()"></pre>
           <button class="btn btn--sm" (click)="copy(text()!)">Copy output</button>
+        }
+      </section>
+    }
+    @if (item.status === 'Failed' || item.status === 'Cancelled') {
+      <section class="output" aria-label="Outcome">
+        <h2>
+          {{ item.status }}
+          @if (item.status === 'Cancelled' && item.cancelledBy) {
+            by {{ item.cancelledBy.name }}
+          }
+        </h2>
+        @if (item.completedAt) {
+          <time [attr.datetime]="item.completedAt">{{ finish(item.completedAt) }}</time>
+        }
+        @if (item.reason) {
+          <p>{{ item.reason }}</p>
+        }
+        @if (item.result?.summary; as summary) {
+          <p class="output__summary">{{ summary }}</p>
+          <button class="btn btn--sm" (click)="copy(summary)">Copy summary</button>
+        }
+        @if (item.result?.branch) {
+          <p>Pushed branch {{ item.result?.branch }}</p>
+        } @else if (item.draft.pushBranch) {
+          <p>Branch push unconfirmed</p>
+        } @else {
+          <p>No branch push requested</p>
         }
       </section>
     }
