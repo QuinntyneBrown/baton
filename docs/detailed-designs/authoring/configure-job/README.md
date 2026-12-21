@@ -75,3 +75,7 @@ The submission flow delegates duplicate detection to Tutti.
 ## Editing kind and title
 
 Use six pressed-state buttons in Options and a native compact select. Store both in the same draft. Keep the title editable beyond 200 characters with an inline correction and a live length hint.
+
+## Repository input
+
+Tutti ClientRoutes has no repository picker API. Accept HTTPS, SSH and git@ URLs directly. Keep branch push off by default. Omit an empty ref. Add lowercase capability names on Enter or Add and show removable tags. Include pending valid text on submission.

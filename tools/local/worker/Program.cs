@@ -44,7 +44,14 @@ try
         clock.Advance(TimeSpan.FromMilliseconds(100));
         await Task.Delay(100);
     }
-    await node.StopAsync();
+    using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(3));
+    var shutdown = node.StopAsync(timeout.Token);
+    while (!shutdown.IsCompleted)
+    {
+        clock.Advance(TimeSpan.FromMilliseconds(100));
+        await Task.Delay(10);
+    }
+    await shutdown;
 }
 finally
 {

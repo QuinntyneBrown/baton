@@ -50,6 +50,7 @@ try {
     (request, response) => {
       if (request.method === "GET" && request.url.endsWith("/events")) {
         stream = response;
+        response.on("pipe",source=>response.on("close",()=>source.destroy()));
         if (request.headers["last-event-id"]) resumed = true;
       }
       gateway.handleRequest(request, response);
@@ -61,6 +62,7 @@ try {
   browser = await chromium.launch({ channel: "chrome" });
   async function connect(token) {
     const page = await browser.newPage();
+    page.setDefaultTimeout(6000);
     await page.goto("https://baton.local/connect");
     await page.locator("#addr").fill(origin);
     await page.locator("#tok").fill(token);
@@ -113,6 +115,18 @@ try {
   await expect(other.locator("main")).toContainText("Job unavailable");
   await other.getByRole("navigation").getByText("All jobs").click();
   await expect(other.locator("main")).toContainText("No jobs yet");
+  for (const push of [false, true]) {
+    await first.getByRole("link", { name: "New job" }).click();
+    await first.locator(".composer__text").fill("Disposable repository check " + (push ? "with push" : "without push"));
+    await first.getByRole("button", { name: "Options" }).click();
+    await first
+      .getByLabel("Repository", { exact: true })
+      .fill("https://example.invalid/fixture.git");
+    if (push) await first.getByRole("switch", { name: "Push branch" }).click();
+    await first.getByRole("button", { name: "Send", exact: true }).click();
+    await expect(first.locator(".settings")).toContainText("fixture.git");
+    await expect(first.locator(".settings")).toContainText(push ? "Yes" : "No");
+  }
   console.log(
     "Isolated worker passed history, thread refresh and second-client denial.",
   );

@@ -19,6 +19,7 @@ export interface Job {
     priority: string;
     timeLimitSeconds?: number;
     requiredCapabilities?: string[];
+    pushBranch?: boolean;
     repository?: { url: string; ref?: string };
   };
 }

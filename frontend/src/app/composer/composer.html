@@ -51,6 +51,75 @@
               }
             </div>
           </div>
+          <div class="field">
+            <label for="repo">Repository</label>
+            <input
+              id="repo"
+              class="input input--mono"
+              placeholder="https://…"
+              #repo
+              [value]="draft.url()"
+              (input)="draft.repository(repo.value)"
+            />
+            @if (attempted() && !draft.validRepo()) {
+              <p class="composer__error" role="alert">
+                Use an HTTPS, SSH or git@ repository URL of up to 2,048 characters and a ref up to
+                255 characters.
+              </p>
+            }
+          </div>
+          <div class="field">
+            <label for="ref">Ref</label>
+            <input
+              id="ref"
+              class="input input--mono"
+              #ref
+              [disabled]="!draft.url().trim()"
+              [value]="draft.ref()"
+              (input)="draft.ref.set(ref.value)"
+              placeholder="Default branch"
+            />
+          </div>
+          <div class="field">
+            <label for="caps">Required capabilities</label>
+            <div class="cluster">
+              @for (cap of draft.capabilities(); track cap) {
+                <span class="tag"
+                  >{{ cap
+                  }}<button [attr.aria-label]="'Remove ' + cap" (click)="draft.remove(cap)">
+                    ×
+                  </button></span
+                >
+              }
+            </div>
+            <div class="cluster">
+              <input
+                id="caps"
+                class="input"
+                #caps
+                [value]="draft.capability()"
+                (input)="draft.capability.set(caps.value)"
+                (keydown.enter)="$event.preventDefault(); draft.add()"
+                placeholder="agent:claude"
+              />
+              <button class="btn" (click)="draft.add()">Add</button>
+            </div>
+            <p class="field__hint">Only computers with all of these can run the job.</p>
+            @if (draft.capError()) {
+              <p class="composer__error" role="alert">{{ draft.capError() }}</p>
+            }
+          </div>
+          <div class="field">
+            <span id="push">Push branch</span>
+            <button
+              role="switch"
+              class="switch"
+              aria-labelledby="push"
+              [disabled]="!draft.url().trim()"
+              [attr.aria-checked]="draft.push()"
+              (click)="draft.edit(); draft.push.set(!draft.push())"
+            ></button>
+          </div>
         </div>
       </section>
     }
@@ -71,6 +140,11 @@
       >
         Options
       </button>
+      @if (draft.url().trim()) {
+        <button class="chip" (click)="expanded.set(true)">
+          {{ draft.url().trim().split('/').pop() }}{{ draft.ref() ? ' @ ' + draft.ref() : '' }}
+        </button>
+      }
       <div class="composer__send">
         <span class="composer__count">{{ count() }} / 65,536</span>
         <button

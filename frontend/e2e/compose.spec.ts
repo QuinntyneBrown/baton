@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-009, L2-012, L2-017, L2-041, L2-018
+// Traces to: L2-009, L2-012, L2-017, L2-041, L2-018, L2-013
 // Description: Compose a job using keyboard or starters.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -162,4 +162,53 @@ test('L2-012.1 L2-012.2 L2-012.3 L2-017.1 L2-017.2 synchronizes six kinds and co
     await expect(page.getByText('Change prompt.')).toBeVisible();
   }
   expect(submitted).toEqual(kinds.map((k) => k.toLowerCase()));
+});
+
+test('L2-013.1 L2-013.2 L2-013.3 L2-013.4 maps repository, optional ref and required capabilities', async ({
+  page,
+}) => {
+  const prompt = page.locator('.composer__text');
+  await prompt.fill('Build');
+  await page.getByRole('button', { name: 'Options' }).click();
+  const repo = page.getByLabel('Repository', { exact: true });
+  const push = page.getByRole('switch', { name: 'Push branch' });
+  const ref = page.getByLabel('Ref', { exact: true });
+  const cap = page.getByLabel('Required capabilities');
+  await expect(push).toBeDisabled({ timeout: 2000 });
+  for (const name of ['agent:claude', 'gpu', 'gpu', 'mac']) {
+    await cap.fill(name);
+    await cap.press('Enter');
+  }
+  await page.getByRole('button', { name: 'Remove mac' }).click();
+  const url = 'https://example.invalid/fixture.git';
+  await repo.fill(url);
+  await ref.fill('main');
+  await push.click();
+  const bodies: any[] = [];
+  await page.route('https://tutti.local/api/jobs', async (r) => {
+    bodies.push(r.request().postDataJSON());
+    await r.fulfill({ status: 400, json: { errors: { prompt: ['Edit draft.'] } } });
+  });
+  const send = async () => {
+    await prompt.press('Enter');
+    await expect(page.getByText('Edit draft.')).toBeVisible();
+  };
+  await expect(page.locator('.composer__bar')).toContainText('fixture.git @ main');
+  await send();
+  expect(bodies[0]).toMatchObject({
+    repository: { url, ref: 'main' },
+    pushBranch: true,
+    requiredCapabilities: ['agent:claude', 'gpu'],
+  });
+  await ref.fill('');
+  await push.click();
+  await send();
+  expect(bodies[1].repository).toEqual({ url });
+  expect(bodies[1].pushBranch).toBe(false);
+  await push.click();
+  await repo.fill('');
+  await expect(push).toBeDisabled();
+  await send();
+  expect(bodies[2].repository).toBeUndefined();
+  expect(bodies[2].pushBranch).toBe(false);
 });

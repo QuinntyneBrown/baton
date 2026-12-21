@@ -20,6 +20,10 @@
             <dt>Repository</dt>
             <dd>{{ repo.url }} @ {{ repo.ref || 'default' }}</dd>
           </div>
+          <div>
+            <dt>Push branch</dt>
+            <dd>{{ item.draft.pushBranch ? 'Yes' : 'No' }}</dd>
+          </div>
         }
         <div>
           <dt>Capabilities</dt>

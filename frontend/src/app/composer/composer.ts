@@ -44,11 +44,13 @@ export class Composer {
     const draft = this.draft;
     if (draft.pending() || this.jobs.offline()) return;
     this.attempted.set(true);
-    if (this.badTitle()) this.expanded.set(true);
+    const invalid = !draft.add() || !draft.validRepo();
+    if (this.badTitle() || invalid) this.expanded.set(true);
+    if (invalid) return;
     if (this.badTitle() || this.badPrompt()) return;
 
     const revision = draft.revision;
-    const body = JSON.stringify({ prompt: this.prompt(), title: this.title(), kind: this.kind() });
+    const body = JSON.stringify(draft.payload());
     draft.pending.set(true);
     draft.uncertain.set(false);
     draft.problem.set('');
