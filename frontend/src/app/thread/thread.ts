@@ -83,7 +83,7 @@ export class Thread {
       const id = this.id();
       this.retry();
       this.job.set(null);
-      this.entries.set([]);
+      this.replaceLog([]);
       this.unreadable.set(false);
       this.disconnected.set(false);
       this.copyStatus.set('');
@@ -151,7 +151,7 @@ export class Thread {
       if (!response.ok) return;
       const data = await response.json();
       if (signal.aborted || !Array.isArray(data)) return;
-      this.entries.set(
+      this.replaceLog(
         data
           .filter(
             (entry) =>
@@ -203,7 +203,26 @@ export class Thread {
       this.copyStatus.set('Select the text and copy it manually.');
     }
   }
-  protected readonly entries = signal<{ text: string; time: string }[]>([]);
+  private entries: { text: string; time: string }[] = [];
+  protected readonly total = signal(0);
+  protected readonly offset = signal(0);
+  protected readonly pageSize = 250;
+  protected readonly latest = computed(() =>
+    Math.max(0, Math.floor((this.total() - 1) / this.pageSize) * this.pageSize),
+  );
+  protected readonly visible = computed(() => {
+    const from = this.offset();
+    return this.entries.slice(from, Math.min(this.total(), from + this.pageSize));
+  });
+  private replaceLog(entries: typeof this.entries) {
+    this.entries = entries;
+    this.offset.set(0);
+    this.total.set(entries.length);
+  }
+  protected showEvents(from: number, list: HTMLOListElement) {
+    this.offset.set(Math.max(0, Math.min(this.latest(), from)));
+    list.scrollTop = 0;
+  }
   protected readonly unreadable = signal(false);
   protected readonly disconnected = signal(false);
   private readonly now = signal(Date.now());
@@ -312,7 +331,7 @@ export class Thread {
             continue;
           }
           if (reset) {
-            this.entries.set([]);
+            this.replaceLog([]);
             reset = false;
           }
           this.disconnected.set(false);
@@ -321,7 +340,8 @@ export class Thread {
             seen.add(frame.id);
             cursor = frame.id;
           }
-          this.entries.update((entries) => [...entries, { text, time: time.toLocaleTimeString() }]);
+          this.entries.push({ text, time: time.toLocaleTimeString() });
+          this.total.set(this.entries.length);
           if (terminal) return;
         }
       } catch {

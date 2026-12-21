@@ -118,13 +118,39 @@
         <button class="btn" (click)="retry.set(retry() + 1)">Reload job</button>
       </p>
     }
-    @if (entries().length) {
+    @if (total()) {
       <details class="log" open>
         <summary>
-          Events <span class="log__count">{{ entries().length }}</span>
+          Events <span class="log__count">{{ total() }}</span>
         </summary>
-        <ol>
-          @for (entry of entries(); track entry) {
+        @if (total() > pageSize) {
+          <div class="cluster" role="group" aria-label="Event pages">
+            <button
+              class="btn btn--sm"
+              [disabled]="offset() === 0"
+              (click)="showEvents(offset() - pageSize, list)"
+            >
+              Earlier events
+            </button>
+            <span>{{ offset() + 1 }}–{{ offset() + visible().length }}</span>
+            <button
+              class="btn btn--sm"
+              [disabled]="offset() === latest()"
+              (click)="showEvents(offset() + pageSize, list)"
+            >
+              Newer events
+            </button>
+            <button
+              class="btn btn--sm"
+              [disabled]="offset() === latest()"
+              (click)="showEvents(latest(), list)"
+            >
+              Latest events
+            </button>
+          </div>
+        }
+        <ol #list [start]="offset() + 1" tabindex="0" aria-label="Execution events">
+          @for (entry of visible(); track entry) {
             <li>
               <time>{{ entry.time }}</time><span class="log__text">{{ entry.text }}</span>
             </li>

@@ -75,3 +75,7 @@ After verifying ownership, subscribe with the same session and route abort signa
 ## Waiting for prerequisites
 
 Resolve dependsOn against authorized summaries. Keep unknown IDs unavailable. Detect dependency-failed from the final reason as well as failed and cancelled indexed prerequisites. Prefer the waiting message from a status event and preserve the event log across transitions.
+
+## Long threads
+
+Append to a per-thread array and signal its length. Render up to 250 records from the current offset. The page stays put as the count grows. Earlier, Newer and Latest controls let readers move explicitly without scrolling past thousands of records. Clear the offset and records together on replay reset or thread change. Count active timers and open streams at the browser boundary after actual route switches. Measure the first painted count covering each arrival and walk every page to verify its contents.

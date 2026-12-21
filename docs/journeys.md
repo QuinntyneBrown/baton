@@ -11,7 +11,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 | 1 | Connect to Tutti | Verify an address and token, then confirm the connected client and identify the release. | 100% | 0 | 001, 036 |
 | 2 | Write a prompt | Start from a suggestion or edit multiline instructions and check the destination. | 100% | 0 | 009, 041 |
 | 3 | Submit a job | Correct draft errors, send once, preserve later edits and open the accepted job. | 100% | 0 | 017–018, 041 |
-| 4 | Follow live progress | See the request, settings, computer, attempts, elapsed time and ordered events. | 70% | 1.8 | 022, 024, 037, 042 |
+| 4 | Follow live progress | See the request, settings, computer, attempts, elapsed time and ordered events. | 100% | 0 | 022, 024, 037, 042 |
 | 5 | Use a result | Read and copy multiline text, JSON or individual result fields. | 100% | 0 | 025, 037 |
 | 6 | Resume a private session | Restore access while keeping other clients’ job details and events and credentials private. | 100% | 0 | 035–037 |
 | 7 | Recover access | Resolve rejected credentials, rate limits or an unreachable host. | 100% | 0 | 002 |
