@@ -95,6 +95,11 @@ try {
     first.locator(".log").getByText("Working", { exact: true }),
   ).toHaveCount(1);
   await first.getByRole("link", { name: "All jobs" }).click();
+  await first.getByRole("tab", { name: /Succeeded/ }).click();
+  await first.getByRole("searchbox").fill(jobId.toUpperCase());
+  await expect(first.locator(".joblist__row")).toHaveCount(1);
+  await first.getByRole("searchbox").fill("no such title");
+  await first.getByRole("button", { name: "Clear search" }).click();
   await first.locator(".joblist__row").first().click();
   await expect(first.locator("main")).toContainText(jobId);
   await first.reload();

@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-019, L2-021, L2-037, L2-007, L2-022, L2-035, L2-008
+// Traces to: L2-019, L2-021, L2-037, L2-007, L2-022, L2-035, L2-008, L2-020
 // Description: Inspect paged job history without rendering untrusted markup.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
@@ -182,7 +182,7 @@ test('L2-019.3 L2-008.3 L2-035.5 polls concurrent jobs without terminal regressi
   await page.clock.install();
   await page.reload();
   await expect(page.locator('.newjob')).toBeVisible();
-  await expect(page.getByText("Your first job will appear here.")).toBeVisible();
+  await expect(page.getByText('Your first job will appear here.')).toBeVisible();
   let calls = 0;
   await page.route('https://tutti.local/api/jobs?*', (r) => {
     calls++;
@@ -206,4 +206,49 @@ test('L2-019.3 L2-008.3 L2-035.5 polls concurrent jobs without terminal regressi
   await page.waitForURL('/connect');
   await page.clock.fastForward(60000);
   expect(calls).toBe(3);
+});
+
+test('L2-020.1 L2-020.2 L2-020.3 intersects status and search across pages', async ({ page }) => {
+  let completed = false;
+  await page.route('https://tutti.local/api/jobs?*', (r) => {
+    const items = rows.map((row, i) =>
+      i === 1
+        ? {
+            ...row,
+            title: 'Handle reconnection',
+            jobId: 'a81c10ab' + row.jobId.slice(8),
+            status: completed ? 'Succeeded' : 'Queued',
+          }
+        : i === 4
+          ? { ...row, jobId: '9b1e6d42' + row.jobId.slice(8) }
+          : row,
+    );
+    return r.fulfill({
+      json: r.request().url().includes('cursor=')
+        ? { items: items.slice(3) }
+        : { items: items.slice(0, 3), nextCursor: 'more' },
+    });
+  });
+  await page.getByRole('link', { name: 'All jobs' }).click();
+  const tab = (name: string) => page.getByRole('tab', { name });
+  const list = page.locator('.joblist__row');
+  await tab('Failed').click({ timeout: 3000 });
+  await expect(list).toHaveCount(1);
+  await expect(list).toContainText('9b1e6d42');
+  await expect(page.locator('main')).toContainText('1 of 1');
+  await tab('In progress').click();
+  const search = page.getByRole('searchbox');
+  for (const text of ['A81C', 'reconnection', '000000000001']) {
+    await search.fill(text);
+    await expect(list).toHaveCount(1);
+    await expect(list).toContainText('Handle reconnection');
+  }
+  await search.fill('unknown');
+  await expect(page.locator('main')).toContainText('unknown');
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  await expect(list).toHaveCount(3);
+  completed = true;
+  await page.getByRole('button', { name: 'Refresh jobs' }).click();
+  await expect(list).toHaveCount(2);
+  await expect(tab('In progress')).toHaveAttribute('aria-selected', 'true');
 });

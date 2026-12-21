@@ -64,3 +64,7 @@ The first successful response distinguishes an empty account from a retrieval fa
 Full-list totals remain independent of the visible subset.
 
 ![Behaviour — Filter and update — Find jobs](diagrams/sequence-filter-and-update.png)
+
+## Filter state
+
+Keep the selected status and search query on the history view across list updates. Use the selected status total as the denominator. Left, Right, Home and End move focus and selection together.

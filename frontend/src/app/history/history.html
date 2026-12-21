@@ -20,38 +20,73 @@
     </div>
   } @else {
     <p class="page-sub">{{ jobs.rows().length }} jobs · {{ jobs.counts()[1] }} in progress</p>
-    <div class="tabs">
+    <div class="search" role="search">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <input
+        #search
+        class="input"
+        type="search"
+        aria-label="Search jobs"
+        placeholder="Search titles or job IDs"
+        [value]="query()"
+        (input)="query.set(search.value)"
+      />
+    </div>
+    <div class="tabs" role="tablist" aria-label="Filter jobs by status" (keydown)="move($event)">
       @for (label of labels; track label) {
-        <span class="tab"
-          >{{ label }} <span class="tab__count">{{ jobs.counts()[$index] }}</span></span
+        <button
+          class="tab"
+          role="tab"
+          [id]="'filter-' + $index"
+          [attr.aria-selected]="tab() === $index"
+          [tabIndex]="tab() === $index ? 0 : -1"
+          aria-controls="jobs-panel"
+          (click)="tab.set($index)"
         >
+          {{ label }} <span class="tab__count">{{ jobs.counts()[$index] }}</span>
+        </button>
       }
     </div>
-    <div class="joblist__head" aria-hidden="true">
-      <span>Status</span><span>Job</span><span>Kind</span><span>Computer</span><span>Updated</span>
-    </div>
-    <ul class="joblist">
-      @for (row of jobs.rows(); track row.jobId) {
-        <li>
-          <a class="joblist__row" [href]="'/jobs/' + row.jobId">
-            <span class="joblist__status"
-              ><span class="status" [class]="'status--' + row.status.toLowerCase()">{{
-                row.status
-              }}</span></span
-            >
-            <span class="joblist__job"
-              ><span class="joblist__title truncate">{{ row.title }}</span>
-              <span class="joblist__id"
-                >{{ row.jobId.slice(0, 8) }}
-                <span class="joblist__why">{{ row.waiting?.message || row.reason }}</span></span
-              ></span
-            >
-            <span class="joblist__kind">{{ row.kind }}</span>
-            <span class="joblist__computer truncate">{{ row.node || '—' }}</span>
-            <span class="joblist__when">{{ relative(row) }}</span>
-          </a>
-        </li>
+    <section role="tabpanel" id="jobs-panel" [attr.aria-labelledby]="'filter-' + tab()">
+      <p class="page-sub" role="status">
+        {{ matches().length }} of {{ jobs.counts()[tab()] }} jobs
+      </p>
+      @if (query()) {
+        @if (!matches().length) {
+          <h2>No jobs matching “{{ query() }}”</h2>
+        }
+        <button class="btn btn--sm" (click)="query.set(''); search.focus()">Clear search</button>
       }
-    </ul>
+      <div class="joblist__head" aria-hidden="true">
+        <span>Status</span><span>Job</span><span>Kind</span><span>Computer</span
+        ><span>Updated</span>
+      </div>
+      <ul class="joblist">
+        @for (row of matches(); track row.jobId) {
+          <li>
+            <a class="joblist__row" [href]="'/jobs/' + row.jobId">
+              <span class="joblist__status"
+                ><span class="status" [class]="'status--' + row.status.toLowerCase()">{{
+                  row.status
+                }}</span></span
+              >
+              <span class="joblist__job"
+                ><span class="joblist__title truncate">{{ row.title }}</span>
+                <span class="joblist__id"
+                  >{{ row.jobId.slice(0, 8) }}
+                  <span class="joblist__why">{{ row.waiting?.message || row.reason }}</span></span
+                ></span
+              >
+              <span class="joblist__kind">{{ row.kind }}</span>
+              <span class="joblist__computer truncate">{{ row.node || '—' }}</span>
+              <span class="joblist__when">{{ relative(row) }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
   }
 </main>
