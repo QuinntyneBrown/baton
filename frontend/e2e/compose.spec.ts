@@ -297,6 +297,7 @@ test('L2-016.1 L2-016.2 L2-016.3 L2-025.2 L2-037.3 validates schemas and copies 
   await page.getByRole('button', { name: 'Text', exact: true }).click();
   await prompt.press('Enter');
   await expect(page.getByText('Pick JSON.')).toBeVisible();
+  expect(bodies[0].dedupKey).toBeUndefined();
   expect(bodies[0].output).toEqual({ format: 'text' });
   await json.click();
   await prompt.press('Enter');
@@ -311,4 +312,29 @@ test('L2-016.1 L2-016.2 L2-016.3 L2-025.2 L2-037.3 validates schemas and copies 
   await expect(page.locator('.output')).toContainText('Kept summary');
   await expect(page.locator('.output')).not.toContainText('matched the schema');
   await expect(page.locator('.output [role=alert]')).toBeVisible();
+});
+
+test('L2-016.3 L2-016.4 preserves exact keys and identifies reused work', async ({ page }) => {
+  const prompt = page.locator('.composer__text');
+  await prompt.fill('Review');
+  await page.getByRole('button', { name: 'Options' }).click();
+  const key = ' Nightly-1 ';
+  await page.getByLabel('Dedup key').fill(key, { timeout: 2000 });
+  await page.route('https://tutti.local/api/jobs', async (r) => {
+    expect(r.request().postDataJSON().dedupKey).toBe(key);
+    await r.fulfill({ status: 202, json: { jobId, status: 'Running', deduplicated: true } });
+  });
+  await page.route('https://tutti.local/api/jobs/' + jobId, (r) =>
+    r.fulfill({
+      json: {
+        jobId,
+        status: 'Running',
+        draft: { title: 'Original', kind: 'implement', prompt: 'Existing' },
+      },
+    }),
+  );
+  await prompt.press('Enter');
+  await expect(page.locator('main')).toContainText('Opened the existing job');
+  await expect(page.locator('main h1')).toHaveText('Original');
+  await expect(prompt).toHaveValue('');
 });

@@ -59,6 +59,7 @@ export class Jobs {
   private busy = false;
   private readonly terminal = new Map<string, string>();
   draft = new Draft();
+  readonly reused = signal<string | null>(null);
   accepted?: { jobId: string; status: string };
   private readonly store = inject(SessionStore);
   private session?: { generation: number; id: string; cancel: AbortController; reject: () => void };
@@ -97,6 +98,7 @@ export class Jobs {
     this.session = undefined;
     this.draft = new Draft();
     this.accepted = undefined;
+    this.reused.set(null);
     this.rows.set([]);
     this.state.set('idle');
   }

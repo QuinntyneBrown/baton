@@ -1,5 +1,11 @@
 <main id="main" tabindex="-1" class="thread">
   @if (job(); as item) {
+    @if (jobs.reused() === item.jobId) {
+      <p class="notice" role="status">
+        Opened the existing job. Tutti found matching unfinished work.
+        <button class="btn" (click)="jobs.reused.set(null)">Dismiss</button>
+      </p>
+    }
     <header>
       <span class="status" [class]="'status--' + item.status.toLowerCase()">{{ item.status }}</span>
       <h1 class="page-title">{{ item.draft.title }}</h1>

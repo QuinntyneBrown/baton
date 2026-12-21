@@ -233,6 +233,26 @@
               </p>
             }
           </div>
+          <div class="field span-2">
+            <label for="dedup">Dedup key</label>
+            <input
+              class="input input--mono"
+              id="dedup"
+              #dedup
+              [value]="draft.key()"
+              (input)="draft.key.set(dedup.value)"
+              [attr.aria-invalid]="attempted() && !draft.validKey()"
+              aria-describedby="key-help"
+            />
+            <p
+              id="key-help"
+              class="field__hint"
+              [class.composer__error]="attempted() && !draft.validKey()"
+            >
+              Optional. Enter 1–128 characters to reuse an unfinished job of this kind with the same
+              key.
+            </p>
+          </div>
         </div>
       </section>
     }

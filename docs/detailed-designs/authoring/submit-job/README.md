@@ -65,3 +65,7 @@ A lost response leaves the draft available without an automatic retry.
 ## Submission ownership
 
 The authenticated workspace owns one draft. Take an immutable snapshot at activation and lock only submission until completion. Compare revisions before clearing. Validate the accepted identifier before routing. A failed transport leaves a link to history and never triggers a replay. Invalidate outstanding actions on session teardown.
+
+## Unfinished matches
+
+Omit an empty key and retain exact nonblank text through 128 characters. Trust the returned jobId and deduplicated flag. Show a reuse notice even if the same thread is already active. Avoid inferring matches locally because Tutti also deduplicates equivalent unkeyed drafts.

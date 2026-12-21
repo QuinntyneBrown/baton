@@ -42,6 +42,7 @@ export class Composer {
     if (!this.draft.validRepo()) errors.push({ id: 'repo', label: 'Repository' });
     if (this.draft.json() && !this.draft.parsedSchema())
       errors.push({ id: 'schema', label: 'JSON schema' });
+    if (!this.draft.validKey()) errors.push({ id: 'dedup', label: 'Dedup key' });
     return errors;
   });
   focus(id: string) {
@@ -86,7 +87,7 @@ export class Composer {
         return;
       }
       if (response.status !== 202) throw Error();
-      const { jobId, status } = await response.json();
+      const { jobId, status, deduplicated } = await response.json();
       if (!guid.test(jobId)) throw Error();
       if (draft !== this.jobs.draft) return;
       if (revision === draft.revision) {
@@ -94,6 +95,7 @@ export class Composer {
         this.attempted.set(false);
         this.expanded.set(false);
       }
+      this.jobs.reused.set(deduplicated === true ? jobId : null);
       this.jobs.accepted = { jobId, status: status || 'Queued' };
       void this.jobs.refresh();
       this.open.emit('/jobs/' + jobId);

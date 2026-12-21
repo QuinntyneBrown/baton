@@ -145,6 +145,29 @@ try {
     await expect(first.locator(".settings")).toContainText("fixture.git");
     await expect(first.locator(".settings")).toContainText(push ? "Yes" : "No");
   }
+  const ids = [];
+  for (const kind of ["implement", "implement", "review"]) {
+    await first.getByRole("link", { name: "New job" }).click();
+    await first.locator(".composer__text").fill("Match " + ids.length);
+    await first.getByLabel("Job kind", { exact: true }).selectOption(kind);
+    await first.getByRole("button", { name: "Options" }).click();
+    await first.locator("#caps").fill("missing-worker");
+    await first.locator("#dedup").fill("Same.Key");
+    const result = first.waitForResponse(
+      (r) =>
+        r.url() === origin + "/api/jobs" && r.request().method() === "POST",
+    );
+    await first.getByRole("button", { name: "Send", exact: true }).click();
+    const reply = await (await result).json();
+    expect(reply.deduplicated).toBe(ids.length === 1);
+    ids.push(reply.jobId);
+    await expect(first.locator(".jobhead__id")).toContainText(reply.jobId);
+    await expect(
+      first.locator('nav a[href="/jobs/' + reply.jobId + '"]'),
+    ).toHaveCount(1);
+  }
+  expect(ids[0]).toBe(ids[1]);
+  expect(ids[0]).not.toBe(ids[2]);
   console.log(
     "Isolated worker passed history, thread refresh and second-client denial.",
   );

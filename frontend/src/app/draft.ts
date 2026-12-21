@@ -62,6 +62,10 @@ export class Draft {
     this.capability.set('');
     return true;
   }
+  readonly key = signal('');
+  readonly validKey = computed(
+    () => !this.key() || (!!this.key().trim() && this.key().length <= 128),
+  );
   readonly json = signal(false);
   readonly schema = signal('');
   readonly parsedSchema = computed(() => {
@@ -76,6 +80,7 @@ export class Draft {
     const url = this.url().trim();
     return {
       prompt: this.prompt(),
+      dedupKey: this.key() || undefined,
       output: this.json() ? { format: 'json', schema: this.parsedSchema() } : { format: 'text' },
       priority: this.priority(),
       maxAttempts: Number(this.attempts()),
@@ -96,6 +101,7 @@ export class Draft {
   reset() {
     this.edit();
     this.prompt.set('');
+    this.key.set('');
     this.json.set(false);
     this.schema.set('');
     this.repository('');
