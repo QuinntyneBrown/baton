@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "issues": "node tools/issues-viewer/server.mjs",
-    "test": "node tools/trace.mjs && node --test tools/*.test.mjs && npm --prefix frontend test -- --watch=false",
+    "test": "node tools/trace.mjs && npm run test:station && node --test tools/*.test.mjs && npm --prefix frontend test -- --watch=false",
+    "test:station": "dotnet build backend --nologo && node --test frontend/acceptance/*.test.mjs",
     "build": "npm --prefix frontend run build",
     "coverage": "node tools/trace.mjs --list"
   }

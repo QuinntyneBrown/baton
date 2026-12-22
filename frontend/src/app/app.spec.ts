@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-001, L2-002, L2-036, L2-043
+// Traces to: L2-001, L2-002, L2-036, L2-043, L2-045
 // Description: Verify the local connection form and restrict token transport.
 import { TestBed } from '@angular/core/testing';
 import 'fake-indexeddb/auto';
@@ -29,7 +29,7 @@ it('L2-002.2 keeps a rejected token out of the status message and allows correct
   expect(page.querySelector('[type=submit]').disabled).toBe(false);
 });
 
-it('L2-001.3 L2-036.3 checks once via HTTPS and displays the verified client', async () => {
+it('L2-001.3 L2-036.3 L2-045.1 verifies the job client directly without the station', async () => {
   const request = vi.fn().mockResolvedValue(Response.json({ name: 'Studio', id: '123' }));
   vi.stubGlobal('fetch', request);
   const fixture = TestBed.createComponent(App);

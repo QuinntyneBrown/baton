@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Baton.Application/Baton.Application.csproj" />
+    <PackageReference Include="Tutti.Station.Messages" Version="[1.4.0]" />
+  </ItemGroup>
+</Project>

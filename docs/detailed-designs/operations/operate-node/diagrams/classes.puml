@@ -1,0 +1,47 @@
+@startuml
+title Station types
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam classBackgroundColor #F9FAFB
+class NodeCommand {
+ +Guid Id
+ +string Name
+ +JsonElement Parameters
+ +IsValid(): bool
+}
+class CommandReply {
+ +Guid Id
+ +string Status
+}
+class TelemetryFrame {
+ +Guid Node
+ +int Apid
+ +int Sequence
+ +long UtcMs
+ +JsonElement Body
+}
+class CommandDispatcher {
+ +DispatchAsync(command: NodeCommand): Task
+ +Receive(reply: CommandReply): void
+}
+interface INodeLink {
+ +SendAsync(command: NodeCommand): Task
+ +ReceiveAsync(): Task<NodeMessage>
+}
+class UdpNodeLink {
+ -UdpClient socket
+ +ReceiveAsync()
+}
+class NodeReceiver
+class StationHub
+StationHub --> CommandDispatcher
+CommandDispatcher ..> NodeCommand
+CommandDispatcher --> INodeLink
+UdpNodeLink ..|> INodeLink
+NodeReceiver --> INodeLink
+NodeReceiver ..> TelemetryFrame
+NodeReceiver --> CommandDispatcher : routes CommandReply
+CommandDispatcher ..> CommandReply
+@enduml

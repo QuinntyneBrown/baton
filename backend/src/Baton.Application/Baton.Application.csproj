@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Baton.Domain/Baton.Domain.csproj" />
+  </ItemGroup>
+</Project>

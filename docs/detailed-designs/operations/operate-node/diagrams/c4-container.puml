@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+title Station deployment
+System_Boundary(baton, "Baton") {
+ Container(web, "Browser", "Angular", "Chat and injectable StationService")
+ Container(api, "Station", "ASP.NET Core", "Holds operator key and UDP socket")
+}
+System_Ext(node, "Tutti node", "Verifies commands")
+BiRel(web, api, "Operator channel", "SignalR")
+BiRel(api, node, "Telemetry, commands and replies", "CCSDS over UDP")
+BiRel(web, node, "Job API and events", "HTTPS")
+@enduml

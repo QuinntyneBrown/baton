@@ -1,0 +1,35 @@
+@startuml
+title Receiving telemetry
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — Angular" #E0F2FE
+ participant StationService as service
+end box
+box "Backend — Station API" #D1FADF
+ participant StationHub as hub
+ participant NodeReceiver as receiver
+end box
+box "Backend — Application" #ECFDF3
+ participant CommandDispatcher as dispatcher
+end box
+box "Backend — Infrastructure" #FFF4E5
+ participant UdpNodeLink as link
+end box
+participant "Tutti node" as node
+service -> hub : Open authorized channel (L2-045)
+hub --> service : Connected
+loop UDP datagrams
+ node -> link : APID 1–21
+ link -> link : Check peer, frame, node and body
+ alt Valid packet
+  link --> receiver : TelemetryFrame
+  receiver -> receiver : Bounded batch
+  receiver --> service : Telemetry
+ else Invalid packet
+  link -> link : Discard
+ end
+end
+@enduml

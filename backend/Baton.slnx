@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/Baton.Domain/Baton.Domain.csproj" />
+  <Project Path="src/Baton.Application/Baton.Application.csproj" />
+  <Project Path="src/Baton.Infrastructure/Baton.Infrastructure.csproj" />
+  <Project Path="src/Baton.Api/Baton.Api.csproj" />
+</Solution>

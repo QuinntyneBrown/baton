@@ -22,6 +22,9 @@ then open the completed thread to read the review. The Angular client
 connects directly to Tutti, which handles authentication, scheduling, execution,
 and job history.
 
+The optional [station backend and Angular service](docs/station.md) receive Tutti
+node telemetry and send signed operator commands. Chat works independently.
+
 [Baton 0.1.45](docs/release-0.1.45.md) supports text and schema jobs, live execution updates, history search, cancellation, dependency chains and device alerts. [Run the local checks](docs/local-release.md) or browse the [implementation backlog](docs/issues/README.md#implementation-backlog).
 The separate HTML previews use sample data and need no Tutti server or credentials.
 
@@ -67,6 +70,7 @@ For an offline option, see the [viewer instructions](docs/issues/README.md).
 | --- | --- |
 | [User journeys](docs/journeys.md) | How people connect, submit work, and check results |
 | [Product scope](docs/specs/L1.md) | What Baton and Tutti each handle |
+| [Station setup](docs/station.md) | Connect the C# bridge and use the Angular service |
 | [Detailed requirements](docs/specs/L2.md) | Acceptance criteria and traceability |
 | [Detailed designs](docs/detailed-designs/README.md) | Proposed client behavior, diagrams, and open decisions |
 | [Screen catalog](docs/mocks/README.md) | Pages, dialogs, notifications, and their states |

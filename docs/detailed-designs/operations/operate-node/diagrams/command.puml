@@ -1,0 +1,43 @@
+@startuml
+title Command lifecycle
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — Angular" #E0F2FE
+ participant StationService as service
+end box
+box "Backend — Station API" #D1FADF
+ participant StationHub as hub
+ participant NodeReceiver as receiver
+end box
+box "Backend — Application" #ECFDF3
+ participant CommandDispatcher as dispatcher
+end box
+box "Backend — Infrastructure" #FFF4E5
+ participant UdpNodeLink as link
+end box
+participant "Tutti node" as node
+service -> hub : MessageClient.sendCommand (L2-046)
+hub -> dispatcher : DispatchAsync
+alt Permitted and idle
+ dispatcher -> link : SendAsync
+ link -> link : Sign and serialize
+ link -> node : APID 100
+ loop Admission and terminal response
+  node --> link : APID 22
+  link --> receiver : CommandReply
+  receiver -> dispatcher : Match ID
+  dispatcher --> hub : Accepted or final status
+  hub --> service : CommandResponse to caller
+ end
+ opt No final response by deadline
+  dispatcher --> hub : Unknown
+  hub --> service : Outcome unknown, no retry
+ end
+else Rejected
+ dispatcher --> hub : Invalid, Forbidden or Busy
+ hub --> service : CommandResponse to caller
+end
+@enduml

@@ -1,6 +1,6 @@
 # Baton detailed designs
 
-Baton runs in the browser. The Angular application calls Tutti directly. Tutti owns identity, scheduling, job history and execution. The feature pages propose client types for a greenfield implementation.
+Baton runs in the browser. The Angular application calls Tutti directly for jobs. Tutti owns identity, scheduling, job history and execution. A separate, optional station service bridges browser traffic to Tutti's UDP interface.
 
 [High-level scope](../specs/L1.md) · [Acceptance criteria](../specs/L2.md) · [Screen catalog](../mocks/README.md) · [Design system](../design-system/README.md)
 
@@ -24,6 +24,7 @@ Each page includes editable PlantUML sources beside its figures. The tables quot
 | Execution | [Recover a connection](execution/recover-connection/README.md) | `L2-030`, `L2-031`, `L2-042` |
 | Operations | [Diagnose failures](operations/diagnose-failures/README.md) | `L2-043`, `L2-037` |
 | Operations | [Verify behaviour](operations/verify-behaviour/README.md) | `L2-044` |
+| Operations | [Operate a Tutti node](operations/operate-node/README.md) | `L2-045`, `L2-046` |
 
 ## Shared state and ownership
 

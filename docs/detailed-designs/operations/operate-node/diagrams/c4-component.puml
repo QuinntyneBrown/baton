@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+title Inward dependencies
+Container_Boundary(api, "Station") {
+ Component(hub, "StationHub", "API", "Authenticated command invocation")
+ Component(receiver, "NodeReceiver", "API", "Routes replies and batches samples")
+ Component(dispatch, "CommandDispatcher", "Application", "Grants, correlation and timeout")
+ Component(port, "INodeLink", "Application", "Send commands and receive messages")
+ Component(link, "UdpNodeLink", "Infrastructure", "Generated codec and HMAC")
+ Component(model, "NodeCommand", "Domain", "Checks parameter shape")
+}
+Rel(hub, dispatch, "Requests")
+Rel(receiver, dispatch, "Routes replies to")
+Rel(receiver, port, "Reads")
+Rel(dispatch, port, "Uses")
+Rel(link, port, "Implements")
+Rel(dispatch, model, "Validates")
+@enduml

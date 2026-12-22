@@ -1,0 +1,11 @@
+@startuml
+!include <C4/C4_Context>
+title Observe and command a node
+Person(operator, "Operator", "Holds station access")
+Person(client, "Job client", "Holds a Tutti client token")
+System(baton, "Baton", "Job chat and optional station")
+System_Ext(tutti, "Tutti", "Runs jobs and publishes node state")
+Rel(operator, baton, "Requests node operations")
+Rel(client, baton, "Submits jobs")
+BiRel(baton, tutti, "Job traffic and operator traffic", "HTTPS and UDP")
+@enduml

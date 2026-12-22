@@ -1,10 +1,10 @@
 # Baton delivery plan
 
-The release is complete when a fresh browser can open https://baton.local, connect directly to https://tutti.local and complete the [31 journeys](journeys.md) with the evidence below. The initial Angular identity check is a preview. No slice is complete just because its screen exists.
+The job release covers [journeys 1–31](journeys.md) from https://baton.local directly to https://tutti.local. Journey 32 adds a separately started [station](station.md) for node operations.
 
 ## Delivery order
 
-Use the [numbered issue index](issues/README.md#implementation-backlog) for titles, estimates and prerequisites. Follow numeric order for a single developer. The 94 working days include setup, tests, deployment and release rehearsal. The journey estimates cover overlapping product work and should not be added again. External waits for Tutti changes or access are excluded.
+Use the [numbered issue index](issues/README.md#implementation-backlog) for titles, estimates and prerequisites. Follow numeric order for a single developer. The 97 working days include setup, tests, deployment and release rehearsal. The journey estimates cover overlapping product work and should not be added again. External waits for Tutti changes or access are excluded.
 
 | Issues | Days | Exit demonstration |
 |---|---:|---|
@@ -14,6 +14,7 @@ Use the [numbered issue index](issues/README.md#implementation-backlog) for titl
 | 031–035 | 11 | Receive alerts, dictate, replace credentials and change server without stale data. |
 | 036–041 | 15 | Demonstrate isolation, diagnostics, responsive layouts, accessibility and measured performance. |
 | 042–043 | 4 | Pass the live matrix, rehearse rollback and leave the verified build running. |
+| 044 | 3 | Receive all 20 groups and follow command admission, completion and rejection on an isolated Tutti node. |
 
 ## Increment cycle
 
@@ -58,4 +59,4 @@ Supplement with deterministic cases for races, time limits, malformed payloads, 
 
 ## Release gate
 
-Require 43 of 43 slices plus any added remediation, 31 journeys, 16 L1 parents, 44 L2 entries and all 149 numbered criteria mapped to passing tests. Cover all 60 non-brand states in the [manifest](mocks/manifest.json) in both palettes across the ten widths. Recompute counts when scope changes. Block on missing evidence, skips, unresolved contracts or regressions. Issue 043 closes last after a clean build, restore drill, restart and fresh-browser smoke of the deployed version through a real job result. Update the README and journey percentages only from verified results.
+Through issue 044 the scope covers 44 slices, 32 journeys, 17 L1 parents, 46 L2 entries and 156 numbered criteria. Map every criterion to passing tests. Cover all 60 non-brand states in the [manifest](mocks/manifest.json) in both palettes across the ten widths. Recompute counts when scope changes. Block on missing evidence, skips, unresolved contracts or regressions. Issue 043 closes the job release after a clean build, restore drill, restart and fresh-browser smoke through a real job result. Issue 044 verifies the optional station independently. Update the README and journey percentages only from verified results.

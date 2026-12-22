@@ -24,7 +24,7 @@ The index skips this README and the template. Press `/` to search or `t` to swit
 
 ## Implementation backlog
 
-[End-to-end plan and release gates](../implementation-plan.md) · 43 slices · 94 effort days
+[End-to-end plan and release gates](../implementation-plan.md) · 44 slices · 97 effort days
 
 | Issue | Journey | Days | Depends on |
 |---|---|---:|---|
@@ -71,3 +71,4 @@ The index skips this README and the template. Press `/` to search or `t` to swit
 | [041 — Bound long-running thread work](041-stream-budgets.md) | J08 | 3 | [040](040-interaction-budgets.md) |
 | [042 — Prove the complete workflow on local Tutti](042-live-suite.md) | J31 | 2 | [041](041-stream-budgets.md) |
 | [043 — Deploy and verify the final local release](043-release.md) | J31 | 2 | [042](042-live-suite.md) |
+| [044 — Receive Tutti telemetry and send signed commands](044-tutti-station.md) | J32 | 3 | [043](043-release.md) |

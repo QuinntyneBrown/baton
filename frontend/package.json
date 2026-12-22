@@ -1,9 +1,10 @@
 {
   "name": "baton",
-  "version": "0.1.45",
+  "version": "0.1.46",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:station": "ng serve --proxy-config proxy.station.json",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
@@ -21,9 +22,11 @@
     "@angular/forms": "^21.2.0",
     "@angular/platform-browser": "^21.2.0",
     "@angular/router": "^21.2.0",
+    "@microsoft/signalr": "10.0.11",
     "idb": "^8.0.4",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
+    "tslib": "^2.3.0",
+    "tutti-station-messages": "file:vendor/tutti-station-messages-1.4.0.tgz"
   },
   "devDependencies": {
     "@angular/build": "^21.2.7",

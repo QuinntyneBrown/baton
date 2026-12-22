@@ -1,6 +1,6 @@
 # Baton user journeys
 
-Issue codes J01 through J31 refer to the ranks below, zero-padded. See the [delivery plan](implementation-plan.md) for estimates including deployment and verification.
+Issue codes J01 through J32 refer to the ranks below, zero-padded. See the [delivery plan](implementation-plan.md) for estimates including deployment and verification.
 
 Ranked by expected user value. Completing a job and getting its result come first, followed by protecting work, managing jobs and improving convenience. Rank reflects user impact. Build shared security and accessibility into each journey from the start.
 
@@ -44,6 +44,7 @@ Completion measures working, tested Angular functionality. The deployed client v
 |---:|---|---|---:|---:|---|
 | 30 | Diagnose failures | Identify versions and inspect operation timings without exposing private data. | 100% | 0 | 043, 037 |
 | 31 | Verify coverage | Trace criteria to cases, run the local matrix and verify release evidence. | 100% | 0 | 044 |
+| 32 | Operate a Tutti node | Receive telemetry and failure events, request a permitted command and check its outcome. | 100% | 0 | 045–046 |
 
 [Acceptance criteria](specs/L2.md) · [Detailed designs and open API questions](detailed-designs/README.md)
 
